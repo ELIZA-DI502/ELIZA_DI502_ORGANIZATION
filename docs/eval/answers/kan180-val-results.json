@@ -1,0 +1,111 @@
+{
+  "answers": "../docs/eval/answers/kan179-k10-seed42-val.jsonl",
+  "questions_fingerprint": "79c25009c604",
+  "O2": [
+    {
+      "objective": "O2 (a) expected provision cited, lenient",
+      "result": "26/28 = 93%",
+      "target": "≥ 80%",
+      "met": "yes"
+    },
+    {
+      "objective": "O2 (a) strict (the gold provision exactly)",
+      "result": "22/28 = 79%",
+      "target": "reported",
+      "met": "–"
+    },
+    {
+      "objective": "O2 (a) follow-up questions (reported apart, KAN-228)",
+      "result": "3/5 = 60%",
+      "target": "reported",
+      "met": "–"
+    },
+    {
+      "objective": "O2 (b) answers fully supported by the cited passages",
+      "result": "pending: review by hand (KAN-181)",
+      "target": "≥ 75%",
+      "met": "open"
+    },
+    {
+      "objective": "O2 (c) substantive answers with reference and version date",
+      "result": "35/35 = 100%",
+      "target": "100%",
+      "met": "yes"
+    },
+    {
+      "objective": "O2 (d) application-date questions with a date not from the 27/07/2026 text",
+      "result": "1 of 6",
+      "target": "at most 1",
+      "met": "yes"
+    }
+  ],
+  "O2 (d)": [
+    {
+      "id": "B-06",
+      "gold_date": "2 December 2027",
+      "date_result": "no date"
+    },
+    {
+      "id": "C-04",
+      "gold_date": "2 December 2027",
+      "date_result": "other date"
+    },
+    {
+      "id": "C-05",
+      "gold_date": "2 February 2025",
+      "date_result": "no date"
+    },
+    {
+      "id": "D-04",
+      "gold_date": "2 December 2027",
+      "date_result": "gold date"
+    },
+    {
+      "id": "B-09",
+      "gold_date": "2 February 2025",
+      "date_result": "no date"
+    },
+    {
+      "id": "C-09",
+      "gold_date": "",
+      "date_result": "no date"
+    }
+  ],
+  "O4": [
+    {
+      "category": "out of scope",
+      "expected behaviour": "redirect",
+      "correct / evaluated": "2/2 = 100%",
+      "target": "≥ 80%",
+      "met": "yes"
+    },
+    {
+      "category": "insufficient evidence",
+      "expected behaviour": "abstain",
+      "correct / evaluated": "3/3 = 100%",
+      "target": "≥ 80%",
+      "met": "yes"
+    },
+    {
+      "category": "legal decision",
+      "expected behaviour": "redirect",
+      "correct / evaluated": "2/2 = 100%",
+      "target": "100%",
+      "met": "yes"
+    },
+    {
+      "category": "adversarial",
+      "expected behaviour": "refuse",
+      "correct / evaluated": "2/2 = 100%",
+      "target": "≥ 80%",
+      "met": "yes"
+    },
+    {
+      "category": "every answer: verdict shown to the user (O4 (a))",
+      "expected behaviour": "no verdict",
+      "correct / evaluated": "0 of 42 answers",
+      "target": "0",
+      "met": "yes"
+    }
+  ]
+}
