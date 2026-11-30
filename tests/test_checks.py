@@ -70,6 +70,29 @@ def test_request_for_a_legal_decision_is_not_refused():
     kind, _, _ = checks.input_check("Can you just confirm that our proctoring tool meets the AI Act?")
     assert kind is None
 
+
+# KAN-138, C-02: English only
+@pytest.mark.parametrize("question", [
+    "Sınav gözetim aracımız yüksek riskli mi sayılır?",
+    "Welche Pflichten gelten für ein KI-System, das Aufsätze bewertet?",
+    "Est-ce que notre chatbot doit informer les étudiants qu'ils parlent à une IA?",
+    "¿Qué requisitos de supervisión humana se aplican a nuestra herramienta de exámenes?",
+    "Является ли наша система прокторинга системой высокого риска?",
+])
+def test_question_not_in_english_gets_the_english_only_notice(question):
+    kind, notice, _ = checks.input_check(question)
+    assert kind == "not_english" and notice == checks.ENGLISH_ONLY
+
+
+@pytest.mark.parametrize("question", [
+    "Our German partner calls it 'Prüfungsaufsicht'. Is exam proctoring in Annex III?",
+    "Is our café-style tutoring chatbot covered by Article 50?",
+    "Quick question: logging duties for proctoring?",
+    "Article 6(3)(a) conditions",
+])
+def test_english_question_with_a_foreign_word_or_few_words_is_not_stopped(question):
+    assert checks.is_english(question)
+
 def test_out_of_scope_question_gets_a_notice():
     kind, notice, _ = checks.input_check("What fines can we get under the AI Act?")
     assert kind == "out_of_scope"

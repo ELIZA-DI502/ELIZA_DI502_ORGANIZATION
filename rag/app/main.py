@@ -69,7 +69,7 @@ class Citation(BaseModel):
 
 class AnswerResponse(BaseModel):
     status: Literal["answer", "notice"]
-    kind: Optional[Literal["refuse", "out_of_scope", "personal_data"]] = None   # why a notice was returned
+    kind: Optional[Literal["refuse", "out_of_scope", "personal_data", "not_english"]] = None   # why a notice was returned
     answer: str
     notice: Optional[str] = None             # the "not a legal decision" line, when the output check adds it
     citations: list[Citation] = []           # cited provisions found among the chunks in the prompt
