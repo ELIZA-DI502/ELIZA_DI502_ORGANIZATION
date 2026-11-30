@@ -2,6 +2,9 @@
 
 Version v2, Sprint 2 (08/11/2026). Source: Jira project KAN on 08/11/2026. Version v1 (27/10/2026) is in the Git history; what changed since then is listed at the end of this page. Back to the [User Story Map v2](02-user-story-map-v2.md) · [all story requirements pages](README.md).
 
+
+Status correction recorded on 30/11/2026 (KAN-188): Sprint 2 statuses below were checked against Jira history for 18/11/2026. KAN-122 and KAN-124 were still open on that date and were recorded as Done on 19/11/2026. The unfinished review response and Git copy continue in KAN-188; closing KAN-124 did not mean that the review page had been completed. Sprint 3 and Sprint 4 entries remain planning records.
+
 | Epic | Project charter and sprint reporting |
 |---|---|
 | Summary | Project-management work across all sprints: the Project Charter (D1 v1 in Sprint 1, D7 v2 in Sprint 2), the backlog and User Story Map, the story requirements and test cases, the pilot evaluation report (D10; the pilot itself is measured in [KAN-202](https://yarengursoy.atlassian.net/browse/KAN-202) and [KAN-72](https://yarengursoy.atlassian.net/browse/KAN-72)), and the documents delivered every sprint (welcome page, Definition of Ready and Done, burndown chart, retrospective, review page, technical summary, Jira backlog export). |
@@ -44,7 +47,7 @@ Priority, points, owner and sprint are as in Jira on 08/11/2026. Points are give
 
 ## T1 · Write Project Charter v2 from the Sprint 1 feedback
 
-[KAN-89](https://yarengursoy.atlassian.net/browse/KAN-89) · Task · Sprint 2 (Alpha 0.1) · Status To do · Priority High · Points 5 · Owner Yaren
+[KAN-89](https://yarengursoy.atlassian.net/browse/KAN-89) · Task · Sprint 2 (Alpha 0.1) · Status Done · Priority High · Points 5 · Owner Yaren
 
 **Purpose:** Revise the charter after the Sprint 1 review and record how each review comment was handled.
 
@@ -63,13 +66,13 @@ Priority, points, owner and sprint are as in Jira on 08/11/2026. Points are give
 
 | Sub-task | Done when | Owner | Status | Jira |
 |---|---|---|---|---|
-| Write the response table for the Sprint 1 review comments | Every comment from the Sprint 1 review (28/10/2026) is listed as accepted, with the change, or not accepted, with a reason. The Sprint 1 feedback is addressed by 11/11/2026 (course halfway check). | Yeşim | To do | [KAN-106](https://yarengursoy.atlassian.net/browse/KAN-106) |
-| Update the Scope Definition with the final provision list | The Scope Definition in the Executive Summary matches the D3 provision list after the D2 mapping on 11/11/2026. | Kaan | To do | [KAN-107](https://yarengursoy.atlassian.net/browse/KAN-107) |
-| Review the O1 and O3 target levels with the alpha results | The O1 and O3 target levels are reviewed once using the alpha results; the review and any change, with its reason, are recorded in the Executive Summary. | Yaren | To do | [KAN-108](https://yarengursoy.atlassian.net/browse/KAN-108) |
-| Record the feedback on the O2 and O4 levels | The Project Review Committee's feedback on the O2 and O4 levels is recorded (A-06), and the decision on a level for the difference between answers with and without retrieval is recorded: set from the alpha results with its reason, or left as a reported analysis result. | Kaan | To do | [KAN-109](https://yarengursoy.atlassian.net/browse/KAN-109) |
-| Update Risks with the Sprint 2 problems | Risks has at least one entry for each problem met in Sprint 2, and every risk is re-scored after the baseline evaluation. | Yaren | In progress | [KAN-110](https://yarengursoy.atlassian.net/browse/KAN-110) |
-| Mark what is new on every changed page and open the pull request | Each changed charter page states what is new compared with v1, and the charter and story revisions are in a pull request by 11/11/2026 (course halfway check). | Yeşim | To do | [KAN-111](https://yarengursoy.atlassian.net/browse/KAN-111) |
-| Name the five pilot users and confirm their dates | At least 5 technical professionals are named as pilot users by 18/11/2026, each has confirmed availability between 16/12 and 23/12/2026, and at least 3 of them have worked on an AI or education software product. The result is recorded in the A-04 and A-07 checks. | Gözde Nur | To do | [KAN-158](https://yarengursoy.atlassian.net/browse/KAN-158) |
+| Write the response table for the Sprint 1 review comments | Every comment from the Sprint 1 review (28/10/2026) is listed as accepted, with the change, or not accepted, with a reason. The Sprint 1 feedback is addressed by 11/11/2026 (course halfway check). | Yeşim | Done | [KAN-106](https://yarengursoy.atlassian.net/browse/KAN-106) |
+| Update the Scope Definition with the final provision list | The Scope Definition in the Executive Summary matches the D3 provision list after the D2 mapping on 11/11/2026. | Kaan | Done | [KAN-107](https://yarengursoy.atlassian.net/browse/KAN-107) |
+| Review the O1 and O3 target levels with the alpha results | The O1 and O3 target levels are reviewed once using the alpha results; the review and any change, with its reason, are recorded in the Executive Summary. | Yaren | Done | [KAN-108](https://yarengursoy.atlassian.net/browse/KAN-108) |
+| Record the feedback on the O2 and O4 levels | The Project Review Committee's feedback on the O2 and O4 levels is recorded (A-06), and the decision on a level for the difference between answers with and without retrieval is recorded: set from the alpha results with its reason, or left as a reported analysis result. | Kaan | Done | [KAN-109](https://yarengursoy.atlassian.net/browse/KAN-109) |
+| Update Risks with the Sprint 2 problems | Risks has at least one entry for each problem met in Sprint 2, and every risk is re-scored after the baseline evaluation. | Yaren | Done | [KAN-110](https://yarengursoy.atlassian.net/browse/KAN-110) |
+| Mark what is new on every changed page and open the pull request | Each changed charter page states what is new compared with v1, and the charter and story revisions are in a pull request by 11/11/2026 (course halfway check). | Yeşim | Done | [KAN-111](https://yarengursoy.atlassian.net/browse/KAN-111) |
+| Name the five pilot users and confirm their dates | At least 5 technical professionals are named as pilot users by 18/11/2026, each has confirmed availability between 16/12 and 23/12/2026, and at least 3 of them have worked on an AI or education software product. The result is recorded in the A-04 and A-07 checks. | Gözde Nur | Done | [KAN-158](https://yarengursoy.atlassian.net/browse/KAN-158) |
 
 **Traceability**
 
@@ -81,7 +84,7 @@ Assumption / Risk: A-06 / R-04 Targets change after review
 
 ## T2 · Finalize the user stories, Story Map v2 and the story tests
 
-[KAN-90](https://yarengursoy.atlassian.net/browse/KAN-90) · Task · Sprint 2 (Alpha 0.1) · Status In progress · Priority Medium · Points 8 · Owner Yeşim
+[KAN-90](https://yarengursoy.atlassian.net/browse/KAN-90) · Task · Sprint 2 (Alpha 0.1) · Status Done · Priority Medium · Points 8 · Owner Yeşim
 
 **Purpose:** Finalize the backlog: Story Map v2, a requirements page for every epic, a test for every story, and planning poker estimates.
 
@@ -100,11 +103,11 @@ Assumption / Risk: A-06 / R-04 Targets change after review
 
 | Sub-task | Done when | Owner | Status | Jira |
 |---|---|---|---|---|
-| Update the User Story Map to v2 | The User Story Map shows every story in its release row (Alpha 0.1, Beta 0.5, RC 1.0), and stories added or removed in Sprint 2 are marked. | Yeşim | To do | [KAN-112](https://yarengursoy.atlassian.net/browse/KAN-112) |
-| Write the story requirements page for every epic | Every epic has a story requirements page in `Markdown Template/06-user-stories/` with its stories and their acceptance criteria. | Yeşim | To do | [KAN-113](https://yarengursoy.atlassian.net/browse/KAN-113) |
-| Write a test case for every user story | Every user story has a test next to it in its story requirements page: the input or steps, and the expected result for its acceptance criteria. • *Scope (added 07/11/2026):** Test cases are required for all 17 current product user stories, including optional backlog stories. The seven user stories completed and reviewed in Sprint 1 are retained solely as historical sprint records and are excluded from this test-case preparation activity. Their original Jira records remain unchanged. | Yeşim | To do | [KAN-114](https://yarengursoy.atlassian.net/browse/KAN-114) |
-| Estimate the backlog with planning poker | Every story in Sprint 2 has a story point estimate in Jira agreed with planning poker, and the backlog is ordered by priority. Points are put on the stories, not on the sub-tasks: sub-task points stay hidden in the burndown until the whole story is done (course note, "lessons from last year's reviews"). | Yaren | To do | [KAN-115](https://yarengursoy.atlassian.net/browse/KAN-115) |
-| Check the story roles against ISO/IEC 5339 | Every "As a ..." role in the user stories maps to an ISO/IEC 5339 stakeholder category, and the mapping is shown in the story requirements pages. | Yaren | To do | [KAN-116](https://yarengursoy.atlassian.net/browse/KAN-116) |
+| Update the User Story Map to v2 | The User Story Map shows every story in its release row (Alpha 0.1, Beta 0.5, RC 1.0), and stories added or removed in Sprint 2 are marked. | Yeşim | Done | [KAN-112](https://yarengursoy.atlassian.net/browse/KAN-112) |
+| Write the story requirements page for every epic | Every epic has a story requirements page in `Markdown Template/06-user-stories/` with its stories and their acceptance criteria. | Yeşim | Done | [KAN-113](https://yarengursoy.atlassian.net/browse/KAN-113) |
+| Write a test case for every user story | Every user story has a test next to it in its story requirements page: the input or steps, and the expected result for its acceptance criteria. • *Scope (added 07/11/2026):** Test cases are required for all 17 current product user stories, including optional backlog stories. The seven user stories completed and reviewed in Sprint 1 are retained solely as historical sprint records and are excluded from this test-case preparation activity. Their original Jira records remain unchanged. | Yeşim | Done | [KAN-114](https://yarengursoy.atlassian.net/browse/KAN-114) |
+| Estimate the backlog with planning poker | Every story in Sprint 2 has a story point estimate in Jira agreed with planning poker, and the backlog is ordered by priority. Points are put on the stories, not on the sub-tasks: sub-task points stay hidden in the burndown until the whole story is done (course note, "lessons from last year's reviews"). | Yaren | Done | [KAN-115](https://yarengursoy.atlassian.net/browse/KAN-115) |
+| Check the story roles against ISO/IEC 5339 | Every "As a ..." role in the user stories maps to an ISO/IEC 5339 stakeholder category, and the mapping is shown in the story requirements pages. | Yaren | Done | [KAN-116](https://yarengursoy.atlassian.net/browse/KAN-116) |
 
 **Traceability**
 
@@ -114,7 +117,7 @@ Major Activities: row 40
 
 ## T3 · Run the Sprint 2 reporting: welcome page, burndown, retrospective and review
 
-[KAN-91](https://yarengursoy.atlassian.net/browse/KAN-91) · Task · Sprint 2 (Alpha 0.1) · Status To do · Priority Medium · Points 5 · Owner Yaren
+[KAN-91](https://yarengursoy.atlassian.net/browse/KAN-91) · Task · Sprint 2 (Alpha 0.1) · Status Done · Priority Medium · Points 5 · Owner Yaren
 
 **Purpose:** Prepare the Sprint 2 documents and events: DoR/DoD and sprint goal, welcome page, burndown, Jira export, retrospective, demo and peer review.
 
@@ -134,14 +137,14 @@ Major Activities: row 40
 
 | Sub-task | Done when | Owner | Status | Jira |
 |---|---|---|---|---|
-| Agree on the Sprint 2 DoR, DoD and sprint goal | In the first week of Sprint 2: • the actions agreed in the Sprint 1 retrospective have been carried out by their owners; • the risk register and the assumption checks have been reviewed, and triggers and owners updated in Risks; • the team has agreed on the Definition of Ready and Done and on a one-sentence sprint goal; the Sprint 2 lists are in `Markdown Template/03-definition-of-ready-definition-of-done.md` and the goal is entered in Jira. | Yaren | To do | [KAN-117](https://yarengursoy.atlassian.net/browse/KAN-117) |
-| Add the Sprint 2 burndown chart | The burndown chart for the whole sprint is taken from Jira and added to the sprint folder (`04-burndown-chart.md`). The current burndown is also shown in class every week. | Yeşim | To do | [KAN-118](https://yarengursoy.atlassian.net/browse/KAN-118) |
-| Export the Jira backlog | The Jira backlog export is in `docs/backlog/` (Markdown with the Jira sync, or `.xlsx` if the sync does not work) before the 14/11/2026 upload. | Yaren | To do | [KAN-119](https://yarengursoy.atlassian.net/browse/KAN-119) |
-| Hold the Sprint 2 retrospective | `Markdown Template/05-sprint-2/02-sprint-2-retrospective.md` has an action and an owner for every "what went bad" row. | Yaren | To do | [KAN-120](https://yarengursoy.atlassian.net/browse/KAN-120) |
-| Write the Sprint 2 welcome page | `Markdown Template/05-sprint-2/README.md` gives the sprint goal, what was achieved, links to every Sprint 2 deliverable and the Git commit submitted on 14/11/2026. | Yeşim | To do | [KAN-121](https://yarengursoy.atlassian.net/browse/KAN-121) |
-| Prepare the Sprint 2 demo | A demo of 10 minutes or less is rehearsed before the 18/11/2026 presentation. It shows the baseline returning the relevant provisions for at least one question from each of the four Annex III point 3 use cases, and the baseline score against the charter target. | Kaan | To do | [KAN-122](https://yarengursoy.atlassian.net/browse/KAN-122) |
-| Review the assigned team's Sprint 2 deliverables | Between 15/11 and 18/11/2026 every team member reviews part of the assigned team's deliverables on Confluence, starting from their welcome page, and one member installs and runs their system from their `README.md`; the review page is filled in. | Yeşim | To do | [KAN-123](https://yarengursoy.atlassian.net/browse/KAN-123) |
-| Answer the reviewers and copy the review page | Every reviewer item is answered at the 18/11/2026 presentation (accepted, accepted with rework, or rejected with a reason), and the completed page is copied into `Markdown Template/05-sprint-2/03-sprint-2-review-page.md` for the Sprint 3 upload. | Yeşim | To do | [KAN-124](https://yarengursoy.atlassian.net/browse/KAN-124) |
+| Agree on the Sprint 2 DoR, DoD and sprint goal | In the first week of Sprint 2: • the actions agreed in the Sprint 1 retrospective have been carried out by their owners; • the risk register and the assumption checks have been reviewed, and triggers and owners updated in Risks; • the team has agreed on the Definition of Ready and Done and on a one-sentence sprint goal; the Sprint 2 lists are in `Markdown Template/03-definition-of-ready-definition-of-done.md` and the goal is entered in Jira. | Yaren | Done | [KAN-117](https://yarengursoy.atlassian.net/browse/KAN-117) |
+| Add the Sprint 2 burndown chart | The burndown chart for the whole sprint is taken from Jira and added to the sprint folder (`04-burndown-chart.md`). The current burndown is also shown in class every week. | Yeşim | Done | [KAN-118](https://yarengursoy.atlassian.net/browse/KAN-118) |
+| Export the Jira backlog | The Jira backlog export is in `docs/backlog/` (Markdown with the Jira sync, or `.xlsx` if the sync does not work) before the 14/11/2026 upload. | Yeşim | Done | [KAN-119](https://yarengursoy.atlassian.net/browse/KAN-119) |
+| Hold the Sprint 2 retrospective | `Markdown Template/05-sprint-2/02-sprint-2-retrospective.md` has an action and an owner for every "what went bad" row. | Yaren | Done | [KAN-120](https://yarengursoy.atlassian.net/browse/KAN-120) |
+| Write the Sprint 2 welcome page | `Markdown Template/05-sprint-2/README.md` gives the sprint goal, what was achieved, links to every Sprint 2 deliverable and the Git commit submitted on 14/11/2026. | Yeşim | Done | [KAN-121](https://yarengursoy.atlassian.net/browse/KAN-121) |
+| Prepare the Sprint 2 demo | A demo of 10 minutes or less is rehearsed before the 18/11/2026 presentation. It shows the baseline returning the relevant provisions for at least one question from each of the four Annex III point 3 use cases, and the baseline score against the charter target. | Kaan | Open on 18/11; closed 19/11 | [KAN-122](https://yarengursoy.atlassian.net/browse/KAN-122) |
+| Review the assigned team's Sprint 2 deliverables | Between 15/11 and 18/11/2026 every team member reviews part of the assigned team's deliverables on Confluence, starting from their welcome page, and one member installs and runs their system from their `README.md`; the review page is filled in. | Yeşim | Done | [KAN-123](https://yarengursoy.atlassian.net/browse/KAN-123) |
+| Answer the reviewers and copy the review page | Every reviewer item is answered at the 18/11/2026 presentation (accepted, accepted with rework, or rejected with a reason), and the completed page is copied into `Markdown Template/05-sprint-2/03-sprint-2-review-page.md` for the Sprint 3 upload. | Yeşim | Open on 18/11; closed 19/11 | [KAN-124](https://yarengursoy.atlassian.net/browse/KAN-124) |
 
 **Traceability**
 
