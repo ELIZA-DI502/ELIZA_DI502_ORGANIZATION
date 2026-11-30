@@ -54,12 +54,16 @@ null: E1a and E1b compare search settings only, so they give no answers (no O2 (
 
 **Best configuration:** <!-- From Sprint 3 on. Link its W&B run, and say whether config/rag.yaml now uses it. -->
 
+
+**O4 out-of-scope result (KAN-142, 30/11/2026):** on the `val` split of Q&A dataset v2 (D8; read from `eval-set-v1.csv` and `eval-set-v2-{a,b,c,d}.csv` before the freeze, the same 42 questions as KAN-179), the 2 out-of-scope questions (`A-S4`, `B-S2`) both get the expected response defined in the [rubric](../../docs/eval/rubric.md): the input check of the RAG service (`rag/app/checks.py`, KAN-140) returns the out-of-scope notice without calling the answer model; the notice says in one sentence that the question is out of scope, names what the assistant covers (the education use cases in Annex III, point 3, of the EU AI Act) and cites no provision. **2/2 = 100%** (charter level ≥ 80%). No `val` question is partly out of scope. Scored by hand against the rubric: the automatic rule of `src/evaluation.ipynb` counts the "Annex III, point 3" of the notice as a cited provision, although the rubric asks the notice to name it.
+
 ## 4. Story test results
 
 <!-- From Sprint 3 on. Add one row for each story you have built. The tests themselves are in the story requirements. -->
 
 | Story | Result | Note |
 |---|---|---|
+| [KAN-5](https://yarengursoy.atlassian.net/browse/KAN-5) Get a notice when my question is out of scope | pass | TC-5.1–TC-5.3: unit tests in `tests/test_out_of_scope.py` (KAN-140). TC-5.4: the O4 out-of-scope result on `val` is 2/2 = 100% (target ≥ 80%), see section 3. |
 |  | pass / fail |  |
 
 ## Checklist before submitting
