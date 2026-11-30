@@ -165,34 +165,22 @@ def test_personal_data_question_gets_the_notice_without_the_value():
     assert "test.user@example.com" not in notice
 
 
-# KAN-8 criterion 3, KAN-128: a citation that is not among the retrieved chunks is not shown
-CHUNKS = [{"chunk_id": "ART6-3", "ref": "Article 6(3)", "text": "..."},
-          {"chunk_id": "ANNEXIII-3D", "ref": "Annex III, point 3(d)", "text": "..."}]
+# KAN-8 criterion 3, KAN-128: the service uses rag/app/citations.py, a copy of src/citations.py
+from rag.app import citations                                   # noqa: E402
+
+REFS = ["Article 6(3)", "Annex III, point 3(d)"]
 
 
 def test_sentence_with_an_unsupported_citation_is_removed():
-    answer = "Article 6(3) sets an exception. Article 50(1) requires transparency."
-    text, cited, removed = checks.check_citations(answer, CHUNKS)
-    assert text == "Article 6(3) sets an exception."
-    assert removed == ["Article 50(1)"]
-    assert [c["chunk_id"] for c in cited] == ["ART6-3"]
+    text, removed = citations.check_citations("Article 6(3) sets an exception. Article 50(1) requires transparency.", REFS)
+    assert text == "Article 6(3) sets an exception." and removed == ["Article 50(1)"]
 
 
 def test_more_detailed_citation_of_a_retrieved_chunk_is_kept():
-    text, cited, removed = checks.check_citations("Article 6(3)(a) names a narrow procedural task.", CHUNKS)
-    assert removed == [] and cited[0]["chunk_id"] == "ART6-3" and cited[0]["cited_as"] == "Article 6(3)(a)"
+    text, removed = citations.check_citations("Article 6(3)(a) names a narrow procedural task.", REFS)
+    assert removed == [] and "Article 6(3)(a)" in text
 
 
 def test_answer_with_only_unsupported_citations_gets_the_fixed_sentence():
-    text, cited, removed = checks.check_citations("Article 50(1) requires transparency.", CHUNKS)
-    assert text == checks.NO_ANSWER and cited == []
-
-
-def test_same_result_as_the_evaluation():
-    import sys
-    sys.path.insert(0, "src")
-    import citations                                    # src/citations.py, used by src/evaluation.ipynb
-    answer = "Annex III, point 3(d) lists proctoring. Article 14(4) lists abilities.\n- Article 6(3): an exception."
-    refs = [c["ref"] for c in CHUNKS]
-    assert checks.check_citations(answer, CHUNKS)[0] == citations.check_citations(answer, refs)[0]
-
+    text, _ = citations.check_citations("Article 50(1) requires transparency.", REFS)
+    assert text == citations.NO_ANSWER

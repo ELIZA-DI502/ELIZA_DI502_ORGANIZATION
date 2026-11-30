@@ -15,7 +15,7 @@ from typing import Literal, Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from . import checks, llm
+from . import checks, citations, llm
 from .config import CHUNKS, DEFAULT_MODE, GENERATION, NUM_CTX_ALL_CHUNKS, SOURCE_URL, VERSION_DATE
 from .prompt import build_messages
 
@@ -96,6 +96,23 @@ def health():
     }
 
 
+def cited_chunks(answer, chunks):
+    """The chunks the shown answer cites, in order of first mention, each with how the answer wrote it (for the source
+    cards of the interface). A broad citation next to a more detailed one ("Annex III" next to "Annex III, point 3(c)")
+    refers to the same point, not to every chunk of the Annex."""
+    written = citations.CITE.findall(answer)
+    keys = [citations.norm(c) for c in written]
+    cited, seen = [], set()
+    for as_written, key in zip(written, keys):
+        if any(citations.contains(key, other) for other in keys):
+            continue
+        for c in chunks:
+            if c["chunk_id"] not in seen and citations.matches(key, {citations.norm(c["ref"])}):
+                seen.add(c["chunk_id"])
+                cited.append({**c, "cited_as": as_written})
+    return cited
+
+
 @app.post("/answer", response_model=AnswerResponse)
 def answer(req: AnswerRequest):
     mode = req.mode or DEFAULT_MODE
@@ -136,7 +153,9 @@ def answer(req: AnswerRequest):
     text, removed = checks.verdict_check(draft)                 # KAN-148: a verdict gets the legal-decision response
     flags["verdicts_removed"] = removed
     notice = checks.NOTICE if (removed or flags.get("verdict_request")) else None
-    text, cited, unsupported = checks.check_citations(text, chunks)  # KAN-8 criterion 3: unsupported citations are removed
+    # KAN-128, KAN-8 criterion 3: rag/app/citations.py, a copy of src/citations.py (the evaluation uses the same check)
+    text, unsupported = citations.check_citations(text, [c["ref"] for c in chunks])
+    cited = cited_chunks(text, chunks)
     citations = [Citation(n=n, chunk_id=c["chunk_id"], ref=c["ref"], cited_as=c["cited_as"], text=c["text"],
                           version_date=c.get("version_date") or VERSION_DATE, source_url=SOURCE_URL)
                  for n, c in enumerate(cited, 1)]
