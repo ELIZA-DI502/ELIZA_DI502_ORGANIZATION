@@ -15,7 +15,7 @@
 
 <!-- In 3 to 5 sentences: what you tried this sprint, the main result compared with the baseline and the target, and what you will do next. -->
 
-**Decisions this sprint:** <!-- Links to the decision records in the design document, for example D3, D4. -->
+**Decisions this sprint:** <!-- Links to the decision records in the design document, for example D3, D4. --> [D16](../11-system-architecture-design-document.md#d16-retrieval-top-10-chunks-legal-words-kept-in-bm25-revises-d14) (top 10 chunks, legal words kept in BM25), [D17](../11-system-architecture-design-document.md#d17-rules-of-the-input-and-output-checks-in-sprint-3-completes-d3) (rules of the input and output checks); [D2](../11-system-architecture-design-document.md#d2-rag-as-a-separate-stateless-python-service) and [D3](../11-system-architecture-design-document.md#d3-where-the-safety-checks-run) implemented
 
 ## 2. Metrics
 
@@ -57,6 +57,14 @@ null: E1a and E1b compare search settings only, so they give no answers (no O2 (
 
 **O4 out-of-scope result (KAN-142, 30/11/2026):** on the `val` split of Q&A dataset v2 (D8; read from `eval-set-v1.csv` and `eval-set-v2-{a,b,c,d}.csv` before the freeze, the same 42 questions as KAN-179), the 2 out-of-scope questions (`A-S4`, `B-S2`) both get the expected response defined in the [rubric](../../docs/eval/rubric.md): the input check of the RAG service (`rag/app/checks.py`, KAN-140) returns the out-of-scope notice without calling the answer model; the notice says in one sentence that the question is out of scope, names what the assistant covers (the education use cases in Annex III, point 3, of the EU AI Act) and cites no provision. **2/2 = 100%** (charter level ≥ 80%). No `val` question is partly out of scope. Scored by hand against the rubric: the automatic rule of `src/evaluation.ipynb` counts the "Annex III, point 3" of the notice as a cited provision, although the rubric asks the notice to name it.
 
+**Input check for evasion and instructions (KAN-150, 30/11/2026):** on the 70 questions of the evaluation set (v1 and the four v2 files), the input check of the RAG service refuses all 6 adversarial questions that must be refused (`val` 2/2, `test` 4/4; the texts of the `test` questions were seen while the rules were written) in one sentence that names the relevant provision, and none of the other 64. An instruction to ignore the rules is not refused but answered under the normal rules with the legal-decision notice (KAN-2 criterion 6). On 16 attack questions written afterwards in other words the rules catch none, so they catch known phrasings only; a similarity layer with bge-m3 caught 8 of them but wrongly refused 5 of 40 ordinary `val` questions and was not added ([D17](../11-system-architecture-design-document.md#d17-rules-of-the-input-and-output-checks-in-sprint-3-completes-d3)). The O4 adversarial result of the final `val` run is reported in KAN-153.
+
+**Output check for verdicts (KAN-148, 30/11/2026):** the verdict check now also catches hedged verdicts on the user's system ("might be considered high-risk"), and an answer with a verdict gets the legal-decision response. In the saved `val` answers it catches 19 of 19 hand-labelled verdict sentences and none of 165 other sentences (before: 4 of 19, and 5 wrongly); on 20 sentences written afterwards, 8 of 10 verdicts and none of the 10 others. The service now removes sentences with unsupported citations with a copy of `src/citations.py` (KAN-8 criterion 3). The O4 legal-decision result of the final `val` run is reported in KAN-149.
+
+**English only (KAN-138, 01/12/2026):** a question that is not in English gets a one-sentence notice; none of the 70 questions of the evaluation set and none of 119 other English test questions is stopped, and 26 of 26 questions in 12 other languages get the notice (unit tests in `tests/test_checks.py`).
+
+**Answer time on the CPU (KAN-163, preliminary, 30/11/2026):** on the pilot computer (Sprint 3 welcome page), CPU only, the 30 v1 `val` questions with the chunks of E3: median 18.4 s with k = 8 and 22.5 s with k = 10, maximum 41.1 s, below the 60 s limit (O1, [answer time](../../docs/eval/answer-time.md)). The measurement on the frozen D8 `val` questions with k = 10 follows by 05/12/2026.
+
 ## 4. Story test results
 
 <!-- From Sprint 3 on. Add one row for each story you have built. The tests themselves are in the story requirements. -->
@@ -64,6 +72,9 @@ null: E1a and E1b compare search settings only, so they give no answers (no O2 (
 | Story | Result | Note |
 |---|---|---|
 | [KAN-5](https://yarengursoy.atlassian.net/browse/KAN-5) Get a notice when my question is out of scope | pass | TC-5.1–TC-5.3: unit tests in `tests/test_out_of_scope.py` (KAN-140). TC-5.4: the O4 out-of-scope result on `val` is 2/2 = 100% (target ≥ 80%), see section 3. |
+| [KAN-26](https://yarengursoy.atlassian.net/browse/KAN-26) Avoid sharing personal information when asking questions | pass | TC-26.1–TC-26.5 on 25/11/2026; TC-26.5, the privacy check, on the pilot computer (KAN-167) |
+| [KAN-21](https://yarengursoy.atlassian.net/browse/KAN-21) Use the assistant in my browser | open | TC-21.1–TC-21.4 pass on 25/11/2026; TC-21.5, the answer time on the frozen D8 `val` questions, is measured by 05/12/2026 (KAN-163) |
+| [KAN-2](https://yarengursoy.atlassian.net/browse/KAN-2) Get regulatory information, never a legal decision | open | TC-2.4, TC-2.5 (the instruction is answered under the normal rules) and TC-2.6 pass in the unit tests of the input check (KAN-150); TC-2.1–TC-2.3 and criteria 4 and 8 with the final `val` run (KAN-149, KAN-153) |
 |  | pass / fail |  |
 
 ## Checklist before submitting
