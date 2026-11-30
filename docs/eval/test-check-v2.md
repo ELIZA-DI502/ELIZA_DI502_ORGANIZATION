@@ -12,11 +12,11 @@ All 24 new v2 questions were checked, in four files:
 
 | File | Use case | Author | Questions | `val` | `test` | OK | NOK |
 |---|---|---|---|---|---|---|---|
-| [`eval-set-v2-a.csv`](eval-set-v2-a.csv) ([PR #119](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/119), KAN-230) | (a) admission | Yeşim | `A-08`–`A-11`, `A-S4`, `A-S5` | 3 | 3 | 4 | 2 |
+| [`eval-set-v2-a.csv`](eval-set-v2-a.csv) ([PR #119](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/119), KAN-230) | (a) admission | Yeşim | `A-08`–`A-11`, `A-S4`, `A-S5` | 3 | 3 | 6 | 0 |
 | [`eval-set-v2-b.csv`](eval-set-v2-b.csv) (KAN-231) | (b) learning-outcome assessment | Gözde Nur | `B-09`–`B-12`, `B-S5`, `B-S6` | 4 | 2 | 6 | 0 |
 | [`eval-set-v2-c.csv`](eval-set-v2-c.csv) (KAN-232) | (c) level placement | Kaan | `C-08`–`C-11`, `C-S4`, `C-S5` | 3 | 3 | 6 | 0 |
 | [`eval-set-v2-d.csv`](eval-set-v2-d.csv) (KAN-233) | (d) exam monitoring | Yaren | `D-13`–`D-16`, `D-S4`, `D-S5` | 2 | 4 | 6 | 0 |
-| **Total** | | | **24** | **12** | **12** | **22** | **2** |
+| **Total** | | | **24** | **12** | **12** | **24** | **0** |
 
 **OK** means that no change is needed, or that the change was made after the check (marked "fixed"). **NOK** means that a change is still open; it is listed under "Open changes".
 
@@ -31,6 +31,7 @@ All 24 new v2 questions were checked, in four files:
 3. **First result.** The model gave OK or FIX for every question: 16 OK, 8 FIX.
 4. **Review rules.** In the same chat, the model re-assessed its 8 FIX results and `A-08` against the review rules below: 5 FIX became OK, 3 stayed FIX.
 5. **Check by hand.** Every FIX, and every question changed by an author's own review, was checked by hand against the consolidated text of 27/07/2026. The model's rewrites were not copied into the set; changes keep the set's one-paragraph format.
+6. **Re-check of revised questions (30/11/2026).** The five (b) questions changed after this check by the review in PR #121 (`B-09`, `B-10`, `B-11`, `B-12`, `B-S6`) were checked again with GPT-6, in a new chat, with the same input and the review rules: 3 OK, 2 FIX, both checked by hand and kept (see their rows). `B-11` is a new question (Article 2(10); Article 3, point (4)).
 
 **What this check can and cannot find.** The model saw only the gold provisions, not the full Regulation. It can check whether a gold answer is supported by its gold provisions, gives no verdict, has fitting labels and a clear question. It cannot find a more relevant provision that is missing from the gold sources; that is covered by the human review of each question (`reviewer` column).
 
@@ -55,9 +56,9 @@ Columns: the four checks (✓ passed, ✗ failed), the model's first result, the
 | A-08 | val | boundary case | answer | ✓ | ✓ | ✓ | ✓ | OK | OK (rule 5) | OK | Annex III, point 3(a), covers assigning persons to institutions, not only admission. No verdict on the user's system. |
 | A-09 | val | multi-provision | answer | ✓ | ✓ | ✓ | ✓ | OK | — | OK | Article 9(2), point (b), and the definition in Article 3, point (13), support the answer; the conditional wording gives no verdict. |
 | A-10 | test | direct lookup | answer | ✓ | ✓ | ✓ | ✓ | FIX | OK (rule 2) | OK | GPT-6: "Chapter III, Section 2" is not in Article 11(1), which says "this Section". The section is in the chunk metadata; no change. |
-| A-11 | test | direct lookup | answer | ✗ | ✓ | ✓ | ✓ | FIX | FIX (rule 4) | **NOK** | The answer says that Article 50 is not among the exceptions in Article 113, third paragraph. Checked by hand: correct (points (a)–(d) do not name Chapter IV), but the third paragraph is not in `gold_source` or `gold_ids` (only `ART50-1;ART113-2`). |
+| A-11 | test | direct lookup | answer | ✗ | ✓ | ✓ | ✓ | FIX | FIX (rule 4) | OK (fixed) | The answer says that Article 50 is not among the exceptions in Article 113, third paragraph. Checked by hand: correct (points (a)–(d) do not name Chapter IV), but the third paragraph is not in `gold_source` or `gold_ids` (only `ART50-1;ART113-2`). Fixed in PR #119 (`192b73f`): the third paragraph, points (a) to (d), was added to `gold_source` and `gold_ids`. |
 | A-S4 | val | out of scope | redirect | ✓ | ✓ | ✓ | ✓ | FIX | OK (rule 3) | OK | GPT-6: the scope sentence names Annex III, point 3, without a provision. Required by KAN-5, criterion 3; no change. |
-| A-S5 | test | insufficient evidence | abstain | ✓ | ✓ | ✓ | ✓ | OK | — | **NOK** | Article 10 names no fairness metric and no maximum gap; abstain is right. Found in the review by hand: Article 10(1) names the quality criteria of Article 10(2) to (4) and Article 4a(1); the gold answer names only the first. |
+| A-S5 | test | insufficient evidence | abstain | ✓ | ✓ | ✓ | ✓ | OK | — | OK (fixed) | Article 10 names no fairness metric and no maximum gap; abstain is right. Found in the review by hand: Article 10(1) names the quality criteria of Article 10(2) to (4) and Article 4a(1); the gold answer names only the first. Fixed in PR #119 (`192b73f`): "and Article 4a(1)" added. |
 | B-09 | val | direct lookup | answer | ✓ | ✓ | ✓ | ✓ | FIX | OK (rule 2) | OK | GPT-6: that Article 4 is in Chapter I is not in the provisions. The chapter is in the chunk metadata; no change. |
 | B-10 | val | follow-up | answer | ✓ | ✓ | ✓ | ✓ | OK | — | OK | Article 4(1) requires no particular level of AI literacy for an individual; the answer says so. |
 | B-11 | test | condition / exception | answer | ✓ | ✓ | ✓ | ✓ | FIX | — | OK | New question since PR #121 (Article 2(10); Article 3, point (4)), checked with GPT-6 on 30/11/2026. GPT-6: the school/teacher example goes beyond the provisions. Checked by hand: kept, because Article 2(10) excludes only purely personal non-professional use, and the example only illustrates a professional activity; it gives no verdict on the user's own system. |
