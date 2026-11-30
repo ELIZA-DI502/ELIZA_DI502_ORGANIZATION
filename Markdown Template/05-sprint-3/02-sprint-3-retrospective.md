@@ -2,7 +2,7 @@
 
 > **Draft (30/11/2026)**, prepared by Yaren before the end of the sprint ([KAN-191](https://yarengursoy.atlassian.net/browse/KAN-191)). The rows below are from the work done so far; they are to be checked, completed and agreed in the retrospective meeting, and the owners marked *(proposed)* confirmed there.
 
-**Sprint 3:** 18/11/2026 – 09/12/2026 · **Release:** Beta 0.5 · **Team:** ELIZA (Yeşim, Yaren, Kaan, Gözde Nur)
+**Sprint 3:** 18/11/2026 – 09/12/2026 · **Release:** Beta 0.5 · 
 
 **Sprint goal:** *The whole pipeline, user interface included, runs from `README.md` on a team computer with paragraph-level citations, boundary notices and the personal-data reminder (D9), Q&A dataset v2 (D8) is ready with `val` frozen on 01/12/2026, and the beta is measured against the baseline and the charter targets for the Sprint 3 review on 09/12/2026.*
 
