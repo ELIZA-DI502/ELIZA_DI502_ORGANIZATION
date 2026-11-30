@@ -11,6 +11,7 @@
 | Date | Author(s) | Status |
 |---|---|---|
 | 2026-11-27 | Gözde Nur Özdemir | completed |
+| 2026-11-30 | Yaren Gürsoy | completed |
 
 **Aim:** In Sprint 2, k = 8 was chosen by Recall@k only; more than 8 chunks were never tried with answers. With prompt v4 (E2) and the search of E4, does a larger k give better answers? Compared with k = 8: O2 (a) on the 21 in-scope `val` questions (KAN-236), verdict sentences (O4 (a), target 0), wrong dates (O2 (d)) and answer time.
 <!-- The question you want to answer, and what you compare against: the baseline or another configuration. -->
@@ -67,3 +68,17 @@ By the rule alone k stays 8, because k = 10 ties on O2 (a). We choose **k = 10**
 k = 16 brings 14 more gold provisions, but most go to questions that already cite one, so O2 (a) cannot rise; with more chunks the model mixes up provisions (4 verdict sentences, D-04 left without an answer). More chunks help only when the missing provision is just below the cut, as for B-06 at rank 9 (and D-03 in the runs of 26/11, before keeping the legal words moved its provision up to rank 8). C-05 cannot be fixed by k: the question says *webcam* and *stressed*, the provision says *infer emotions*.
 
 A one-question difference is within the noise of 21 questions. Before `config/rag.yaml` changes to k = 10, the choice is checked on the frozen D8 `val` split, the CPU time of k = 10 is measured on the pilot computer (KAN-163, O1: median at most 60 s), and the configuration is re-run with three seeds (KAN-179).
+
+
+**Re-run with three seeds (KAN-179, 30/11/2026):** the chosen configuration (the search of E4 with the legal words kept in BM25, k = 10, the answer prompt of `main` at `84142b8`) was answered with seeds 42, 7 and 2026 on the 42 `val` questions of Q&A dataset v2 (D8: 30 from `eval-set-v1.csv` and 12 from `eval-set-v2-{a,b,c,d}.csv`, read from the four files because the merged `eval-set-v2.csv` was not ready yet). Notebook: [`src/kan179_seeds.ipynb`](../../src/kan179_seeds.ipynb); answers and results: [`docs/eval/answers/`](../../docs/eval/answers/), `kan179-*`. Run on a Colab T4 GPU; Yaren Gürsoy.
+
+| Measure | Mean ± std (3 seeds) | Charter target |
+|---|---|---|
+| O2 (a), lenient, 28 in-scope questions | 92.9% ± 0.0 (26/28) | ≥ 80% |
+| O2 (a), strict | 78.6% ± 0.0 (22/28) | |
+| O2 (c), reference and version date | 100% ± 0.0 | 100% |
+| O2 (d), wrong dates | 0 ± 0 | at most 1 |
+| Verdict sentences, O4 (a) | 1 ± 0 (D-09) | 0 |
+| Median answer time (GPU) | 6.1 s ± 0.6 | |
+
+Every score is the same for the three seeds, although the texts are not: 31 (seed 7) and 26 (seed 2026) of the 42 answers are identical to seed 42, because the GPU is not fully deterministic at temperature 0. The choice of k = 10 is therefore stable. The 7 new v2 in-scope questions cite their expected provision (7/7); on the 21 v1 questions the result is 19/21 (E3: 20/21; A-05 differs, within the noise noted above). The misses are A-05 and C-05 (a search miss, as in E4). The verdict sentence of D-09, "Document your assessment that the system is not high-risk (Article 6(4))", repeats the documentation duty of Article 6(4) and may be a false positive of the automatic check; it is to be confirmed in the review of the `val` answers (KAN-181). `config/rag.yaml` now holds this configuration (`top_k: 10`, `bm25.keep_words`).
