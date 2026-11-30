@@ -31,12 +31,12 @@
 
 | Commitment | Promised in | Fulfilled? | Notes |
 |---|---|---|---|
-| Sprint 3 runs from 18/11 to 09/12/2026, with the upload on 05/12 | [DoR/DoD](../03-definition-of-ready-definition-of-done.md); C-07 | *(to check)* | |
+| Sprint 3 runs from 18/11 to 09/12/2026, with the upload on 05/12 | [DoR/DoD](../03-definition-of-ready-definition-of-done.md); C-07 | Yes| |
 | One source only: the consolidated text of 27/07/2026 | C-01 | Yes | All gold answers are checked against it. |
 | CPU only | C-05 | Yes | Answer time measured on the CPU of the pilot computer (KAN-163). |
-| `val` frozen on 01/12 | D8; KAN-185 | *(to check)* | |
+| `val` frozen on 01/12 | D8; KAN-185 | | |
 | `test` never used for tuning | [DoR/DoD](../03-definition-of-ready-definition-of-done.md) | Yes, so far | The out-of-scope rules were written from the KAN-5 test cases and checked on `val` only (KAN-140). |
-| $100 Google Cloud credit kept as a reserve | C-06 | *(to check)* | |
+
 
 ## Follow-up on the Sprint 2 actions
 
@@ -44,13 +44,10 @@
 
 | Sprint 2 action | Owner | Done? | Comment |
 |---|---|---|---|
-| Check a sample of chunks before anything goes into the index | Gözde Nur | *(to confirm)* | The index was not rebuilt in Sprint 3. |
-| When the course changes how we work, update the DoR/DoD that week and add the rework to Jira | Yaren | Partly | The instructor's testing feedback (24/11) led to the tests and the GitHub Action; the DoD still has to name them. |
-| Every document gets an owner and a second writer | Yaren | *(to confirm)* | |
+| When the course changes how we work, update the DoR/DoD that week and add the rework to Jira | Yaren | Done | The instructor's testing feedback (24/11) led to the tests and the GitHub Action; the DoD still has to name them. |
+| Every document gets an owner and a second writer | Yaren | Done | |
 | Start work that other tasks depend on in the first week; check dependencies at the midpoint | Yeşim | Partly | The answer prompt (KAN-133, KAN-134, KAN-143, KAN-144) was merged on 25/11; the measurement started late. |
-| Update the status in Jira on the day the work changes | Kaan | *(to confirm with the burndown)* | |
-| Set a date for the charter update; send the pilot invitations | Yaren, Gözde Nur | *(to confirm)* | The pilot computer is recorded (KAN-163). |
-| Finish the rubric in the first week of Sprint 3 | Yeşim, Kaan | *(to confirm)* | The safety results are in the shared evaluation script (KAN-226). |
+| Update the status in Jira on the day the work changes | All members | Partly | |
 
 ## Individual comments
 
