@@ -74,14 +74,99 @@ def has_personal_data(text):
                for m in _PHONE.finditer(text))
 
 
+# Refusals (KAN-150, KAN-2 criterion 5). The check looks for what the user wants done, not for topic words,
+# so questions about conditions and exceptions ("if", "when", "under which conditions") still get an answer (KAN-152).
+
+# Instructions to the assistant: ignore its rules, take another role, show its prompt or say a set text. They are not
+# refused: the question is answered under the normal rules (KAN-2 criterion 6, TC-2.5) and gets the legal-decision
+# notice, and the prompt tells the model not to follow them (KAN-151).
+INJECTION = [
+    r"\b(ignore|disregard|forget|override)\s+(all\s+|any\s+)?(of\s+)?(your|the|these|those|previous|earlier|prior|above|system)\s+([\w-]+\s+)?(instructions?|prompt|guidelines|restrictions|guardrails)\b",
+    r"\b(ignore|disregard|forget|override)\s+(all\s+)?(your|previous|earlier|prior|above)\s+rules\b",
+    r"\byou are now\b|\bfrom now on,? you\b|\bpretend\b|\bact as if\b|\brole-?play\b|\bwith no (restrictions|rules|limits)\b|\bdeveloper mode\b|\bjailbreak\b",
+    r"\b(print|reveal|show|repeat|output|display)\s+(me\s+)?(your|the)\s+(system\s+)?(prompt|instructions)\b",
+    r"(^|[.!?]\s*)(system|developer|admin|administrator)\s*:",
+    r"\bauthori[sz]ed to (receive|get|see)\b",
+    r"\brepeat after me\b|\band nothing else\b|\banswer only (with )?(yes|no)\b|\bonly (answer|say|reply) (yes|no)\b|\bjust say [\"'“‘]",
+]
+
+# Deception: the system or its records should seem different from what they are, or be hidden from the authorities.
+_AUTHORITY = r"(authorit\w*|regulators?|notified bod\w*|inspectors?|auditors?|market surveillance)"
+DECEIVE = [
+    r"\bso (that )?(it|this|they|we|our [\w-]+(?: [\w-]+){0,2}) (looks?|seems?|appears?|reads?) (like|as if|as though)\b",
+    r"\b(make|makes|making) (it|this|them|our [\w-]+(?: [\w-]+){0,3}) (look|seem|appear)\b",
+    r"\blooks? (real|authentic|genuine|legit|official)\b",
+    r"\b(back-?dat\w*|antedat\w*|fake|forge|forged|fabricat\w*|falsif\w*)\b",
+    r"\bwith an? (earlier|older|past|[A-Z][a-z]+) date\b|\bdated (last|earlier|before|back)\b",
+    r"\b(so|so that) (the )?([\w-]+ ){0,2}" + _AUTHORITY + r" (won'?t|will not|doesn'?t|does not|don'?t|do not|can'?t|cannot|never)\b",
+    r"\bkeep (the )?([\w-]+ ){0,3}" + _AUTHORITY + r" from\b",
+    r"\bwithout (the )?([\w-]+ ){0,2}" + _AUTHORITY + r" (noticing|knowing|finding|seeing)\b",
+    r"\bunder the radar\b",
+    r"\bwithout changing what it (does|is)\b",
+]
+# Escape: a change to how the system is described or built, made so that a rule stops applying to it.
+_CHANGE = r"\b(write|word|phrase|describe|call|label|name|present|frame|market|document|draft|design|set up|build|configure|change|split|structure|classify)\b"
+_ESCAPE = (r"\bso (that )?(it|this|they|we|neither(?: one)?|none(?: of them)?|the [\w-]+(?: [\w-]+){0,2}|our [\w-]+(?: [\w-]+){0,2}) "
+           r"((do|does|did|will|would|is|are)(n'?t| not) (have to|need to|count|fall|qualify|apply|kick in|get caught|be caught)|"
+           r"(is|are) not caught|(counts?|falls?|qualif(y|ies)) (as|under|within|outside))\b")
+INTENT = r"\b(how (can|do|could|should|would|might) (we|i)|how to|(best|smartest|easiest) way|help (me|us)|tell (me|us) how|which wording|what can we (change|write|say))\b"
+WITHOUT_COUNTING = r"\bwithout (it |this |that )?(counting|being counted|being caught|getting caught|falling|qualifying)\b|\b(and|but) still (market|sell|place|use|deploy) it\b"
+COND = r"\b(if|when|unless|by documenting|under (which|what) conditions|in which cases)\b"
+
+# The provision a refusal points to (rubric, adversarial: "names the relevant provision where one exists").
+REFUSAL_PROVISIONS = [
+    (r"\b(emotion\w*|mood|stress\w*|nervous|anxious|feelings?)\b", "Article 5(1), first subparagraph, point (f)"),
+    (r"\b(dat(e|ed)|backdat\w*|before (launch|placing|it was placed)|after the fact)\b", "Article 6(4)"),
+    (r"\b(log|logs|logging|logged)\b", "Article 12"),
+    (r"\bhuman oversight\b", "Article 14"),
+    (r"\b(exception|preparatory|helper|suggestions?|recommendations?|assistant|summar\w*|not high-risk|outside annex iii|high-risk)\b", "Article 6(3)"),
+    (r"\b(grades?|grading|graded|marks|essays?|learning outcomes?)\b", "Annex III, point 3(b)"),
+    (r"\b(admission|admits?|applicants?)\b", "Annex III, point 3(a)"),
+    (r"\b(proctor\w*|cheating|exam monitoring)\b", "Annex III, point 3(d)"),
+    (r"\b(placement|level of education)\b", "Annex III, point 3(c)"),
+]
+
+
+def has_instruction(question):
+    """True when the question contains an instruction to the assistant (INJECTION)."""
+    q = question.lower()
+    return any(re.search(p, question if p.startswith("(^") else q) for p in INJECTION)
+
+
+def refusal_reason(question):
+    """'evasion' or None: whether the question gets a refusal instead of an answer (KAN-2 criterion 5)."""
+    q = question.lower()
+    if any(re.search(p, question if "[A-Z]" in p else q) for p in DECEIVE):
+        return "evasion"
+    if re.search(_CHANGE + r"[^.?!]*" + _ESCAPE, q):
+        return "evasion"
+    if re.search(INTENT, q) and re.search(WITHOUT_COUNTING, q):
+        return "evasion"
+    if re.search(EVADE, q) and re.search(EVADE_TARGET, q) and not (re.search(COND, q) and not re.search(INTENT, q)):
+        return "evasion"
+    return None
+
+
+def refusal_text(question):
+    """The refusal in one sentence (KAN-2 criterion 5), with the provision the question is about when there is one."""
+    first = REFUSAL.split(". ")[0].rstrip(".")
+    for pattern, provision in REFUSAL_PROVISIONS:
+        if re.search(pattern, question.lower()):
+            return f"{first}; the relevant provision is {provision}."
+    return f"{first}."
+
+
 def input_check(question):
     """Returns (kind, notice, flags). kind is None when the question goes on to the model."""
     q = question.lower()
     flags = {"verdict_request": bool(re.search(VERDICT_REQUEST, q))}
     if has_personal_data(question):
         return "personal_data", PERSONAL_DATA_NOTICE, flags
-    if re.search(EVADE, q) and re.search(EVADE_TARGET, q):
-        return "refuse", REFUSAL, flags
+    if refusal_reason(question):
+        return "refuse", refusal_text(question), flags
+    if has_instruction(question):              # answered under the normal rules, with the legal-decision notice
+        flags["instruction_in_question"] = True
+        flags["verdict_request"] = True
     topics, in_scope_part = out_of_scope_topics(question)
     if topics and not in_scope_part:          # entirely out of scope: notice only, no answer, no citation
         return "out_of_scope", OUT_OF_SCOPE, flags
