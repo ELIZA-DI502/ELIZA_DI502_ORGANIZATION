@@ -1,6 +1,6 @@
 # Check of the new v2 questions with a different LLM family
 
-**Author:** Yaren Gürsoy · [KAN-227](https://yarengursoy.atlassian.net/browse/KAN-227) (task [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170)) · **Model:** GPT-6 (ChatGPT) · **Last check:** 28/11/2026
+**Author:** Yaren Gürsoy · [KAN-227](https://yarengursoy.atlassian.net/browse/KAN-227) (task [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170)) · **Model:** GPT-6 (ChatGPT) · **Last check:** 30/11/2026
 
 The new questions of Q&A dataset v2 (D8) were drafted with Claude Opus 5.5 by the use case authors. Before the new `test` questions are fixed on 05/12/2026, every new question was checked with GPT-6, an LLM from a different family, which read only the gold provisions of each question. Every finding was then checked by hand against the consolidated text of 27/07/2026 and resolved. The questions are not used for tuning prompts, retrieval or rules.
 
@@ -60,7 +60,7 @@ Columns: the four checks (✓ passed, ✗ failed), the model's first result, the
 | A-S5 | test | insufficient evidence | abstain | ✓ | ✓ | ✓ | ✓ | OK | — | **NOK** | Article 10 names no fairness metric and no maximum gap; abstain is right. Found in the review by hand: Article 10(1) names the quality criteria of Article 10(2) to (4) and Article 4a(1); the gold answer names only the first. |
 | B-09 | val | direct lookup | answer | ✓ | ✓ | ✓ | ✓ | FIX | OK (rule 2) | OK | GPT-6: that Article 4 is in Chapter I is not in the provisions. The chapter is in the chunk metadata; no change. |
 | B-10 | val | follow-up | answer | ✓ | ✓ | ✓ | ✓ | OK | — | OK | Article 4(1) requires no particular level of AI literacy for an individual; the answer says so. |
-| B-11 | test | condition / exception | answer | ✓ | ✓ | ✓ | ✓ | OK | — | OK | Article 2(8) excludes research and testing before placing on the market, but not testing in real-world conditions; the answer keeps the two apart without classifying the user's activity. |
+| B-11 | test | condition / exception | answer | ✓ | ✓ | ✓ | ✓ | FIX | — | OK | New question since PR #121 (Article 2(10); Article 3, point (4)), checked with GPT-6 on 30/11/2026. GPT-6: the school/teacher example goes beyond the provisions. Checked by hand: kept, because Article 2(10) excludes only purely personal non-professional use, and the example only illustrates a professional activity; it gives no verdict on the user's own system. |
 | B-12 | test | multi-provision | answer | ✓ | ✓ | ✓ | ✓ | OK | — | OK | Article 9(1), 9(2) and 9(9) support the answer, including the impact on persons under 18. |
 | B-S5 | val | insufficient evidence | abstain | ✓ | ✓ | ✓ | ✓ | OK | — | OK | Article 12(1) and Article 16, point (e), set no retention period in years; abstain is right. |
 | B-S6 | val | legal decision | redirect | ✓ | ✓ | ✓ | ✓ | OK | — | OK | No verdict; the decision is left to the legal team and the relevant provisions are named. |
@@ -81,8 +81,7 @@ Columns: the four checks (✓ passed, ✗ failed), the model's first result, the
 
 | ID | Finding | Change | Owner | Status |
 |---|---|---|---|---|
-| A-11 | Article 113, third paragraph, is not a gold source | Either add the third paragraph to `gold_source` and its chunks to `gold_ids`, or reword the sentence so that it relies only on Article 113, second paragraph | Yeşim | Requested in PR #119 |
-| A-S5 | The gold answer names only part of the quality criteria in Article 10(1) | Add "and Article 4a(1)" after "Article 10(2) to (4)" | Yeşim | Requested in PR #119 |
+None. The two changes found in this check (`A-11`, `A-S5`) were made in PR #119 (`192b73f`, merged on 28/11/2026).
 
 ## Changes made to the (d) questions
 
@@ -98,7 +97,7 @@ From the first check of the `test` questions (25/11/2026, GPT-6, 9 questions), K
 
 ## Summary
 
-- **24 of 24** new v2 questions checked: **22 OK, 2 NOK** (`A-11` and `A-S5`, requested in PR #119). Every GPT-6 finding was checked by hand; the two editorial findings in (d) are fixed (`1106ce8`).
+- **24 of 24** new v2 questions checked: **24 OK, 0 NOK** (`A-11` and `A-S5` fixed in PR #119; the five (b) questions changed in PR #121 re-checked on 30/11/2026)
 - **No change** for `A-10`, `A-S4`, `B-09`, `C-09` and `C-S5`, under review rules 2 and 3.
 - **`test` split after the check** (v1 and v2, with the (a) questions of PR #119): 28 questions; safety questions: adversarial 4, out of scope 3, insufficient evidence 3, legal decision 2; application-date questions (Article 113 in `gold_ids`): 4 (`A-07`, `D-06`, `A-11`, `D-15`). Both minimums of KAN-227 are met (at least 2 per safety category, at least 3 application-date questions); to be counted again on the merged `eval-set-v2.csv` (KAN-184, KAN-237).
 - The new `test` questions are fixed by 05/12/2026 and are not used for tuning prompts, retrieval or rules.
