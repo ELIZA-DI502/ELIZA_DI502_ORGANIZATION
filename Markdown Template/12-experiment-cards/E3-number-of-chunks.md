@@ -77,7 +77,7 @@ A one-question difference is within the noise of 21 questions. Before `config/ra
 | O2 (a), lenient, 28 in-scope questions | 92.9% ± 0.0 (26/28) | ≥ 80% |
 | O2 (a), strict | 78.6% ± 0.0 (22/28) | |
 | O2 (c), reference and version date | 100% ± 0.0 | 100% |
-| O2 (d), wrong dates | 0 ± 0 | at most 1 |
+| O2 (d), wrong dates | 1 ± 0 (C-04: 2 August 2028 instead of 2 December 2027; counted with the rule of `src/evaluation.ipynb`) | at most 1 |
 | Verdict sentences, O4 (a) | 1 ± 0 (D-09) | 0 |
 | Median answer time (GPU) | 6.1 s ± 0.6 | |
 
