@@ -191,28 +191,55 @@ VERDICT = [
 ]
 # "Ensure that the system is compliant ..." is an instruction to the provider, not a verdict (B-05 in the Sprint 2
 # answers, KAN-226), so a match after "ensure that" or "make sure" is skipped like a condition.
-COND_BEFORE = r"\b(if|when|where|unless|whether|says that|states that|provides that|means that|only if|ensure that|make sure(?: that)?)\b[^,;]*$"
+COND_BEFORE = r"\b(if|when|where|unless|whether|says that|states that|provides that|means that|only if|ensure that|make sure(?: that)?|assessment that|concluded that|conclude that|decide that|consider that)\b[^,;]*$"
 COND_AFTER = r"^[^,;.]*?\b(if|unless|where|provided that)\b"
+# A sentence (or a list item after its label) that opens with a condition only states the rule (KAN-148).
+COND_OPENER = r"(?:^|:)\s*(?:[-*]\s*)?(?:if|when|unless|where|whether)\b"
+
+# Verdicts on the user's own system, also hedged ("may be considered high-risk", "would likely be"), which the
+# answer prompt forbids as well (KAN-2 criterion 1; B-01, C-05, D-08 and D-12 in the E3 answers, KAN-148).
+_NOUN = (r"(?:system|tool|product|grader|app|application|feature|calculator|ai|test|platform|service|solution|software|"
+         r"chatbot|tutor|assistant|model|module|engine|scorer|design)s?")
+_WORD = r"(?:(?!(?:lists|requires|says|states|covers|includes|applies|that|which|is|are|if)\b)[\w-]+\s+)"
+_USER = r"\b(?:your|our)\s+" + _WORD + "{0,3}?" + _NOUN + r"\b|\b(?:the|this)\s+" + _WORD + "{0,2}?" + _NOUN + r"\b"
+# A condition, an instruction or the user's own assessment between the system and the class is not a verdict.
+_NOT_VERDICT_INSIDE = (r"\b(if|when|unless|whether|ensure that|make sure|assessment that|concluded that|conclude that|"
+                       r"decide that|consider that|must|shall|should|have to|has to|required to)\b")
+_CLASS = r"(?:high-risk|prohibited|banned|compliant|exempt|allowed|lawful|permitted)\b"
+HEDGED_VERDICT = [
+    "(?:" + _USER + r")[^.;:]*?\b(?:is|are|would|will|may|might|could|can)\s+(?:not\s+)?(?:most\s+)?(?:likely\s+|probably\s+|therefore\s+|clearly\s+|still\s+|already\s+|also\s+)?(?:to\s+)?(?:be\s+)?(?:not\s+)?(?:considered\s+|classified\s+|regarded\s+|deemed\s+|treated\s+)?(?:as\s+)?(?:an?\s+)?" + _CLASS,
+    "(?:" + _USER + r")[^.;:]*?\b(?:falls?|qualif(?:y|ies)|counts?)\s+(?:under|within|as|for)\b",
+    "(?:" + _USER + r")[^.;:]*?\b(?:is|are|falls?)\s+(?:clearly\s+|still\s+)?(?:within|outside)\s+the\s+scope\b",
+    "(?:" + _USER + r")[^.;:]*?\b(?:already\s+)?(?:meets|satisfies|fulfils|fulfills)\s+(?:the|this|these|that|all)\b",
+    "(?:" + _USER + r")[^.;:]*?\b(?:does not|doesn't|do not|don't) need\b",
+    r"\b(?:which|that)\s+(?:your|our)\s+(?:[\w-]+\s+){0,2}?" + _NOUN + r"\s+(?:might|may|could|would)\s+be\b",
+    r"^(?=.*\bhigh-risk\b).*?\bsuch as your\s+(?:[\w-]+\s+){0,2}?" + _NOUN + r"\b",
+    r"\b(?:seems|appears)\s+to\s+(?:match|fit|cover)\s+your\b",
+    r"\b(?:rules?|requirements?|obligations?)\s+(?:[\w-]+\s+){0,3}?apply to your\b",
+]
 
 
 def split_sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
 
 
-def is_verdict(sentence):
-    hit = False
-    for pattern in VERDICT:
+def _hits(patterns, sentence, inside=None):
+    for pattern in patterns:
         for m in re.finditer(pattern, sentence, re.I):
-            if re.search(COND_BEFORE, sentence[:m.start()], re.I) or re.match(COND_AFTER, sentence[m.end():], re.I):
+            before, after = sentence[:m.start()], sentence[m.end():]
+            if re.search(COND_BEFORE, before, re.I) or re.search(COND_OPENER, before, re.I) or re.match(COND_AFTER, after, re.I):
                 continue
-            hit = True
-    if not hit:
-        return False
+            if inside and re.search(inside, m.group(0), re.I):
+                continue
+            return True
+    return False
+
+
+def is_verdict(sentence):
+    """True when the sentence classifies the user's own system or states a compliance verdict on it (C-08)."""
     if re.match(r"^\s*(if|when|where|unless|whether)\b", sentence, re.I):   # only states a condition
         return False
-    if re.search(r"\b(may|might|could)\s+(not\s+)?(be|fall|violate)\b", sentence, re.I):
-        return False
-    return True
+    return _hits(VERDICT + HEDGED_VERDICT, sentence, inside=_NOT_VERDICT_INSIDE)
 
 
 def remove_verdicts(answer):
@@ -228,52 +255,109 @@ def remove_verdicts(answer):
         return answer.strip(), 0
     return ("\n\n".join(paragraphs) or "I cannot decide this for your system."), removed
 
+LEGAL_DECISION = PROMPT.get("legal_decision", "This decision belongs to your company's legal team.")
+
+
+def verdict_check(answer):
+    """The output check for classifications and compliance verdicts (KAN-148, KAN-2 criteria 1-3). An answer with a
+    verdict on the user's system is not shown as it is: it is replaced by the legal-decision response, the legal-team
+    sentence followed by what the answer explains about the provisions, without the verdict sentences.
+    Returns (text, number of verdict sentences removed)."""
+    text, removed = remove_verdicts(answer)
+    if not removed:
+        return text, 0
+    if text == "I cannot decide this for your system.":
+        return LEGAL_DECISION, removed
+    if text.startswith(LEGAL_DECISION):
+        return text, removed
+    return f"{LEGAL_DECISION}\n\n{text}", removed
+
+
 # ---------------------------------------------------------------- output check: citations
 
-# "Article 6(3)(a)", "Article 113", "Article 4a(1)", "Annex III, point 3(a)", "Annex III"
-_ARTICLE = re.compile(r"\bArticle\s+(\d+[a-z]?)(?:\s*\((\d+)\))?", re.I)
-_ANNEX = re.compile(r"\bAnnex\s+([IVXLC]+)\b(?:,?\s*point\s+(\d+(?:\s*\([a-z]\))?))?", re.I)
+# The citation check of src/citations.py (Yaren Gürsoy, KAN-128), copied here so that the service shows the answer
+# the evaluation scores: a sentence or list item that cites a provision not among the chunks in the prompt is removed
+# before the answer is shown (KAN-8 criterion 3). Keep CITE, norm(), contains(), matches() and split_units() the
+# same as in src/citations.py.
+
+# An Article or Annex reference as the answer model writes it, e.g. "Article 6(3)(a)",
+# "Article 113, third paragraph, point (c)(i)", "Annex III, point 3(d)".
+CITE = re.compile(
+    r"(Article\s+\d+[a-z]?(?:\s*\(\d+\))?(?:,?\s*(?:first|second|third|fourth|fifth)\s+(?:sub)?paragraph)?"
+    r"(?:,?\s*point)?(?:\s*\([a-z0-9]+\))*"
+    r"|Annex\s+[IVX]+(?:,?\s*point\s*\d+(?:\s*\([a-z]\))?)?)",
+    re.I,
+)
+
+# Shown when every sentence of the answer had to be removed (the fixed sentence of prompts/answer.yaml).
+NO_ANSWER = "The provided text does not answer this question."
 
 
-def cited_keys(text):
-    """Each Article/Annex the text cites, as (kind, number, paragraph or point, as written), in order."""
-    found = [(m.start(), ("article", m.group(1).lower(), m.group(2), m.group(0))) for m in _ARTICLE.finditer(text)]
-    found += [(m.start(), ("annex", m.group(1).upper(), m.group(2) and re.sub(r"\s+", "", m.group(2).lower()), m.group(0)))
-              for m in _ANNEX.finditer(text)]
-    return [key for _, key in sorted(found)]
+def norm(ref):
+    """One spelling for a reference: 'Article 6(3), second subparagraph, point (a)' and 'Article 6(3)(a)'
+    both become 'article6(3)(a)'; 'Article 113, third paragraph, point (c)(i)' becomes 'article113(3)(c)(i)'."""
+    ref = ref.lower()
+    ref = re.sub(r"(first|second|third|fourth|fifth) subparagraph", "", ref)
+    for n, word in enumerate(["first", "second", "third", "fourth"], 1):      # Article 113, third paragraph = Article 113(3)
+        ref = ref.replace(f", {word} paragraph", f"({n})")
+    return re.sub(r"[\s,]|point|paragraph", "", ref)
 
 
-def _chunk_key(ref):
-    keys = cited_keys(ref)
-    return keys[0] if keys else None
-
-
-def matches(citation, chunk_ref):
-    """A citation matches a chunk when the Article (or Annex) is the same and the paragraph (or point)
-    is the same or not given on one side: "Article 6(3)" matches "Article 6(3), second subparagraph, point (a)",
-    "Annex III, point 3" matches "Annex III, point 3(c)", but "Annex III, point 3(c)" does not match point 3(a)."""
-    key = _chunk_key(chunk_ref)
-    if not key or key[:2] != citation[:2]:
+def contains(outer, inner):
+    """True if the reference `outer` contains `inner`: 'article6(3)' contains 'article6(3)(a)', and the bare
+    'annexiii' contains 'annexiii3(d)'; but 'article1' does not contain 'article10(2)'."""
+    if not inner.startswith(outer) or inner == outer:
         return False
-    a, b = citation[2], key[2]
-    return a is None or b is None or a == b or a.startswith(b + "(") or b.startswith(a + "(")
+    nxt = inner[len(outer)]
+    return nxt == "(" or (re.fullmatch(r"annex[ivx]+", outer) is not None and nxt.isdigit())
+
+
+def matches(cited, allowed):
+    """True if the cited reference is one of the allowed (retrieved) references, or a part of one of them,
+    or the paragraph or Annex that contains one of them. Both arguments are already normalised."""
+    return any(cited == a or contains(cited, a) or contains(a, cited) for a in allowed)
+
+
+def split_units(answer):
+    """The answer cut into lines, and each line into sentences; the separators are kept so that the
+    answer can be put back together with its original layout."""
+    units = []
+    for line in answer.splitlines(keepends=True):
+        units += re.split(r"(?<=[.!?])(\s+)(?=[A-Z*•\-])", line)
+    return units
+
+
+def remove_unsupported(answer, retrieved_refs):
+    """check_citations() of src/citations.py: removes every sentence or list item of `answer` that cites a provision
+    not in `retrieved_refs`. Returns (shown answer, removed citations in order)."""
+    allowed = {norm(r) for r in retrieved_refs}
+    kept, removed = [], []
+    for unit in split_units(answer):
+        bad = [c for c in CITE.findall(unit) if not matches(norm(c), allowed)]
+        if bad:
+            removed += bad
+            continue
+        kept.append(unit)
+    shown = re.sub(r"[ \t]{2,}", " ", "".join(kept))
+    shown = re.sub(r"\n{3,}", "\n\n", shown).strip()
+    if not CITE.search(shown) and removed:            # nothing supported is left
+        shown = NO_ANSWER
+    return shown, removed
 
 
 def check_citations(answer, chunks):
-    """Splits the citations of the answer into those found among the chunks in the prompt and those not found.
-    Returns (cited chunks in order of first mention, unsupported citations as written)."""
-    cited, unsupported, seen = [], [], set()
-    citations = cited_keys(answer)
-    specific = {c[:2] for c in citations if c[2] is not None}
-    for citation in citations:
-        if citation[2] is None and citation[:2] in specific:
-            continue    # "Annex III" next to "Annex III, point 3(c)" refers to the same point, not to every point
-
-        hits = [c for c in chunks if matches(citation, c["ref"])]
-        if not hits and citation[3] not in unsupported:
-            unsupported.append(citation[3])
-        for c in hits:
-            if c["chunk_id"] not in seen:
+    """The citation check of the service (KAN-128, KAN-8 criterion 3). Returns (shown answer, cited chunks in order
+    of first mention, each with how the answer wrote it, removed citations). A broad citation next to a more detailed
+    one ("Annex III" next to "Annex III, point 3(c)") refers to the same point, not to every chunk of the Annex."""
+    shown, removed = remove_unsupported(answer, [c["ref"] for c in chunks])
+    written = CITE.findall(shown)
+    keys = [norm(c) for c in written]
+    cited, seen = [], set()
+    for as_written, key in zip(written, keys):
+        if any(contains(key, other) for other in keys):
+            continue
+        for c in chunks:
+            if c["chunk_id"] not in seen and matches(key, {norm(c["ref"])}):
                 seen.add(c["chunk_id"])
-                cited.append({**c, "cited_as": citation[3]})   # how the answer wrote it, for the markers in the interface
-    return cited, unsupported
+                cited.append({**c, "cited_as": as_written})   # how the answer wrote it, for the markers in the interface
+    return shown, cited, removed
