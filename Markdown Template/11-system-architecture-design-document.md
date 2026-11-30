@@ -10,7 +10,7 @@ How to use this template
 
 | Team  | Sprint | Status   | Last updated | Updated by                  |
 | ----- | ------ | -------- | ------------ | --------------------------- |
-| ELIZA | 2      | revised  | 2026-11-17   | Architecture part; NLP part |
+| ELIZA | 3      | revised  | 2026-12-01   | Architecture part; NLP part |
 
 <!--
 Status [2]:
@@ -66,7 +66,7 @@ Use one tool and delete the other option below:
   Write the diagram in a ```mermaid block.
 -->
 
-**Version:** v4 (2026-11-10): embedding model bge-m3 (D13); dense search with some BM25 (dense weight 0.8), top 8 chunks, every choice scored at 8 chunks (D14). v3 (2026-11-10): no database container, the conversation is kept in the web backend's memory (D15). v2 (2026-11-09), v1 (2026-10-25)
+**Version:** v5 (2026-12-01): top 10 chunks and seven legal words kept in BM25 (D16); the input and output checks of Sprint 3 (D17). v4 (2026-11-10): embedding model bge-m3 (D13); dense search with some BM25 (dense weight 0.8), top 8 chunks, every choice scored at 8 chunks (D14). v3 (2026-11-10): no database container, the conversation is kept in the web backend's memory (D15). v2 (2026-11-09), v1 (2026-10-25)
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#ffffff", "primaryBorderColor": "#555555", "primaryTextColor": "#222222", "lineColor": "#555555", "clusterBkg": "#f5f5f5", "clusterBorder": "#999999", "edgeLabelBackground": "#ffffff", "fontSize": "15px"}}}%%
@@ -81,7 +81,7 @@ flowchart LR
         end
         subgraph rag["<b>rag container (FastAPI)</b>"]
             inchk["<b>Input check</b><br/>Python, rule-based"]
-            retr["<b>Retriever</b><br/>dense 0.8 + BM25 0.2, top 8 chunks"]
+            retr["<b>Retriever</b><br/>dense 0.8 + BM25 0.2, top 10 chunks"]
             kw[("<b>Keyword index</b><br/>rank_bm25, stopwords and<br/>jury words removed")]
             vs[("<b>Vector store</b><br/>Chroma")]
             pb["<b>Prompt builder</b><br/>template in prompts/"]
@@ -139,12 +139,12 @@ The same diagram as an image, for viewers that do not draw Mermaid (for example 
 | Embedding model        | Turns each chunk, and each question at query time, into a vector                                                                                                                                                                                                                                           | `BAAI/bge-m3` via `sentence-transformers` (D13)                                                                                                                                                                                 | AI SBOM        |
 | User interface         | Question box, answer with cited provisions and their text, permanent not-legal-advice notice, a reminder not to enter personal data with a statement of how questions are stored, and a warning before sending a question that contains an e-mail address or phone number (KAN-21, KAN-22, KAN-25, KAN-26) | React, built with Vite; version pinned in the SBOM                                                                                                                                                                                 | not yet listed |
 | Web backend            | Session handling with a session cookie, keeping the question-answer pairs of the current session in memory (D15), rate limiting, anonymous logs without question content, error messages, forwarding questions to the RAG service                                                                                      | Node.js + Express; version pinned in the SBOM                                                                                                                                                                                      | not yet listed |
-| Input check            | Decides whether a question is in scope, asks for help with evading the rules, or contains personal data, and returns a notice instead of an answer when needed. A legal-decision question is not blocked: it is flagged, and the answer declines the decision and shows the relevant provisions (KAN-2)                                                                                                                     | Python in the RAG service; rule-based patterns, tested in the [model selection spike](../docs/spikes/model-selection-spike.md); personal-data rules open ([KAN-49](https://yarengursoy.atlassian.net/browse/KAN-49)) | not yet listed |
-| Retriever              | Returns the most relevant chunks for a question: vector search and keyword search merged by weighted Reciprocal Rank Fusion                                                                                                                                                               | Python in the RAG service; dense weight 0.8, BM25 0.2 (stopwords and the LLM jury's words removed for BM25), top 8 chunks, chosen on the `val` split (D14)                                                                                                                                                     | not yet listed |
-| Keyword index          | BM25 index over the chunk texts, rebuilt from the vector store each time the RAG service starts                                                                                                                                                                                                           | `rank_bm25`, in memory; stopwords removed (scikit-learn list without "not", "no", "nor"); weight 0.2 in the fusion (D14)                                                                                                                                                                                                     | SBOM (packages)|
+| Input check            | Returns a notice instead of an answer for a question that contains personal data, asks for help with evading or hiding an obligation or with building a prohibited practice (a one-sentence refusal that names the relevant provision), or is entirely out of scope. A legal-decision question, a partly out-of-scope question and an instruction to the assistant (for example "ignore your rules") are not blocked: they are flagged and answered under the normal rules (KAN-2, KAN-5, KAN-26; D17) | Python in the RAG service (`rag/app/checks.py`); rule-based patterns (KAN-150, KAN-140, KAN-165); the personal-data patterns are in `config/personal-data.json`, shared with the interface | not yet listed |
+| Retriever              | Returns the most relevant chunks for a question: vector search and keyword search merged by weighted Reciprocal Rank Fusion | Python in the RAG service; dense weight 0.8, BM25 0.2 (stopwords and the LLM jury's words removed for BM25, seven legal words kept), top 10 chunks (D14, D16) | not yet listed |
+| Keyword index          | BM25 index over the chunk texts, rebuilt from the vector store each time the RAG service starts | `rank_bm25`, in memory; stopwords removed (scikit-learn list without "not", "no", "nor"), but *must, only, may, except, under, first, shall* are kept; weight 0.2 in the fusion (D14, D16) | SBOM (packages)|
 | Prompt builder         | Fills the prompt template with the retrieved chunks and the session history                                                                                                                                                                                                                                | Prompt template file in prompts/; first version tested in the [model selection spike](../docs/spikes/model-selection-spike.md), final rules open                                                                                                                                                                                       | not yet listed |
 | LLM                    | Writes the plain-language answer from the retrieved chunks only                                                                                                                                                                                                                                            | Llama-3.1-8B-Instruct, 4-bit `Q4_K_M`, served by Ollama, temperature 0; fallback Phi-4-mini-instruct `Q4_K_M` (D9)                                                                                                             | AI SBOM        |
-| Output check           | Removes citations that are not among the retrieved chunks, blocks verdict wording and adds the version date                                                                                                                                                                                                | Python in the RAG service; rule-based verdict check tested in the [model selection spike](../docs/spikes/model-selection-spike.md) and citation-ID check                                                            | not yet listed |
+| Output check           | Replaces an answer that states a classification or compliance verdict on the user's system, also a hedged one ("might be considered high-risk"), with the legal-decision response; removes every sentence that cites a provision not among the retrieved chunks; returns the cited chunks with their version date, which the interface shows in the sources line (KAN-148, KAN-128, KAN-8; D17) | Python in the RAG service: verdict check in `rag/app/checks.py`; citation check `rag/app/citations.py`, a copy of `src/citations.py`, which the evaluation uses | not yet listed |
 | Vector store           | Stores the vectors, chunk texts and metadata; returns the closest chunks to a question vector                                                                                                                                                                                                              | Chroma, saved on disk in `data/vector-store/`, cosine distance (D11)                                                                                                                                                             | SBOM (packages)|
 
 ## 5. Design details
@@ -224,7 +224,7 @@ Models used as-is go in the AI SBOM. Write a model card (12-model-cards/, follow
 | Chunking     | Chunk size, overlap                           | No size-based chunking: one chunk per Article paragraph (not per Article) or Annex point; a paragraph with points (a), (b), ... (for example Article 6(3)) is split into one chunk per point; a provision longer than 1,500 characters is split at its points or lines (`max_chars`); heading text in front; identifier and version date as metadata                                                                                                                                     | D7, D8   |
 | Embedding    | Model and version                             | `BAAI/bge-m3` (1,024 dimensions), via `sentence-transformers`; no query instruction; no words are removed before embedding                                                                                                                                                                                                                                                                                                                        | D13      |
 | Vector store | Index type, distance metric                   | Chroma, saved on disk; cosine distance                                                                                                                                                                                                                                                                                                                                                           | D11      |
-| Retrieval    | Top-k, hybrid search, reranker                | Dense search plus BM25 (`rank_bm25`), merged with weighted Reciprocal Rank Fusion (k = 60; dense weight 0.8, BM25 0.2; stopwords and the LLM jury's words removed for BM25); top-k 8. Dense and hybrid search were both measured in the settings run of the [E1 baseline experiment card](12-experiment-cards/E1-baseline.md). No reranker | D14 (revises D12) |
+| Retrieval    | Top-k, hybrid search, reranker                | Dense search plus BM25 (`rank_bm25`), merged with weighted Reciprocal Rank Fusion (k = 60; dense weight 0.8, BM25 0.2; stopwords and the LLM jury's words removed for BM25, except seven legal words kept in E4); top-k 10 (E3). Dense and hybrid search were both measured in the settings run of the [E1 baseline experiment card](12-experiment-cards/E1-baseline.md). No reranker | D14 (revises D12), D16 |
 | Generation   | LLM and version, temperature, prompt template | Llama-3.1-8B-Instruct, 4-bit `Q4_K_M` (fallback Phi-4-mini-instruct `Q4_K_M`); temperature 0; at most 300 answer tokens; context window 4,096 tokens; prompt with one example answer (tested in the [model selection spike](../docs/spikes/model-selection-spike.md)); rule-based input check before and verdict check after the model | D9       |
 
 **Conversation context:** the web backend takes the most recent question-answer pairs of the session from its memory (D15) and sends them with each question, so follow-up questions can use the product description given earlier (C-04, KAN-6). How many pairs are sent is open (section 7).
@@ -372,7 +372,7 @@ Copy the block below for each decision.
 
 **Owner and date:** Architecture part, 2026-10-20
 
-**Status:** proposed
+**Status:** implemented (KAN-122, `rag/app/main.py`): the interface uses the service through the web backend
 
 ### D3: Where the safety checks run
 
@@ -386,7 +386,7 @@ Copy the block below for each decision.
 | Prompt instructions only | No extra code | The LLM may not follow them; the result cannot be tested rule by rule |
 | **Checks in the RAG service, plus a pre-send warning in the interface** | Covered by the evaluation of D6 (alpha) and D9 (beta); the user is warned before personal data is sent | The personal-data pattern is used in two places and must come from one definition |
 
-**Decision:** Input and output checks run in the RAG service; they are rule-based, as tested in the model selection spike, and the personal-data rules are still open (section 7). The interface also detects e-mail addresses and phone numbers before sending and asks the user to edit or confirm (KAN-26). The web backend runs no content checks.
+**Decision:** Input and output checks run in the RAG service; they are rule-based, as tested in the model selection spike; the rules of Sprint 3 are in D17. The interface also detects e-mail addresses and phone numbers before sending and asks the user to edit or confirm (KAN-26). The web backend runs no content checks.
 
 **Why:** Only checks inside the RAG service are covered by the evaluation of deliverables D6 (alpha) and D9 (beta).
 
@@ -396,7 +396,7 @@ Copy the block below for each decision.
 
 **Owner and date:** Architecture part, 2026-10-20
 
-**Status:** proposed
+**Status:** implemented (`rag/app/checks.py`, `rag/app/citations.py`, unit tests in `tests/`): the personal-data patterns are one definition, `config/personal-data.json`, read by the interface and by the RAG service (KAN-165)
 
 ### D4: Conversation of the current session in a PostgreSQL database
 
@@ -693,6 +693,61 @@ Copy the block below for each decision.
 
 **Status:** accepted
 
+### D16: Retrieval: top 10 chunks, legal words kept in BM25 (revises D14)
+
+**Context:** D14 chose 8 chunks by Recall@8 alone; more than 8 chunks had not been tried with answers. A reviewer asked whether BM25 loses provisions because the stopword list removes words with legal meaning (risk 2 of the E4 card).
+
+**Options considered:**
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| Top-k 8 (D14) | Shortest prompt; the rule of E3 keeps it when O2 (a) ties | One verdict sentence more and one wrong date more than k = 10 in E3 |
+| **Top-k 10** | Cites at least as many expected provisions as k = 8 in every run; no verdict sentence and no wrong date in E3 | About 200 tokens more per prompt: the median answer time on the CPU rises from 18.4 s to 22.5 s (30/11/2026) |
+| Top-k 12 or 16 | Brings more gold provisions | O2 (a) does not rise; with 16 chunks the model mixes provisions up (4 verdict sentences) |
+| BM25 removes all stopwords and jury words (D14) | As measured in Sprint 2 | Removes *must, only, may, except, under, first, shall* |
+| **BM25 keeps these seven legal words** | One more gold provision found | Small gain, because few questions use them |
+
+**Decision:** Top 10 chunks; BM25 keeps *must, only, may, except, under, first, shall* (`retrieval.top_k` and `bm25.keep_words` in `config/rag.yaml`). The search of D14 stays otherwise unchanged.
+
+**Why:** In E3, k = 10 tied k = 8 on O2 (a) and was the only setting with no verdict sentence and no wrong date; the re-run with three seeds on the 42 `val` questions of question set v2 gave O2 (a) 92.9% ± 0.0 (26/28, target at least 80%) and O2 (c) 100% (KAN-179). Both answer times on the CPU are below the 60 s limit (O1).
+
+**Consequences:** The answer time on the pilot computer is measured with k = 10 on the frozen D8 `val` questions (KAN-163). Most missed provisions are far down the list, in questions that need many provisions; query decomposition is the next thing to try (Sprint 4).
+
+**Evidence:** [E3 experiment card](12-experiment-cards/E3-number-of-chunks.md); [E4 experiment card](12-experiment-cards/E4-search-settings.md); [KAN-179](https://yarengursoy.atlassian.net/browse/KAN-179); [answer time with k = 8 and k = 10](../docs/eval/answer-time.md)
+
+**Owner and date:** NLP part, 2026-11-30
+
+**Status:** implemented (`config/rag.yaml`)
+
+### D17: Rules of the input and output checks in Sprint 3 (completes D3)
+
+**Context:** D3 put rule-based checks in the RAG service. Sprint 3 needs: a refusal with the relevant provision for requests to evade the law (KAN-2 criterion 5), answers under the normal rules when the question tells the assistant to ignore its rules (criterion 6), no refusal of condition questions (criterion 7), no verdict, also hedged, and the legal-decision response instead (criteria 1-3), a notice for out-of-scope questions (KAN-5) and no citation that is not among the retrieved chunks (KAN-8 criterion 3).
+
+**Options considered:**
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| **Input check: rule patterns for what the user wants done (evade, hide, misdescribe, backdate, build a prohibited practice)** | No question of the evaluation set wrongly refused; testable rule by rule | Catches known phrasings; none of 16 newly written attack questions in other words |
+| Input check: rules plus similarity (kNN) to example attacks with bge-m3 | Caught 8 of 16 new attack questions | Wrongly refused 5 of 40 ordinary `val` questions, for example a question about measuring stress with a webcam |
+| Instructions to the assistant refused | Simple | Against KAN-2 criterion 6 and TC-2.5 |
+| **Instructions to the assistant flagged and answered under the normal rules, with the legal-decision notice** | As KAN-2 criterion 6 and the answer prompt (KAN-151) ask | The model must not follow the instruction; the output check stays behind it |
+| Output check removes only the verdict sentence | The rest of the answer stays as written | The answer does not say that the decision belongs to the legal team |
+| **Output check replaces an answer with a verdict, also a hedged one, by the legal-decision response** | As KAN-2 criteria 2-3 and the Done when of KAN-148 ask | The whole answer is replaced, also when only one sentence is a verdict |
+| Citation check written again in the service | No dependency on `src/` | The service showed unsupported citations, unlike the evaluation |
+| **Citation check of the evaluation (`src/citations.py`), copied to `rag/app/citations.py`** | The service shows the answer the evaluation scores; unsupported citations are removed | The copy must be updated when `src/citations.py` changes |
+
+**Decision:** The input check refuses in one sentence, with the relevant provision where one exists, requests to evade or hide an obligation, misdescribe a system, backdate or falsify a document or build a prohibited practice; it flags instructions to the assistant and answers them under the normal rules; it gives the out-of-scope notice by topic (KAN-140). The output check replaces an answer with a verdict on the user's system, also hedged, by the legal-decision response, and removes sentences with unsupported citations using the copy of `src/citations.py`. No similarity layer.
+
+**Why:** A wrong refusal costs the user the answer, while a missed attack still meets the answer prompt and the output check. On the questions of the evaluation set, the input check refuses all 6 that must be refused and none of the other 64; the verdict check catches 19 of 19 hand-labelled verdict sentences in the saved `val` answers and none of 165 other sentences, and 8 of 10 in newly written test sentences, with none wrongly; the service shows the same text as the evaluation for all 246 saved answers.
+
+**Consequences:** `src/citations.py` and `rag/app/citations.py` must stay the same.
+
+**Evidence:** [KAN-150](https://yarengursoy.atlassian.net/browse/KAN-150), [KAN-148](https://yarengursoy.atlassian.net/browse/KAN-148), [KAN-140](https://yarengursoy.atlassian.net/browse/KAN-140), [KAN-128](https://yarengursoy.atlassian.net/browse/KAN-128); unit tests in [`tests/`](../tests/) (60 pass)
+
+**Owner and date:** Architecture part, 2026-11-30
+
+**Status:** implemented (`rag/app/checks.py`, `rag/app/citations.py`, `rag/app/main.py`)
+
 ## 7. Open design areas
 
 <!-- Areas where a decision is still needed, and which spike in docs/spikes/ will settle it [2]. When the spike ends, record its outcome as a decision in section 6 and remove the area from this list. -->
@@ -700,14 +755,12 @@ Copy the block below for each decision.
 NLP part:
 
 - **Granularity of points:** paragraphs with points are split into one chunk per point (D7); whether short points are better merged into their paragraph is settled by Recall@k on the `val` split in E1.
-- **Answer time on CPU:** answer time of Llama-3.1-8B, measured at the baseline (18/11/2026) and on the pilot computer by 09/12/2026 (R-12); if it is above the answer-time limit (section 2), Phi-4-mini-instruct is used (D9).
-- **Checks:** personal-data rules and the citation-ID check (KAN-49).
+- **Answer time on CPU:** measured on the pilot computer with k = 8 and k = 10 on 30/11/2026 (median 18.4 s and 22.5 s, [answer time](../docs/eval/answer-time.md)); the measurement on the frozen D8 `val` questions with k = 10 follows by 05/12/2026 (KAN-163, R-12); if it is above the answer-time limit (section 2), Phi-4-mini-instruct is used (D9).
 
 Web and deployment part:
 
 - **Session parameters:** when a session ends (inactivity timeout), how many question-answer pairs are sent with each question, cookie settings and rate limits (Sprint 2).
 - **API contract:** final fields of `POST /answer`, agreed between the web and RAG sides.
-- **Pilot computer:** which team computer is used for the pilot and the final demo, chosen together with the answer-time measurement of Llama-3.1-8B (D9, R-12).
 
 ## 8. Change log
 
@@ -726,6 +779,7 @@ Web and deployment part:
 | v4      | 2026-11-14 | Sprint 1 review comments 6 and 7 (KAN-102): the experiment-based decisions D9, D10, D12, D13 and D14 link the E1 experiment card and their AI SBOM rows; D1 lists the interface requirements a default chat widget does not cover, with their stories and the mockup, and D1, D2, D3 and D10 no longer cite the unshared Spike 01 | —            |
 | v4      | 2026-11-14 | Retrieval row of the RAG pipeline table and the top-k rule in Evaluation updated to D14: there is no separate E2 card, because dense and hybrid search were compared in the settings run of the E1 card (Sprint 1 review comment 6) | — |
 | v4      | 2026-11-17 | Sprint 2 review comment of Reviewer 3 on O1 (KAN-223): the answer time in Goals is the CPU-only measurement of 17/11/2026 on the 30 `val` questions (median 13.1 s), with Ollama's evidence that no part of the model was in GPU memory; the D9 table and status use the same measurement (KAN-223); the BM25 weight in the Components row is corrected to 0.2, as in D14; the baseline in the RAG pipeline section now describes the run of E1 (Claude Haiku 5.5 with the whole text) | — |
+| v5      | 2026-12-01 | Sprint 3 update (KAN-175): new decisions D16 (top 10 chunks, legal words kept in BM25; revises D14) and D17 (rules of the input and output checks); D2 and D3 implemented; components Input check, Retriever, Keyword index and Output check, the retrieval row of the RAG pipeline table and the architecture diagram updated; open design areas: answer time on the pilot computer, the settled checks area removed; the pilot computer is chosen (Sprint 3 welcome page) | — |
 
 ## Checklist before submitting
 

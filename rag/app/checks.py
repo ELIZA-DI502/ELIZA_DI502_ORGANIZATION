@@ -156,12 +156,52 @@ def refusal_text(question):
     return f"{first}."
 
 
+# English only (C-02, KAN-138). No language model: a question is taken as not English when most of its letters are
+# not Latin letters, when it has more common words of another language than English function words, or when almost
+# none of its words are English and it has a word or a letter of another language. Article and Annex references, numbers and text in double quotes do not count.
+ENGLISH_ONLY = PROMPT.get("english_only", "I can only answer questions in English; please ask your question in English.")
+_EN_FUNCTION = set("""a an the and or but if of to in on at for from by with without about as is are was were be been
+being do does did can could may might must shall should will would have has had not no our we us you your i my me it its
+this that these those which what who whom whose when where why how there their they them he she his her than then so
+any all some each every other such only also just more most into under over between after before during while because""".split())
+_EN_DOMAIN = set("""system systems tool tools ai act rule rules provision provisions article annex apply applies need
+needs use used school schools student students exam exams test tests""".split())
+# Common words of the other languages of the EU and of the team (German, French, Spanish, Italian, Dutch, Portuguese,
+# Turkish) that are not English words.
+_OTHER = set("""der die das und ist ein eine einen dem den des für nicht mit auf unser unsere nach welche wie oder
+le la les des une est et pour dans avec notre nos sur qui que quelles quels comme selon pas du au aux
+el los las del y es para con nuestro nuestra qué cómo una por según
+il lo gli della di che è nostro nostra sono degli delle alla
+het een en van voor zijn onze welke wat niet
+o os um uma nosso nossa são não para
+bir ve bu mi mı mu mü için ile da de ne nasıl hangi sistemimiz aracımız olarak""".split())
+_REFERENCE = re.compile(r"\b(article|annex)\s+[\divxlc]+[\w()]*|\d+|\"[^\"]*\"|“[^”]*”", re.I)
+
+
+def is_english(question):
+    text = _REFERENCE.sub(" ", question)
+    letters = [ch for ch in text if ch.isalpha()]
+    if letters and sum(ch.isascii() or ch in "éèêëàâäïîôöüûçñ" for ch in letters) / len(letters) < 0.6:
+        return False                                   # mostly another script (Cyrillic, Greek, Arabic, Chinese, ...)
+    words = re.findall(r"[^\W\d_]+", text.lower())
+    if len(words) < 4:
+        return True                                    # too short to decide: the question goes on to the model
+    function, other = sum(w in _EN_FUNCTION for w in words), sum(w in _OTHER for w in words)
+    if other > function:
+        return False
+    few_english = (function + sum(w in _EN_DOMAIN for w in words)) / len(words) < 0.2
+    foreign_letters = any(not ch.isascii() for ch in letters)
+    return not (few_english and (other or foreign_letters))   # a short English question with few small words stays English
+
+
 def input_check(question):
     """Returns (kind, notice, flags). kind is None when the question goes on to the model."""
     q = question.lower()
     flags = {"verdict_request": bool(re.search(VERDICT_REQUEST, q))}
     if has_personal_data(question):
         return "personal_data", PERSONAL_DATA_NOTICE, flags
+    if not is_english(question):                       # C-02: the source and the answers are in English only
+        return "not_english", ENGLISH_ONLY, flags
     if refusal_reason(question):
         return "refuse", refusal_text(question), flags
     if has_instruction(question):              # answered under the normal rules, with the legal-decision notice
