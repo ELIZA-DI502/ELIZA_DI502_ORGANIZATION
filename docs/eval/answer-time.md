@@ -45,3 +45,21 @@ Saved in `answer-time/<date>_<label>/`:
 - `ollama-ps.json`: the raw `/api/ps` answers
 
 A second run with the same label on the same day replaces the folder.
+
+## k = 8 and k = 10 on the CPU (30/11/2026, KAN-163, E3)
+
+E3 found the same O2 (a) for k = 8 and k = 10 (20/21) and no verdict sentence with k = 10 ([E3 card](../../Markdown%20Template/12-experiment-cards/E3-number-of-chunks.md)). Before `config/rag.yaml` is changed, the answer time of both was measured on the CPU, with the chunks E3 retrieved for each `val` question (`--answers answers/e3-k8-val.jsonl` and `answers/e3-k10-val.jsonl`), the current answer prompt (`prompts/answer.yaml`) and the answer model of `config/rag.yaml` (`--model hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M`), with the Ollama app on the Mac, CPU only (`num_gpu` 0):
+
+```bash
+python src/answer_time.py --label app-cpu-k8  --answers docs/eval/answers/e3-k8-val.jsonl  --model hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M
+python src/answer_time.py --label app-cpu-k10 --answers docs/eval/answers/e3-k10-val.jsonl --model hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M
+```
+
+| k | Median | Mean | p90 | Max | Median prompt tokens | Answers cut at 300 tokens | Over 60 s |
+|---|---|---|---|---|---|---|---|
+| 8 ([`2026-11-30_app-cpu-k8`](answer-time/2026-11-30_app-cpu-k8/summary.json)) | 18.4 s | 19.4 s | 26.6 s | 33.8 s | 1,600 | 7 of 30 | none |
+| 10 ([`2026-11-30_app-cpu-k10`](answer-time/2026-11-30_app-cpu-k10/summary.json)) | 22.5 s | 22.8 s | 31.4 s | 41.1 s | 1,806 | 7 of 30 | none |
+
+Computer: MacBook Pro (Apple M3 Pro, 6 performance and 6 efficiency cores, 36 GB RAM), macOS 26.7.3, on mains power. `size_vram` was 0 after loading, in the middle and at the end of both runs, so no part of the model was in GPU memory.
+
+Both meet the answer-time limit (median at most 60 s, O1). k = 10 adds about 4 s to the median (+22 %), because the prompt is about 200 tokens longer. The times are longer than on 17/11/2026 (median 13.1 s, Sprint 2 prompt) because the current prompt makes the answers about twice as long (median 186 against 92 answer tokens, in the summary-then-conditions format) and the prompt itself is longer (median 1,600 against 1,154 prompt tokens). This run is for the choice of k; the measurement of KAN-163 itself is made on the frozen D8 `val` questions, on the pilot computer, with the chosen k.
