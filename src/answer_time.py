@@ -123,6 +123,9 @@ def main():
     p.add_argument("--label", help="name of the results folder after the date (default: the device)")
     p.add_argument("--model", default=GENERATION["model"], help=f"Ollama model (default: {GENERATION['model']})")
     p.add_argument("--ids", nargs="*", help="only these val question IDs")
+    p.add_argument("--answers", default="docs/eval/answers/val-with-retrieval-chunks.jsonl",
+                   help="saved answers whose chunks each question gets (default: the Sprint 2 baseline, 8 chunks); "
+                        "for example docs/eval/answers/e3-k10-val.jsonl for k = 10 (E3, KAN-163)")
     p.add_argument("--cold", action="store_true",
                    help="reload the model before every question, so no part of the prompt comes from Ollama's cache (stricter, slower)")
     a = p.parse_args()
@@ -130,7 +133,8 @@ def main():
     chunks = {c["chunk_id"]: c for c in map(json.loads, open(ROOT / "data" / "chunks.jsonl", encoding="utf-8"))}
     val = list(csv.DictReader(open(ROOT / "docs" / "eval" / "eval-set-v1-val.csv", encoding="utf-8-sig")))
     by_id = {q["id"]: q for q in val}
-    baseline = {r["id"]: r for r in map(json.loads, open(ROOT / "docs" / "eval" / "answers" / "val-with-retrieval-chunks.jsonl", encoding="utf-8"))}
+    baseline = {r["id"]: r for r in map(json.loads, open(ROOT / a.answers, encoding="utf-8"))}
+    k = sorted({len(r["chunks"]) for r in baseline.values()})
     ids = a.ids or [q["id"] for q in val]
     unknown = [i for i in ids if i not in by_id]
     if unknown:
@@ -211,7 +215,7 @@ def main():
     times = sorted(x["answer_time_s"] for x in rows)
     med = statistics.median(times)
     summary = {"date": datetime.datetime.now().isoformat(timespec="minutes"), "device": a.device, "placement": where_end,
-               "ollama": version, "model": model, "options": options, "cold": a.cold, "questions": len(rows),
+               "ollama": version, "model": model, "options": options, "cold": a.cold, "answers": a.answers, "chunks_per_question": k, "questions": len(rows),
                "load_s": round(load_s, 1), "median_s": round(med, 1), "mean_s": round(statistics.mean(times), 1),
                "p90_s": times[round(0.9 * (len(times) - 1))], "min_s": times[0], "max_s": times[-1],
                "over_60_s": [x["id"] for x in rows if x["answer_time_s"] > 60], "O1_met": med <= 60, "machine": info,

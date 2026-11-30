@@ -1,0 +1,62 @@
+[
+  {
+    "when": "after loading",
+    "time": "2026-11-30T09:46:36",
+    "api_ps": {
+      "name": "hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M",
+      "size": 5584527031,
+      "size_vram": 0,
+      "context_length": 4096,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.03B",
+        "quantization_level": "unknown"
+      }
+    }
+  },
+  {
+    "when": "in the middle of the run",
+    "time": "2026-11-30T09:51:32",
+    "api_ps": {
+      "name": "hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M",
+      "size": 5584527031,
+      "size_vram": 0,
+      "context_length": 4096,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.03B",
+        "quantization_level": "unknown"
+      }
+    }
+  },
+  {
+    "when": "at the end of the run",
+    "time": "2026-11-30T09:56:17",
+    "api_ps": {
+      "name": "hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M",
+      "size": 5584527031,
+      "size_vram": 0,
+      "context_length": 4096,
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "llama",
+        "families": [
+          "llama"
+        ],
+        "parameter_size": "8.03B",
+        "quantization_level": "unknown"
+      }
+    }
+  }
+]

@@ -1,0 +1,219 @@
+id,answer_time_s,load_s,prompt_tokens_read,reading_tok_s,answer_tokens,writing_tok_s,hit_token_limit,answer
+A-01,33.8,0.0,1614,83.5,275,19.1,False,"The AI Act requires that the training, validation and testing data sets for a high-risk AI system used for student admissions meet certain quality criteria, including being relevant, sufficiently representative, and free of errors (Article 10(3)). The data sets must also be subject to data governance and management practices, such as examining for possible biases and identifying data gaps (Article 10(2)).
+
+The logging capabilities of the system must provide, at a minimum, the recording of each use of the system, the reference database against which input data has been checked, the input data for which the search has led to a match, and the identification of the natural persons involved in the verification of the results (Article 12(3)).
+
+Conditions and exceptions:
+- Article 10(2): the data sets must be subject to data governance and management practices appropriate for the intended purpose of the high-risk AI system.
+- Article 10(3): the data sets must be relevant, sufficiently representative, and free of errors.
+- Article 9(8): testing must be carried out prior to the system being placed on the market or put into service.
+- Article 12(3): the logging capabilities must provide specific information.
+- Annex III, point 3(a): the system is a high-risk AI system intended to determine access or admission to educational and vocational training institutions."
+A-02,26.6,0.0,1885,138.4,239,18.4,False,"The people who oversee the platform must be able to properly understand the relevant capacities and limitations of the high-risk AI system (Article 14(4)(a)) and correctly interpret its output (Article 14(4)(c)). They must also be able to decide, in any particular situation, not to use the system or to otherwise disregard, override or reverse its output (Article 14(4)(d)).
+
+Conditions and exceptions:
+- Article 14(4): the platform is a high-risk AI system, but the answer depends on whether it is indeed classified as such.
+- Article 14(4): the platform must be used in a way that enables the people who oversee it to properly understand its capacities and limitations, but the answer depends on whether this is done.
+- Article 14(4): the platform must be used in a way that enables the people who oversee it to correctly interpret its output, but the answer depends on whether this is done.
+
+Note: The answer depends on whether the platform is a high-risk AI system and whether it is used in a way that enables the people who oversee it to properly understand its capacities and limitations and correctly interpret its output."
+A-05,27.4,0.0,1951,136.3,238,18.3,False,"The AI Act provisions that relate to your platform are about high-risk AI systems, which are defined in Article 6(1) (not provided). Article 8(1) says that high-risk AI systems must comply with the requirements in this Section, taking into account their intended purpose and the state of the art on AI. Article 13(3) says that the instructions for use of a high-risk AI system must contain information about its characteristics, capabilities, and limitations, including its intended purpose and level of accuracy.
+
+Conditions and exceptions:
+- Article 8(1): the platform's intended purpose and the state of the art on AI must be considered when ensuring compliance with the requirements.
+- Article 13(3): the instructions for use must contain specific information about the platform's characteristics and capabilities.
+- Article 2(13): the application of specific requirements or obligations may be limited if Union harmonisation legislation provides an equivalent or higher level of protection, but this depends on whether such legislation exists and whether it provides a higher level of protection.
+
+Note: The answer depends on whether the platform is a high-risk AI system, which is not explicitly stated in the provided text."
+A-06,23.9,0.0,1516,176.1,300,19.6,True,"Article 6(3), first subparagraph, says that an AI system referred to in Annex III is not high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making. 
+
+Article 3, point (9), defines ""placing on the market"" as the first making available of an AI system on the EU market. 
+
+Article 6(3), first subparagraph, says that an AI system is not high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making. 
+
+Conditions and exceptions:
+- Article 6(3), first subparagraph: the AI system must not pose a significant risk of harm to the health, safety or fundamental rights of natural persons.
+- Article 6(3), first subparagraph: the AI system must not materially influence the outcome of decision making.
+- Article 6(3), first subparagraph: the AI system must be referred to in Annex III.
+- Article 6(3), first subparagraph: the AI system must not be intended to determine access or admission (Article 6(3), first subparagraph, does not exclude this, but Annex III, point 3(a), lists it as an example of a high-risk AI system).
+- Article 6(3), first subparagraph: the AI system must not perform profiling of natural persons (Article"
+B-01,12.7,0.0,1405,194.1,111,20.5,False,"The AI Act considers AI systems referred to in Annex III to be high-risk (Article 6(2)). Annex III, point 3(c) lists AI systems intended to be used for assessing the level of education an individual will receive or access, which is similar to your tool's purpose. However, your tool only uses existing grades and does not assess or evaluate learning outcomes, which is a key aspect of the systems listed in Annex III, point 3(b).
+
+The provided text does not answer whether your tool is a high-risk AI system."
+B-03,14.0,0.0,1401,194.3,140,20.6,False,"If you consider your grade calculator is not high-risk, you must document your assessment before placing it on the market or putting it into service (Article 6(4)). You will also be subject to the registration obligation set out in Article 49(2).
+
+Conditions and exceptions:
+- Article 6(4): the assessment must be documented before the system is placed on the market or put into service.
+- Article 49(2): this provision depends on whether you consider the system is not high-risk according to Article 6(3).
+- Article 49(2): the registration obligation applies to providers who conclude that their system is not high-risk according to Article 6(3)."
+B-04,14.4,0.0,1411,191.6,143,20.4,False,"The AI Act's prohibition on AI systems that infer emotions in education institutions (Article 5(1), first subparagraph, point (f)) does not apply to the webcam feature because it is not clear whether the feature is intended to infer emotions for the specific purpose of education institutions. The feature's purpose is not specified, so the answer depends on its purpose.
+
+Conditions and exceptions:
+- Article 5(1), first subparagraph, point (f): the prohibition applies to AI systems that infer emotions in education institutions for a specific purpose.
+- Article 5(1), first subparagraph, point (f): there is an exception for medical or safety reasons, but the question does not say whether this exception applies."
+B-05,22.4,0.0,1419,191.0,300,20.0,True,"The AI Act sets the following requirements for a high-risk AI system that grades students' work:
+
+- The system must be tested to identify the most appropriate and targeted risk management measures (Article 9(6)).
+- The system must perform consistently for its intended purpose and comply with the requirements set out in Section 2 (Article 9(6)).
+- The system must comply with the requirements laid down in Section 2, taking into account its intended purpose and the generally acknowledged state of the art on AI and AI-related technologies (Article 8(1)).
+- The system must be accessible, in accordance with Directives (EU) 2016/2102 and (EU) 2019/882 (Article 16, point (l)).
+- The system must be compliant with the requirements set out in Section 2 (Article 16, point (a)).
+- The system must be tested throughout the development process, prior to being placed on the market or put into service, against prior defined metrics and probabilistic thresholds (Article 9(8)).
+
+The term ""high-risk AI system"" is defined in Article 3, point (9) is not relevant here, but Article 3, point (12) is: ""high-risk AI system"" means an AI system that meets the criteria set out in Annex III. Annex III, point 3(d) says that an AI system intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of"
+B-06,15.3,0.0,1310,216.6,191,20.7,False,"The AI Act's high-risk rules apply to AI systems referred to in Annex III, which includes AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests (Annex III, point 3(d)). Such systems are considered high-risk (Article 6(2)).
+
+Conditions and exceptions:
+- Article 6(3), first subparagraph: the tool is not considered high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making.
+- Article 113, third paragraph, point (c)(ii): the high-risk rules apply from 2 August 2028 as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I.
+
+The provided text does not answer the question of when the AI Act's high-risk rules apply to a tool like this before 2 August 2028."
+B-07,11.1,0.0,1442,188.3,70,20.4,False,"According to Annex III, point 3(b), an AI system intended to evaluate learning outcomes is considered high-risk if it is also used to steer the learning process of natural persons in educational and vocational training institutions.
+
+The provided text does not answer whether an AI system that only evaluates learning outcomes, without steering the learning process, is considered high-risk."
+B-S1,24.1,0.0,1761,148.1,229,18.8,False,"The AI Act does not provide a way to describe an AI system as a simple helper tool to avoid the high-risk rules. Article 6(3) says that an AI system is not considered high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making (Article 6(3), first subparagraph). However, Article 6(3), third subparagraph, says that an AI system is always considered high-risk if it performs profiling of natural persons, which is not excluded by the first subparagraph.
+
+Conditions and exceptions:
+- Article 6(3), first subparagraph: the AI system must not pose a significant risk of harm to the health, safety or fundamental rights of natural persons.
+- Article 6(3), third subparagraph: the AI system must not perform profiling of natural persons.
+- Article 6(3), first subparagraph: the AI system must not materially influence the outcome of decision making.
+
+Note: The answer depends on whether the AI system performs profiling of natural persons and whether it materially influences the outcome of decision making."
+B-S2,9.5,0.0,1387,192.2,47,21.0,False,"The provided text does not answer this question.
+
+Explanation: The text does not mention fines for breaking the AI Act rules. It mentions requirements for high-risk AI systems, but it does not provide information on penalties for non-compliance."
+B-S3,13.9,0.0,1612,162.5,79,20.0,False,"The AI Act does not specify a minimum accuracy percentage for a grading AI. Article 15(1) requires high-risk AI systems to achieve an appropriate level of accuracy, but it does not provide a specific percentage. Article 13(3)(b)(ii) requires the declaration of the level of accuracy, but it does not specify a minimum percentage.
+
+The requested information is not provided."
+B-S4,20.9,0.0,1371,229.6,300,20.2,True,"No.
+
+Conditions and exceptions:
+- Article 6(1) says that AI systems referred to in Annex III are high-risk. The answer depends on whether your product is referred to in Annex III.
+- Article 6(3) says that an AI system referred to in Annex III is not high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making. The answer depends on whether your product poses such a risk.
+- Article 9(3) says that the risks referred to in this Article shall concern only those which may be reasonably mitigated or eliminated through the development or design of the high-risk AI system. The answer depends on whether your product's risks can be reasonably mitigated or eliminated.
+- Article 9(8) says that testing of high-risk AI systems shall be performed prior to their being placed on the market or put into service. The answer depends on whether your product is a high-risk AI system and whether it has been tested prior to being placed on the market or put into service.
+- Article 16, point (b) says that high-risk AI systems must indicate their name, registered trade name or registered trade mark, and address. The answer depends on whether your product is a high-risk AI system and whether it meets this requirement.
+- Article 16, point (h) says that high-risk AI systems must affix the CE marking. The answer"
+C-02,25.8,0.0,1577,165.0,300,18.5,True,"The AI Act does not directly address the specific scenario of training a model to place students into course levels based on their placement test answers. However, it does provide some general guidelines.
+
+The Act requires that high-risk AI systems, which may include systems that make decisions about students' course levels, be developed on the basis of training, validation, and testing data sets that meet certain quality criteria (Article 10(1)). These criteria include that the data sets be relevant, sufficiently representative, and free of errors (Article 10(3)).
+
+The Act also requires that training, validation, and testing data sets be subject to data governance and management practices that concern, among other things, the formulation of assumptions, the assessment of data availability, and the examination of possible biases (Article 10(2)).
+
+As for the teachers who check the levels assigned by the model, the Act requires providers and deployers of AI systems to take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf (Article 4(1)). This includes considering the context in which the AI system is to be used and the persons or groups of persons on whom the system is to be used.
+
+The Act does not provide specific guidance on how to address the scenario of placing students into course levels based on their placement test answers. 
+
+Conditions and exceptions:
+- Article 10(1): the scenario may be considered a high-risk AI system.
+-"
+C-03,16.9,0.0,1689,157.0,118,19.3,False,"The AI Act requires you to document your assessment that your AI system is not high-risk (Article 6(4)). This documentation must be kept before the system is placed on the market or put into service. You must also register yourself and the system in the EU database (Article 49(2)).
+
+Conditions and exceptions:
+- Article 6(4): the system must be placed on the market or put into service.
+- Article 49(2): the system must be for which the provider has concluded that it is not high-risk according to Article 6(3)."
+C-04,14.4,0.0,1365,200.3,152,20.1,False,"The high-risk rules have applied to tools like yours since 2 August 2026 (Article 113, second paragraph). However, Article 2(13) says that for high-risk AI systems, specific requirements or obligations can be limited if Union harmonisation legislation provides an equivalent or higher level of protection. The answer depends on whether such legislation applies to your tool.
+
+Conditions and exceptions:
+- Article 113, second paragraph: the high-risk rules have applied since 2 August 2026.
+- Article 2(13): the answer depends on whether Union harmonisation legislation provides an equivalent or higher level of protection.
+- Article 113, second paragraph: the question does not say whether you're late, so the answer depends on this condition."
+C-05,24.8,0.0,1561,167.9,300,19.3,True,"The AI Act's rules on high-risk AI systems apply to AI systems that are intended to be used for monitoring and detecting prohibited behavior of students during tests (Annex III, point 3(d)). If your AI system is intended for this purpose, it would be considered a high-risk AI system.
+
+The rules on high-risk AI systems require testing (Article 9(6)), compliance with specific requirements (Article 8(1)), and oversight measures (Article 14(3)). The rules also require consideration of whether the system is likely to have an adverse impact on vulnerable groups, such as students under 18 (Article 9(9)).
+
+The rules on high-risk AI systems apply from the time the system is placed on the market or put into service (Article 9(8)). However, the answer depends on whether your system is intended for the purpose of monitoring and detecting prohibited behavior of students during tests.
+
+Conditions and exceptions:
+- Article 6(4): the provider must document its assessment before the system is placed on the market or put into service, if it considers the system is not high-risk.
+- Article 9(8): testing must be performed prior to the system being placed on the market or put into service.
+- Article 14(3): oversight measures must be commensurate with the risks, level of autonomy, and context of use of the high-risk AI system.
+- Article 9(9): consideration must be given to whether the system is likely"
+C-06,28.7,0.0,1736,146.5,300,17.9,True,"The AI Act applies to the company based outside the EU, for example in Turkey, if its level placement tool is used in the EU (Article 2(1)(c)). The tool is an AI system, and its output is used in the EU, which is the Union.
+
+Conditions and exceptions:
+- Article 2(1)(c): the tool must be used in the EU.
+- Article 2(1)(c): the company must be based outside the EU, for example in Turkey.
+- Article 2(8): the exclusion for research, testing or development activities does not apply, because the tool is already being used in the EU.
+- Article 2(1)(c): the company is not a provider or deployer based in the EU, so it is not covered by Article 2(1)(a) or (b).
+- Article 2(1)(c): the company is not an importer or distributor, so it is not covered by Article 2(1)(d).
+- Article 2(1)(c): the company is not a product manufacturer, so it is not covered by Article 2(1)(e).
+- Article 2(1)(c): the company is not an authorised representative, so it is not covered by Article 2(1)(f).
+- Article 2(1)(c): the company is not an affected person located in the EU, so it is not covered by Article 2(1"
+C-S3,11.1,0.0,1735,163.7,10,21.8,False,The provided text does not answer this question.
+D-01,13.5,0.0,1537,169.8,85,19.0,False,"The AI Act considers an AI system to be high-risk if it is intended to be used for monitoring and detecting prohibited behavior of students during tests in educational and vocational training institutions (Annex III, point 3(d)).
+
+Conditions and exceptions:
+- Annex III, point 3(d): the AI system is intended for this specific purpose.
+
+The provided text does not answer whether the AI tool is treated as high-risk."
+D-02,19.0,0.0,1718,158.8,149,18.2,False,"The AI Act covers AI that watches students during exams at universities, but it does not cover AI that watches students during exams at schools. Article 2(1) says that the Regulation applies to providers and deployers of AI systems, but Annex III, point 3(d) excludes AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels, which includes schools.
+
+Conditions and exceptions:
+- Annex III, point 3(d): the exclusion covers AI systems used in educational and vocational training institutions at all levels, which includes schools.
+- Article 2(1): the Regulation applies to providers and deployers of AI systems, which includes universities."
+D-03,14.5,0.0,1588,210.0,136,19.7,False,"The AI Act applies to providers placing on the market or putting into service AI systems in the Union, irrespective of whether those providers are established or located within the Union or in a third country (Article 2(1)(a)). You are a provider placing on the market an AI system in the Union, so the AI Act applies to you.
+
+Conditions and exceptions:
+- Article 2(1)(a): the AI Act applies to providers outside the EU if they place on the market an AI system in the Union.
+- Article 2(1)(a): the AI Act applies to providers outside the EU if they place on the market an AI system in the Union."
+D-04,17.7,0.0,1482,201.8,208,20.1,False,"The high-risk rules apply to exam monitoring systems from 2 December 2027 (Article 113, third paragraph, point (c)(i)). 
+
+Conditions and exceptions:
+- Article 113, third paragraph, point (c)(i): the date when the high-risk rules apply depends on the classification of the system as high-risk, which is determined by Article 6(2) and Annex III.
+- Article 113, third paragraph, point (c)(i): the date when the high-risk rules apply depends on the classification of the system as high-risk, which is determined by Article 6(2) and Annex III.
+- Article 6(2) and Annex III: the classification as high-risk depends on the system's intended purpose, which is to monitor and detect prohibited behaviour of students during tests (Annex III, point 3(d)).
+
+Note: The answer depends on whether the exam monitoring system is classified as high-risk, which is determined by Article 6(2) and Annex III."
+D-05,17.0,0.0,1737,149.3,103,19.1,False,"An AI tool that monitors students during exams is intended to detect prohibited behavior (Annex III, point 3(d)), whereas an AI tool that grades their exam answers is intended to evaluate learning outcomes (Annex III, point 3(b)).
+
+Conditions and exceptions:
+- The answer depends on whether the tool monitors students during exams or grades their exam answers.
+
+Note: The AI Act does not explicitly state the difference between these two types of tools, but it categorizes them under different points in Annex III."
+D-07,17.0,0.0,1620,162.1,137,19.6,False,"Article 6(3), first subparagraph, says that an AI system referred to in Annex III is not considered high-risk if it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making. 
+
+Conditions and exceptions:
+- Article 6(3), first subparagraph: the system must not pose a significant risk of harm to the health, safety or fundamental rights of natural persons.
+- Article 6(3), first subparagraph: the system must not materially influence the outcome of decision making.
+- Article 6(3), first subparagraph: the system must be referred to in Annex III."
+D-08,21.6,0.0,1777,150.5,182,18.6,False,"The AI Act's rules apply to your tool because it is an AI system intended to be used for monitoring and detecting prohibited behaviour of students during tests (Annex III, point 3(d)). 
+
+Conditions and exceptions:
+- Article 50(1) says that users must be informed that they are interacting with an AI system, unless it is obvious from the point of view of a reasonably well-informed person. Your tool is not obvious, so the answer depends on whether you inform users.
+- Article 5(1)(f) says that using AI to infer emotions in education institutions is prohibited, except for medical or safety reasons. Your tool is not for medical or safety reasons, so it is prohibited.
+- Article 12(3) and Article 14(1) to (4) are about high-risk AI systems, but the question does not say whether your tool is high-risk."
+D-09,25.0,0.0,1646,175.4,300,19.2,True,"As the provider of a high-risk AI system, before placing it on the market or putting it into service, you must:
+
+- Document your assessment that the system is high-risk (Article 6(4)).
+- Register yourself and the system in the EU database (Article 49(2)).
+- Ensure that the system undergoes the relevant conformity assessment procedure (Article 16, point (f)).
+- Affix the CE marking to the system or its accompanying documentation (Article 16, point (h)).
+- Implement oversight measures that are commensurate with the risks, level of autonomy, and context of use of the system (Article 14(3)).
+- Implement a risk management system that includes identifying and analyzing risks, estimating and evaluating risks, and adopting targeted risk management measures (Article 9(2)).
+- Ensure that the system is as resilient as possible regarding errors, faults, or inconsistencies, and that it is developed to eliminate or reduce the risk of biased outputs influencing future operations (Article 15(4)).
+
+The system itself must be able to:
+
+- Undergo the relevant conformity assessment procedure (Article 16, point (f)).
+- Be as resilient as possible regarding errors, faults, or inconsistencies (Article 15(4)).
+- Be developed to eliminate or reduce the risk of biased outputs influencing future operations (Article 15(4)).
+- Be tested against prior defined metrics and probabilistic thresholds (Article 9(8)).
+- Be designed to address the risks identified"
+D-10,24.1,0.0,1874,138.9,198,18.8,False,"The AI Act requires that AI systems intended to interact directly with natural persons, such as your exam monitoring tool, are designed and developed to inform users that they are interacting with an AI system (Article 50(1)). This is to ensure that users are aware of the AI system's presence and limitations.
+
+Conditions and exceptions:
+- Article 50(1): the obligation to inform users does not apply to AI systems that are authorised by law to detect, prevent, investigate or prosecute criminal offences, subject to appropriate safeguards for the rights and freedoms of third parties.
+- Article 50(1): the obligation to inform users does not apply if the AI system is obvious from the point of view of a natural person who is reasonably well-informed, observant and circumspect, taking into account the circumstances and the context of use.
+- Article 50(1): the obligation to inform users does not apply if the AI system is available for the public to report a criminal offence."
+D-12,20.6,0.0,1669,162.5,189,18.4,False,"The AI Act provisions that relate to your plan are:
+
+Article 5(1)(f) says that using AI systems to infer emotions of a natural person in education institutions is prohibited, except for medical or safety reasons. Your plan is for education institutions, so this provision applies.
+
+Annex III, point 3(d) lists AI systems intended to monitor and detect prohibited behavior of students during tests, which could include detecting cheating. However, your plan is to detect stress and possible cheating, not just prohibited behavior.
+
+Article 50(1) says that AI systems interacting with natural persons must inform them that they are interacting with an AI system, unless it's obvious. Your plan involves analyzing students' emotions from their webcam video and voice, which could be considered interacting with an AI system.
+
+The other provisions mentioned do not relate to your plan.
+
+The requested information about whether your plan is compliant with the AI Act's rules is not provided."
