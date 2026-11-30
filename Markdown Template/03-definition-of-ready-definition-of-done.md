@@ -137,7 +137,7 @@ Ticked by the team before the upload on 14/11/2026 and again before the review o
 
 **Sprint**
 
-- [ ] Every Sprint 2 deliverable is uploaded to ODTUClass by 14/11/2026 23:59 and linked from the welcome page — *pending at packaging*
+- [x] Every Sprint 2 deliverable is uploaded to ODTUClass by 14/11/2026 23:59 and linked from the welcome page — *closure correction recorded on 30/11/2026 (KAN-188): submission confirmed by the Product Owner; the Sprint 2 welcome page records the 14/11/2026 submission and links the submitted `sprint-2` tag and deliverables*
 - [x] The burndown chart is in the sprint folder, the Jira export is in `docs/backlog/`, and every "what went bad" row of the retrospective has an action and an owner — *burndown in [`04-burndown-chart.md`](04-burndown-chart.md#sprint-2), where the course asks for it, linked from the Sprint 2 welcome page (KAN-118); Jira export of 14/11/2026 in `docs/backlog/` (KAN-119); every "what went bad" row of the retrospective has an action and an owner*
 - [ ] The demo (10 minutes or less) is ready for the review on 18/11/2026 — *planned for 18/11/2026 (KAN-122)*
 - [ ] The assigned team's deliverables were reviewed between 15/11 and 18/11, and the completed review page is in the sprint folder — *planned for 15–18/11/2026 (KAN-123, KAN-124)*
