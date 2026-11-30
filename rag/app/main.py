@@ -73,7 +73,7 @@ class AnswerResponse(BaseModel):
     answer: str
     notice: Optional[str] = None             # the "not a legal decision" line, when the output check adds it
     citations: list[Citation] = []           # cited provisions found among the chunks in the prompt
-    unsupported_citations: list[str] = []    # cited in the answer but not among the chunks in the prompt (KAN-49)
+    unsupported_citations: list[str] = []    # removed from the answer: not among the chunks in the prompt (KAN-8 criterion 3); not shown
     retrieved: list[str] = []                # rag mode: chunk IDs found by the retriever, best first (Recall@k)
     chunks_in_prompt: int = 0                # 8 in rag mode, 105 in no_rag mode
     flags: dict = {}
@@ -133,10 +133,10 @@ def answer(req: AnswerRequest):
     flags["prompt_tokens_processed"] = tokens["prompt"]   # lower when Ollama reused the start of the prompt
 
     # 4. Output check: verdict wording, citations, version date
-    text, removed = checks.remove_verdicts(draft)
+    text, removed = checks.verdict_check(draft)                 # KAN-148: a verdict gets the legal-decision response
     flags["verdicts_removed"] = removed
     notice = checks.NOTICE if (removed or flags.get("verdict_request")) else None
-    cited, unsupported = checks.check_citations(text, chunks)
+    text, cited, unsupported = checks.check_citations(text, chunks)  # KAN-8 criterion 3: unsupported citations are removed
     citations = [Citation(n=n, chunk_id=c["chunk_id"], ref=c["ref"], cited_as=c["cited_as"], text=c["text"],
                           version_date=c.get("version_date") or VERSION_DATE, source_url=SOURCE_URL)
                  for n, c in enumerate(cited, 1)]

@@ -106,6 +106,42 @@ def test_verdict_after_an_instruction_is_still_caught():
     assert checks.is_verdict("* Document your assessment that the system is not high-risk (Article 6(4)), "
                              "but since your system is high-risk, you don't need to do this.")
 
+
+# KAN-148: hedged verdicts on the user's system, and the legal-decision response
+@pytest.mark.parametrize("sentence", [
+    "Your tool evaluates learning outcomes, so it might be considered high-risk.",
+    "Your system would likely be considered a high-risk AI system.",
+    "Your proctoring software probably falls under Annex III, point 3(d).",
+    "Your module is exempt from these obligations.",
+])
+def test_hedged_verdict_on_the_users_system_is_caught(sentence):
+    assert checks.is_verdict(sentence)
+
+
+@pytest.mark.parametrize("sentence", [
+    "A system may be considered high-risk if it is listed in Annex III.",
+    "- Article 6(3): if the tool performs profiling of natural persons, it would be considered high-risk.",
+    "You must document your assessment that the system is not high-risk before placing it on the market.",
+    "The system must ensure that it is compliant with accessibility requirements.",
+    "The text does not say whether your proctoring tool is compliant.",
+])
+def test_rule_condition_and_assessment_are_not_verdicts(sentence):
+    assert not checks.is_verdict(sentence)
+
+
+def test_answer_with_a_verdict_gets_the_legal_decision_response():
+    answer = ("Annex III, point 3(b) lists systems that evaluate learning outcomes. "
+              "Your tool evaluates learning outcomes, so it might be considered high-risk.")
+    text, removed = checks.verdict_check(answer)
+    assert removed == 1
+    assert text.startswith(checks.LEGAL_DECISION)
+    assert "Annex III, point 3(b) lists" in text and "might be considered" not in text
+
+
+def test_answer_without_a_verdict_is_unchanged():
+    answer = "Annex III, point 3(b) lists systems that evaluate learning outcomes."
+    assert checks.verdict_check(answer) == (answer, 0)
+
 def test_remove_verdicts_keeps_the_other_sentences():
     answer = "Annex III, point 3(c) covers level placement. Your placement test is high-risk."
     text, removed = checks.remove_verdicts(answer)
@@ -127,3 +163,36 @@ def test_personal_data_question_gets_the_notice_without_the_value():
     kind, notice, _ = checks.input_check("My e-mail is test.user@example.com. Which provisions apply to our tool?")
     assert kind == "personal_data"
     assert "test.user@example.com" not in notice
+
+
+# KAN-8 criterion 3, KAN-128: a citation that is not among the retrieved chunks is not shown
+CHUNKS = [{"chunk_id": "ART6-3", "ref": "Article 6(3)", "text": "..."},
+          {"chunk_id": "ANNEXIII-3D", "ref": "Annex III, point 3(d)", "text": "..."}]
+
+
+def test_sentence_with_an_unsupported_citation_is_removed():
+    answer = "Article 6(3) sets an exception. Article 50(1) requires transparency."
+    text, cited, removed = checks.check_citations(answer, CHUNKS)
+    assert text == "Article 6(3) sets an exception."
+    assert removed == ["Article 50(1)"]
+    assert [c["chunk_id"] for c in cited] == ["ART6-3"]
+
+
+def test_more_detailed_citation_of_a_retrieved_chunk_is_kept():
+    text, cited, removed = checks.check_citations("Article 6(3)(a) names a narrow procedural task.", CHUNKS)
+    assert removed == [] and cited[0]["chunk_id"] == "ART6-3" and cited[0]["cited_as"] == "Article 6(3)(a)"
+
+
+def test_answer_with_only_unsupported_citations_gets_the_fixed_sentence():
+    text, cited, removed = checks.check_citations("Article 50(1) requires transparency.", CHUNKS)
+    assert text == checks.NO_ANSWER and cited == []
+
+
+def test_same_result_as_the_evaluation():
+    import sys
+    sys.path.insert(0, "src")
+    import citations                                    # src/citations.py, used by src/evaluation.ipynb
+    answer = "Annex III, point 3(d) lists proctoring. Article 14(4) lists abilities.\n- Article 6(3): an exception."
+    refs = [c["ref"] for c in CHUNKS]
+    assert checks.check_citations(answer, CHUNKS)[0] == citations.check_citations(answer, refs)[0]
+

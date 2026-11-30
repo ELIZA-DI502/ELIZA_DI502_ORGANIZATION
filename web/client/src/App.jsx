@@ -203,14 +203,6 @@ function Answer({ response }) {
           {citations.map((c) => <Cite key={c.chunk_id} c={c} />)}
         </div>
       )}
-      {response.unsupported_citations?.length > 0 && (
-        <p className="unsupported">
-          {response.mode === "no_rag"
-            ? "Cited but not among the provisions in scope: "
-            : "Cited but not among the retrieved provisions: "}
-          {response.unsupported_citations.join(", ")}
-        </p>
-      )}
     </article>
   );
 }
