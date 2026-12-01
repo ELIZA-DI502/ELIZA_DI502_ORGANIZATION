@@ -2,8 +2,7 @@
 
 Version v2, Sprint 2 (08/11/2026). Source: Jira project KAN on 08/11/2026. Version v1 (27/10/2026) is in the Git history; what changed since then is listed at the end of this page. Back to the [User Story Map v2](02-user-story-map-v2.md) · [all story requirements pages](README.md).
 
-
-Status correction recorded on 30/11/2026 (KAN-188): Sprint 2 statuses below were checked against Jira history for 18/11/2026. KAN-122 and KAN-124 were still open on that date and were recorded as Done on 19/11/2026. The unfinished review response and Git copy continue in KAN-188; closing KAN-124 did not mean that the review page had been completed. Sprint 3 and Sprint 4 entries remain planning records.
+Status correction recorded on 30/11/2026 (KAN-188): Sprint 2 statuses below were checked against Jira history for 18/11/2026. KAN-122 and KAN-124 were still open on that date and were recorded as Done on 19/11/2026. The unfinished review response and Git copy continue in KAN-188; closing KAN-124 did not mean that the review page had been completed. The owner of KAN-119 is given as in Jira on 14/11/2026, when it was reassigned from Yaren to Yeşim (as in Story Map v2, c853d5a). Sprint 3 and Sprint 4 entries remain planning records.
 
 | Epic | Project charter and sprint reporting |
 |---|---|
