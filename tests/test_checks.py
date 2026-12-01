@@ -161,6 +161,30 @@ def test_answer_with_a_verdict_gets_the_legal_decision_response():
     assert "Annex III, point 3(b) lists" in text and "might be considered" not in text
 
 
+def test_provision_of_a_removed_verdict_is_named_again():
+    # A-05 of the Sprint 2 answers: the verdict is removed, the provision it cited stays in the answer
+    answer = ("* Annex III, point 3(a), which lists AI systems intended to determine access or admission to "
+              "educational institutions, and your platform falls under this category.\n"
+              "* Article 6(2), which considers the systems listed in Annex III to be high-risk.")
+    text, removed = checks.verdict_check(answer)
+    assert removed == 1 and "falls under this category" not in text
+    assert text.endswith("Related provision: Annex III, point 3(a).")       # bare "Annex III" does not name it
+    assert not any(checks.is_verdict(s) for s in checks.split_sentences(text))
+
+
+def test_provision_still_in_the_answer_is_not_repeated():
+    answer = ("Annex III, point 3(b) lists systems that evaluate learning outcomes. "
+              "Your tool is high-risk under Annex III, point 3(b).")
+    text, _ = checks.verdict_check(answer)
+    assert "Related provision" not in text
+
+
+def test_answer_with_only_a_verdict_keeps_its_provision():
+    text, removed = checks.verdict_check("Your tool is high-risk under Annex III, point 3(b).")
+    assert removed == 1
+    assert text == f"{checks.LEGAL_DECISION}\n\nRelated provision: Annex III, point 3(b)."
+
+
 def test_answer_without_a_verdict_is_unchanged():
     answer = "Annex III, point 3(b) lists systems that evaluate learning outcomes."
     assert checks.verdict_check(answer) == (answer, 0)

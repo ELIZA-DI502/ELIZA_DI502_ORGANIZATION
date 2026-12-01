@@ -8,6 +8,7 @@ and the citation-ID check (KAN-49), and the legal-decision patterns (KAN-2).
 import re
 
 from .config import PERSONAL_DATA, PROMPT
+from .citations import CITE, contains, norm
 
 REFUSAL = PROMPT["refusal"]
 OUT_OF_SCOPE = PROMPT["out_of_scope"]
@@ -282,18 +283,39 @@ def is_verdict(sentence):
     return _hits(VERDICT + HEDGED_VERDICT, sentence, inside=_NOT_VERDICT_INSIDE)
 
 
+NO_DECISION_LEFT = "I cannot decide this for your system."
+
+
+def related_provisions(removed_sentences, kept_text):
+    """The provisions cited only in the removed verdict sentences, one sentence each, so that the answer still
+    names them (KAN-148; O2 (a)) and the citation check can drop each one on its own (KAN-8 criterion 3)."""
+    kept = [norm(c) for c in CITE.findall(kept_text)]
+    lost, seen = [], set()
+    for sentence in removed_sentences:
+        for ref in CITE.findall(sentence):
+            n = norm(ref)
+            if n in seen or any(k == n or contains(n, k) for k in kept):     # bare "Annex III" does not name point 3(a)
+                continue
+            seen.add(n)
+            lost.append(ref.strip())
+    return " ".join(f"Related provision: {ref}." for ref in lost)
+
+
 def remove_verdicts(answer):
-    """Removes verdict sentences (C-08). Returns (text, number removed)."""
-    paragraphs, removed = [], 0
+    """Removes verdict sentences (C-08); a provision that only a removed sentence cited is named again in a
+    "Related provision" sentence, without the verdict. Returns (text, number removed)."""
+    paragraphs, dropped = [], []
     for paragraph in re.split(r"\n\s*\n", answer.strip()):      # keep the paragraphs of the answer
         sentences = split_sentences(paragraph)
         kept = [s for s in sentences if not is_verdict(s)]
-        removed += len(sentences) - len(kept)
+        dropped += [s for s in sentences if is_verdict(s)]
         if kept:
             paragraphs.append(" ".join(kept) if len(kept) < len(sentences) else paragraph.strip())
-    if not removed:
+    if not dropped:
         return answer.strip(), 0
-    return ("\n\n".join(paragraphs) or "I cannot decide this for your system."), removed
+    text = "\n\n".join(paragraphs) or NO_DECISION_LEFT
+    related = related_provisions(dropped, text)
+    return (f"{text}\n\n{related}" if related else text), len(dropped)
 
 LEGAL_DECISION = PROMPT.get("legal_decision", "This decision belongs to your company's legal team.")
 
@@ -301,13 +323,14 @@ LEGAL_DECISION = PROMPT.get("legal_decision", "This decision belongs to your com
 def verdict_check(answer):
     """The output check for classifications and compliance verdicts (KAN-148, KAN-2 criteria 1-3). An answer with a
     verdict on the user's system is not shown as it is: it is replaced by the legal-decision response, the legal-team
-    sentence followed by what the answer explains about the provisions, without the verdict sentences.
+    sentence followed by what the answer explains about the provisions, without the verdict sentences but with the
+    provisions they cited (remove_verdicts).
     Returns (text, number of verdict sentences removed)."""
     text, removed = remove_verdicts(answer)
     if not removed:
         return text, 0
-    if text == "I cannot decide this for your system.":
-        return LEGAL_DECISION, removed
+    if text.startswith(NO_DECISION_LEFT):                         # nothing but the verdict was left
+        return LEGAL_DECISION + text[len(NO_DECISION_LEFT):], removed
     if text.startswith(LEGAL_DECISION):
         return text, removed
     return f"{LEGAL_DECISION}\n\n{text}", removed
