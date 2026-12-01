@@ -10,7 +10,7 @@
 
 | Date | Author(s) | Status |
 |---|---|---|
-| 2026-11-09 | Kaan, Gözde Nur | done |
+| 2026-11-09 | Kaan, Gözde Nur | completed |
 
 **Aim:** How well does the retrieval chosen on the `val` questions find the gold provisions of the `val` questions, and what does retrieval add to the answers? Measured: Recall@5, Recall@8 and MRR against `gold_ids` (only questions with `gold_ids`), overall and for each label of the question-writing method, with the number of questions; the answers of the same LLM without and with the retrieved chunks, scored with the [rubric](../../docs/eval/rubric.md). Compared with: the O2 (a) target (at least 80% of in-scope questions cite the expected provision); the alpha has no pass level.
 <!-- The question you want to answer, and what you compare against: the baseline or another configuration. -->
