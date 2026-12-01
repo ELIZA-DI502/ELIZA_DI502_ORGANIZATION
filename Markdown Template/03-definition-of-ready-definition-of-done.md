@@ -137,10 +137,10 @@ Ticked by the team before the upload on 14/11/2026 and again before the review o
 
 **Sprint**
 
-- [x] Every Sprint 2 deliverable is uploaded to ODTUClass by 14/11/2026 23:59 and linked from the welcome page — *closure correction recorded on 30/11/2026 (KAN-188): submission confirmed by the Product Owner; the Sprint 2 welcome page records the 14/11/2026 submission and links the submitted `sprint-2` tag and deliverables*
+- [x] Every Sprint 2 deliverable is uploaded to ODTUClass by 14/11/2026 23:59 and linked from the welcome page — *closure correction recorded on 01/12/2026 (KAN-188): uploaded on 14/11/2026; the submitted commit is the Git tag `sprint-2` (c853d5a, 14/11/2026 20:07), linked from the [Sprint 2 welcome page](05-sprint-2/README.md) with every deliverable*
 - [x] The burndown chart is in the sprint folder, the Jira export is in `docs/backlog/`, and every "what went bad" row of the retrospective has an action and an owner — *burndown in [`04-burndown-chart.md`](04-burndown-chart.md#sprint-2), where the course asks for it, linked from the Sprint 2 welcome page (KAN-118); Jira export of 14/11/2026 in `docs/backlog/` (KAN-119); every "what went bad" row of the retrospective has an action and an owner*
-- [ ] The demo (10 minutes or less) is ready for the review on 18/11/2026 — *planned for 18/11/2026 (KAN-122)*
-- [ ] The assigned team's deliverables were reviewed between 15/11 and 18/11, and the completed review page is in the sprint folder — *planned for 15–18/11/2026 (KAN-123, KAN-124)*
+- [x] The demo (10 minutes or less) is ready for the review on 18/11/2026 — *closure correction recorded on 01/12/2026 (KAN-188): the demo was given at the Sprint 2 review on 18/11/2026 ([KAN-122](https://yarengursoy.atlassian.net/browse/KAN-122), closed in Jira on 19/11/2026)*
+- [ ] The assigned team's deliverables were reviewed between 15/11 and 18/11, and the completed review page is in the sprint folder — *status on 01/12/2026: two parts. (1) Our review of the assigned team: done; their deliverables were reviewed and their Confluence review page was completed (KAN-123, 17/11/2026). (2) The review page in our sprint folder ([`03-sprint-2-review-page-git-copy.md`](05-sprint-2/03-sprint-2-review-page-git-copy.md)), where the team that reviews our deliverables records its findings: still the empty template. KAN-124 was closed in Jira on 19/11/2026, but copying the completed page and answering its table continue in [KAN-188](https://yarengursoy.atlassian.net/browse/KAN-188). The box stays unticked until part (2) is done*
 
 ## Sprint 3:
 
