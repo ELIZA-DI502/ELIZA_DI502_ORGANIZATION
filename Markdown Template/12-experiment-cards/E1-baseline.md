@@ -32,18 +32,18 @@ Links only:
 **Design:**
 <!-- The parameter space you tested. Add one row for each parameter you varied. For the baseline, give the single value each main parameter had. Then give the search method (grid, random or Bayesian) and the number of runs. -->
 
-| Parameter | Values or range tested | Best value |
+| Parameter | Values or range tested (Sprint 2) | Best value |
 |---|---|---|
-| Source text | SRC-02 HTML, CELEX 02024R1689-20260727 (D8) | – |
-| Chunking | one chunk per Article paragraph or Annex point; `max_chars` 1,500 (D7) | – |
-| Embedding model | `BAAI/bge-m3`, no words removed (D13) | – |
-| Vector store | Chroma, cosine distance (D11) | – |
-| Retrieval | dense search with BM25 (weighted RRF, dense weight 0.8; stopwords and the LLM jury's words removed for BM25), top-k 8 (D14) | – |
-| LLM for the answers | Llama-3.1-8B-Instruct `Q4_K_M` via Ollama, temperature 0, at most 300 answer tokens (D9) | – |
+| Source text | SRC-02 HTML, CELEX 02024R1689-20260727 (D8); not varied | – |
+| Chunking | one chunk per Article paragraph or Annex point; `max_chars` 1,500 (D7); not varied | – |
+| Embedding model | all-MiniLM-L6-v2, bge-small-en-v1.5, bge-base-en-v1.5, bge-large-en-v1.5, bge-m3; full text or words removed before embedding ([E1a](#e1a-embedding-model-and-hybrid-search-kan-97-kan-99)) | `BAAI/bge-m3`, full text (D13) |
+| Vector store | Chroma, cosine distance (D11); not varied | – |
+| Retrieval | dense only, BM25 only, or hybrid (dense and BM25 joined by weighted RRF, dense weight 0.5 to 1.0); words removed for BM25: none, stopwords, stopwords and the LLM jury's words; top-k 3, 5, 8 ([E1a](#e1a-embedding-model-and-hybrid-search-kan-97-kan-99), [E1b](#e1b-word-removal-for-bm25-with-an-llm-jury-kan-221)) | hybrid, dense weight 0.8, stopwords and the jury's words removed for BM25, top-k 8 (D14) |
+| LLM for the answers | Llama-3.1-8B-Instruct `Q4_K_M` via Ollama, temperature 0, at most 300 answer tokens (D9); not varied (E1c compares it with a model that reads the whole text) | – |
 
 The parameters considered in Sprint 2 to choose these values, with their results, are in [Sprint 2 experiments behind this baseline](#sprint-2-experiments-behind-this-baseline) (KAN-235).
 
-**Search method and runs:** none; one configuration, the baseline. Its settings were chosen on the `val` questions in [`src/embedding.ipynb`](../../src/embedding.ipynb), Part 1 (KAN-99).
+**Search method and runs:** the values in the table were chosen by grid search in E1a and E1b; the baseline itself is one run of the chosen configuration. Its settings were chosen on the `val` questions in [`src/embedding.ipynb`](../../src/embedding.ipynb), Part 1 (KAN-99).
 
 **Summary of Results:**
 Baseline on the D2 `val` split (30 questions, 27 with `gold_ids`), answers of 12/11/2026 (`docs/eval/answers/val-with-retrieval-chunks.jsonl`), counted with `src/citations.py` (KAN-129):
