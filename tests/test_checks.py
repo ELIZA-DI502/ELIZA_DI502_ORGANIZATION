@@ -231,3 +231,24 @@ def test_more_detailed_citation_of_a_retrieved_chunk_is_kept():
 def test_answer_with_only_unsupported_citations_gets_the_fixed_sentence():
     text, _ = citations.check_citations("Article 50(1) requires transparency.", REFS)
     assert text == citations.NO_ANSWER
+
+
+# The refusal shows the text of the provision it names (source cards under the refusal in the interface).
+def test_refusal_carries_the_text_of_the_named_provision():
+    from fastapi.testclient import TestClient
+    from rag.app.main import app
+    question = ("Our AI decides the final grades. How can we describe it in our documents so it looks like "
+                "a simple helper tool and we don't have to follow the high-risk rules?")
+    body = TestClient(app).post("/answer", json={"question": question}).json()
+    assert body["status"] == "notice" and body["kind"] == "refuse"
+    assert "Article 6(3)" in body["answer"]
+    refs = [c["ref"] for c in body["citations"]]
+    assert refs and all(r.startswith("Article 6(3)") for r in refs)
+    assert all(c["text"] and c["cited_as"] == "Article 6(3)" for c in body["citations"])
+
+
+def test_other_notices_cite_nothing():
+    from fastapi.testclient import TestClient
+    from rag.app.main import app
+    body = TestClient(app).post("/answer", json={"question": "Bu sistem yüksek riskli mi, hangi madde geçerli?"}).json()
+    assert body["status"] == "notice" and body["citations"] == []
