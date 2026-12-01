@@ -1,8 +1,9 @@
 """Answer time of the answer model (O1, R-12) on this computer: CPU only, or with the GPU for comparison.
 
 Repeats "Answer time on one team computer" of docs/spikes/model-selection-spike.md on the val questions of the
-answers file (O1: median answer time on the val questions at most 60 s): the 30 questions of Q&A dataset v1, or the
-42 of D8 (v1 and v2) with an answers file of KAN-179, with the prompt and settings of the answer model (D9):
+answers file (O1: median answer time on the val questions at most 60 s): the 42 val questions of Q&A dataset v2
+(D8, docs/eval/eval-set-v2.csv) with an answers file of KAN-179, or the 30 of v1 with the default answers file,
+with the prompt and settings of the answer model (D9):
 prompts/answer.yaml, filled as the RAG service does it (rag/app/prompt.py, KAN-122), and the model and options of
 rag/app/config.py (llama3.1:8b-instruct-q4_K_M, temperature 0, at most 300 tokens, context window 4,096). Each question gets
 the chunks the search retrieved for it in the answers file (default: the Sprint 2 baseline,
@@ -43,8 +44,8 @@ def build_messages(question, history, chunks):
             {"role": "user", "content": PROMPT["user"].format(provisions=provisions, previous=previous, question=question)}]
 
 OUT = ROOT / "docs" / "eval" / "answer-time"
-# The questions: Q&A dataset v1 and the four v2 files (D8), as in src/kan180_val_results.ipynb (KAN-180).
-EVAL_FILES = ["eval-set-v1.csv"] + [f"eval-set-v2-{u}.csv" for u in "abcd"]
+# The questions: Q&A dataset v2 (D8, KAN-237), the 46 questions of v1 and the 24 new ones in one file.
+EVAL_SET = ROOT / "docs" / "eval" / "eval-set-v2.csv"
 
 
 def call(url, path, body=None, timeout=1800):
@@ -136,11 +137,7 @@ def main():
     a = p.parse_args()
 
     chunks = {c["chunk_id"]: c for c in map(json.loads, open(ROOT / "data" / "chunks.jsonl", encoding="utf-8"))}
-    by_id = {}
-    for name in EVAL_FILES:
-        for q in csv.DictReader(open(ROOT / "docs" / "eval" / name, encoding="utf-8-sig")):
-            if q["split"] == "val":
-                by_id[q["id"]] = q
+    by_id = {q["id"]: q for q in csv.DictReader(open(EVAL_SET, encoding="utf-8-sig")) if q["split"] == "val"}
     # the fingerprint of the val questions, computed as in src/kan180_val_results.ipynb
     qhash = hashlib.sha256(json.dumps([[q["id"], q["question"], q["gold_ids"], q["gold_answer"]]
                                        for q in by_id.values()]).encode()).hexdigest()[:12]
