@@ -151,7 +151,7 @@ def answer(req: AnswerRequest):
     flags["prompt_tokens_processed"] = tokens["prompt"]   # lower when Ollama reused the start of the prompt
 
     # 4. Output check: verdict wording, citations, version date
-    text, removed = checks.verdict_check(draft)                 # KAN-148: a verdict gets the legal-decision response
+    text, removed = checks.verdict_check(draft)                 # KAN-148: verdict sentences removed, their provisions kept, legal-decision sentence first
     flags["verdicts_removed"] = removed
     notice = checks.NOTICE if (removed or flags.get("verdict_request")) else None
     # KAN-128, KAN-8 criterion 3: rag/app/citations.py, a copy of src/citations.py (the evaluation uses the same check)
