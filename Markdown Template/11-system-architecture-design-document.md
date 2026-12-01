@@ -756,7 +756,7 @@ Copy the block below for each decision.
 NLP part:
 
 - **Granularity of points:** paragraphs with points are split into one chunk per point (D7); whether short points are better merged into their paragraph is settled by Recall@k on the `val` split in E1.
-- **Answer time on CPU:** measured on the pilot computer with k = 8 and k = 10 on 30/11/2026 (median 18.4 s and 22.5 s, [answer time](../docs/eval/answer-time.md)); the measurement on the frozen D8 `val` questions with k = 10 follows by 05/12/2026 (KAN-163, R-12); if it is above the answer-time limit (section 2), Phi-4-mini-instruct is used (D9).
+- **Answer time on CPU:** measured on the pilot computer with k = 8 and k = 10 on 30/11/2026 (median 18.4 s and 22.5 s, [answer time](../docs/eval/answer-time.md)); on the 42 frozen D8 `val` questions with k = 10 and prompt v4 (01/12/2026, commit `9e24fc1`): median 24.3 s, maximum 50.4 s, below the limit (KAN-163, R-12); if a later version is above the answer-time limit (section 2), Phi-4-mini-instruct is used (D9).
 
 Web and deployment part:
 

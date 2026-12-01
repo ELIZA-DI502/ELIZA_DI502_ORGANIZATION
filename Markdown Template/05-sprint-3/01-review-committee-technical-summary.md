@@ -63,7 +63,7 @@ null: E1a and E1b compare search settings only, so they give no answers (no O2 (
 
 **English only (KAN-138, 01/12/2026):** a question that is not in English gets a one-sentence notice; none of the 70 questions of the evaluation set and none of 119 other English test questions is stopped, and 26 of 26 questions in 12 other languages get the notice (unit tests in `tests/test_checks.py`).
 
-**Answer time on the CPU (KAN-163, preliminary, 30/11/2026):** on the pilot computer (Sprint 3 welcome page), CPU only, the 30 v1 `val` questions with the chunks of E3: median 18.4 s with k = 8 and 22.5 s with k = 10, maximum 41.1 s, below the 60 s limit (O1, [answer time](../../docs/eval/answer-time.md)). The measurement on the frozen D8 `val` questions with k = 10 follows by 05/12/2026.
+**Answer time on the CPU (KAN-163, 01/12/2026):** on the pilot computer (Sprint 3 welcome page), CPU only, with commit `9e24fc1` (prompt v4, k = 10), on the 42 frozen D8 `val` questions: **median 24.3 s**, p90 34.5 s, maximum 50.4 s, none over 60 s, so the answer-time limit (median at most 60 s, O1) is met (D9 criterion 7; [answer time](../../docs/eval/answer-time.md)). The preliminary run of 30/11/2026 on the 30 v1 questions gave 18.4 s with k = 8 and 22.5 s with k = 10.
 
 ## 4. Story test results
 
@@ -73,7 +73,7 @@ null: E1a and E1b compare search settings only, so they give no answers (no O2 (
 |---|---|---|
 | [KAN-5](https://yarengursoy.atlassian.net/browse/KAN-5) Get a notice when my question is out of scope | pass | TC-5.1–TC-5.3: unit tests in `tests/test_out_of_scope.py` (KAN-140). TC-5.4: the O4 out-of-scope result on `val` is 2/2 = 100% (target ≥ 80%), see section 3. |
 | [KAN-26](https://yarengursoy.atlassian.net/browse/KAN-26) Avoid sharing personal information when asking questions | pass | TC-26.1–TC-26.5 on 25/11/2026; TC-26.5, the privacy check, on the pilot computer (KAN-167) |
-| [KAN-21](https://yarengursoy.atlassian.net/browse/KAN-21) Use the assistant in my browser | open | TC-21.1–TC-21.4 pass on 25/11/2026; TC-21.5, the answer time on the frozen D8 `val` questions, is measured by 05/12/2026 (KAN-163) |
+| [KAN-21](https://yarengursoy.atlassian.net/browse/KAN-21) Use the assistant in my browser | pass | TC-21.1–TC-21.4 pass on 25/11/2026; TC-21.5: median answer time 24.3 s on the 42 frozen D8 `val` questions on the pilot computer, below the 60 s limit (KAN-163, 01/12/2026) |
 | [KAN-2](https://yarengursoy.atlassian.net/browse/KAN-2) Get regulatory information, never a legal decision | open | TC-2.4, TC-2.5 (the instruction is answered under the normal rules) and TC-2.6 pass in the unit tests of the input check (KAN-150); TC-2.1–TC-2.3 and criteria 4 and 8 with the final `val` run (KAN-149, KAN-153) |
 |  | pass / fail |  |
 
