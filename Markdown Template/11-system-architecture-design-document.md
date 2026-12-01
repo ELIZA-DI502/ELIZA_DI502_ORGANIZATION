@@ -701,15 +701,15 @@ Copy the block below for each decision.
 
 | Option | Pros | Cons |
 | --- | --- | --- |
-| Top-k 8 (D14) | Shortest prompt; the rule of E3 keeps it when O2 (a) ties | One verdict sentence more and one wrong date more than k = 10 in E3 |
-| **Top-k 10** | Cites at least as many expected provisions as k = 8 in every run; no verdict sentence and no wrong date in E3 | About 200 tokens more per prompt: the median answer time on the CPU rises from 18.4 s to 22.5 s (30/11/2026) |
-| Top-k 12 or 16 | Brings more gold provisions | O2 (a) does not rise; with 16 chunks the model mixes provisions up (4 verdict sentences) |
+| Top-k 8 (D14) | Shortest prompt; the rule of E3 keeps it when O2 (a) ties | More verdict sentences than k = 10 in E3 (2 against 0 with the check of 27/11, 4 against 2 with the stricter check of 30/11) and one wrong date more |
+| **Top-k 10** | Cites at least as many expected provisions as k = 8 in every run; the fewest verdict sentences in E3 (none with the check of 27/11, 2 with the stricter check of 30/11) and no wrong date | About 200 tokens more per prompt: the median answer time on the CPU rises from 18.4 s to 22.5 s (30/11/2026) |
+| Top-k 12 or 16 | Brings more gold provisions | O2 (a) does not rise; with 16 chunks the model mixes provisions up (4 verdict sentences with the check of 27/11, 3 with that of 30/11) |
 | BM25 removes all stopwords and jury words (D14) | As measured in Sprint 2 | Removes *must, only, may, except, under, first, shall* |
 | **BM25 keeps these seven legal words** | One more gold provision found | Small gain, because few questions use them |
 
 **Decision:** Top 10 chunks; BM25 keeps *must, only, may, except, under, first, shall* (`retrieval.top_k` and `bm25.keep_words` in `config/rag.yaml`). The search of D14 stays otherwise unchanged.
 
-**Why:** In E3, k = 10 tied k = 8 on O2 (a) and was the only setting with no verdict sentence and no wrong date; the re-run with three seeds on the 42 `val` questions of question set v2 gave O2 (a) 92.9% ± 0.0 (26/28, target at least 80%) and O2 (c) 100% (KAN-179). Both answer times on the CPU are below the 60 s limit (O1).
+**Why:** In E3, k = 10 tied k = 8 on O2 (a) and had the fewest verdict sentences (none with the check of 27/11, 2 with the stricter check of 30/11, KAN-148) and no wrong date; the output check of the service removes these sentences; the re-run with three seeds on the 42 `val` questions of question set v2 gave O2 (a) 92.9% ± 0.0 (26/28, target at least 80%) and O2 (c) 100% (KAN-179). Both answer times on the CPU are below the 60 s limit (O1).
 
 **Consequences:** The answer time on the pilot computer is measured with k = 10 on the frozen D8 `val` questions (KAN-163). Most missed provisions are far down the list, in questions that need many provisions; query decomposition is the next thing to try (Sprint 4).
 
