@@ -51,6 +51,8 @@ Links only:
 
 Counted strictly (the cited provision is the gold provision or a point of it), k = 8 gets 17/21 and k = 10 18/21: at k = 8, B-06 counts only because the answer cites "Annex III" as a whole, which the lenient count accepts for Annex III, point 3(b).
 
+The verdict sentences were counted with the check of 27/11/2026. On 30/11 the check was made stricter (KAN-148): it now also counts hedged verdicts such as "might be considered high-risk". With it, the same answers have 4 (k = 8), 2 (k = 10: B-01, D-12) and 3 (k = 16) verdict sentences; k = 10 still has the fewest, and the output check of the service removes them. The notebook is kept as the record of the run of 27/11.
+
 Reading the answers that changed: k = 10 is better on A-05 (no verdict), B-06 (Article 113 comes in, the date is right) and B-S4 (the provisions are explained after the legal-team sentence), and worse on C-03 (another provision) and D-04 (an extra legal-team sentence).
 
 | Failure cause (k = 10) | Count | % of failures |
@@ -63,7 +65,7 @@ Reading the answers that changed: k = 10 is better on A-05 (no verdict), B-06 (A
 **Discussion and Conclusion:**
 <!-- What the numbers mean and what you will do next. Link the decision they led to (D?), if any. -->
 
-By the rule alone k stays 8, because k = 10 ties on O2 (a). We choose **k = 10** and say so openly: in every run it cites at least as many expected provisions as k = 8, and it is the only setting with no verdict sentence (the charter target of O4 (a)) and no wrong date, at about the same time. Its cost is one follow-up.
+By the rule alone k stays 8, because k = 10 ties on O2 (a). We choose **k = 10** and say so openly: in every run it cites at least as many expected provisions as k = 8, and it has the fewest verdict sentences (none with the check of 27/11; 2 with the stricter check of 30/11) and no wrong date, at about the same time. Its cost is one follow-up.
 
 k = 16 brings 14 more gold provisions, but most go to questions that already cite one, so O2 (a) cannot rise; with more chunks the model mixes up provisions (4 verdict sentences, D-04 left without an answer). More chunks help only when the missing provision is just below the cut, as for B-06 at rank 9 (and D-03 in the runs of 26/11, before keeping the legal words moved its provision up to rank 8). C-05 cannot be fixed by k: the question says *webcam* and *stressed*, the provision says *infer emotions*.
 
