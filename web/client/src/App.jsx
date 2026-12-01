@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { ask, AskError, health, newSession } from "./api.js";
 import { findPersonalData } from "./personalData.js";
 
-const VERSION_TEXT = "Text: Regulation (EU) 2024/1689, consolidated version of 27 July 2026";
+// The source of every answer (C-01): the EUR-Lex consolidated text, the same link as the source cards of the answers.
+const SOURCE_TEXT = "EU AI Act, consolidated text of 27 July 2026";
+const SOURCE_URL = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02024R1689-20260727";
 
 export default function App() {
   const [turns, setTurns] = useState([]); // { id, question, status: "pending" | "done" | "error", response?, error? }
@@ -59,7 +61,7 @@ export default function App() {
           <span>EU AI Act provisions for AI products in education</span>
         </div>
         <div className="top-right">
-          <span className="version">{VERSION_TEXT}</span>
+          <a className="version" href={SOURCE_URL} target="_blank" rel="noreferrer" title="Regulation (EU) 2024/1689 on EUR-Lex">{SOURCE_TEXT}</a>
           <button className="btn-ghost" onClick={startNewSession} disabled={busy}>New session</button>
         </div>
       </header>
@@ -76,7 +78,7 @@ export default function App() {
       {mode === "no_rag" && (
         <div className="mode" role="note">
           <strong>LLM mode (no retrieval).</strong> The language model gets all 105 provisions in scope instead of
-          the 8 found by the search. Answers are slower, and citations are checked against all of them.
+          the 10 found by the search. Answers are slower, and citations are checked against all of them.
         </div>
       )}
 
