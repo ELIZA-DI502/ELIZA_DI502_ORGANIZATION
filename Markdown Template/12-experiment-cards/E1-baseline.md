@@ -36,13 +36,9 @@ Links only:
 |---|---|---|
 | Source text | SRC-02 HTML, CELEX 02024R1689-20260727 (D8); not varied | – |
 | Chunking | one chunk per Article paragraph or Annex point; `max_chars` 1,500 (D7); not varied | – |
-| Embedding model | all-MiniLM-L6-v2, bge-small-en-v1.5, bge-base-en-v1.5, bge-large-en-v1.5, bge-m3 ([E1a](#e1a-embedding-model-and-hybrid-search-kan-97-kan-99)) | `BAAI/bge-m3` (D13) |
-| Words removed before embedding | none, the LLM jury's words, stopwords (E1a) | none |
+| Embedding model | all-MiniLM-L6-v2, bge-small-en-v1.5, bge-base-en-v1.5, bge-large-en-v1.5, bge-m3; full text or words removed before embedding ([E1a](#e1a-embedding-model-and-hybrid-search-kan-97-kan-99)) | `BAAI/bge-m3`, full text (D13) |
 | Vector store | Chroma, cosine distance (D11); not varied | – |
-| Search method | dense only (bge-m3), BM25 only, hybrid: dense and BM25 joined by weighted RRF (E1a, E1b) | hybrid (D14) |
-| Dense weight in the weighted RRF (rest BM25) | 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 (E1a) | 0.8 |
-| Words removed for BM25 | none; stopwords; stopwords and the LLM jury's words ([E1b](#e1b-word-removal-for-bm25-with-an-llm-jury-kan-221)) | stopwords and the jury's words |
-| Top-k | 3, 5, 8 (E1a) | 8 (D14) |
+| Retrieval | dense only, BM25 only, or hybrid (dense and BM25 joined by weighted RRF, dense weight 0.5 to 1.0); words removed for BM25: none, stopwords, stopwords and the LLM jury's words; top-k 3, 5, 8 ([E1a](#e1a-embedding-model-and-hybrid-search-kan-97-kan-99), [E1b](#e1b-word-removal-for-bm25-with-an-llm-jury-kan-221)) | hybrid, dense weight 0.8, stopwords and the jury's words removed for BM25, top-k 8 (D14) |
 | LLM for the answers | Llama-3.1-8B-Instruct `Q4_K_M` via Ollama, temperature 0, at most 300 answer tokens (D9); not varied (E1c compares it with a model that reads the whole text) | – |
 
 The parameters considered in Sprint 2 to choose these values, with their results, are in [Sprint 2 experiments behind this baseline](#sprint-2-experiments-behind-this-baseline) (KAN-235).
