@@ -1,11 +1,13 @@
 """Answer time of the answer model (O1, R-12) on this computer: CPU only, or with the GPU for comparison.
 
-Repeats "Answer time on one team computer" of docs/spikes/model-selection-spike.md on the 30 val questions
-(O1: median answer time on the val questions at most 60 s), with the prompt and settings of the answer model (D9):
+Repeats "Answer time on one team computer" of docs/spikes/model-selection-spike.md on the val questions of the
+answers file (O1: median answer time on the val questions at most 60 s): the 30 questions of Q&A dataset v1, or the
+42 of D8 (v1 and v2) with an answers file of KAN-179, with the prompt and settings of the answer model (D9):
 prompts/answer.yaml, filled as the RAG service does it (rag/app/prompt.py, KAN-122), and the model and options of
 rag/app/config.py (llama3.1:8b-instruct-q4_K_M, temperature 0, at most 300 tokens, context window 4,096). Each question gets
-the 8 chunks the search retrieved for it in the Sprint 2 baseline (docs/eval/answers/val-with-retrieval-chunks.jsonl),
-so the retriever (bge-m3) is not needed; only the LLM time is measured.
+the chunks the search retrieved for it in the answers file (default: the Sprint 2 baseline,
+docs/eval/answers/val-with-retrieval-chunks.jsonl, 8 chunks), so the retriever (bge-m3) is not needed; only the LLM
+time is measured.
 
 Before measuring, the script asks Ollama where the model is loaded (/api/ps). With --device cpu it stops if any
 part of the model is in GPU memory (size_vram > 0), so a CPU result cannot use the GPU without anyone noticing.
@@ -15,7 +17,7 @@ Run from the repository root (needs pyyaml from requirements.txt and a running O
     python src/answer_time.py --url http://localhost:11435 --label docker   # the ollama container of docker-compose.yml
     python src/answer_time.py --device gpu                           # Ollama app with the GPU (Metal), for comparison
 """
-import argparse, csv, datetime, json, os, platform, re, statistics, subprocess, sys, time
+import argparse, csv, datetime, hashlib, json, os, platform, re, statistics, subprocess, sys, time
 import urllib.error, urllib.request
 from pathlib import Path
 
@@ -41,6 +43,8 @@ def build_messages(question, history, chunks):
             {"role": "user", "content": PROMPT["user"].format(provisions=provisions, previous=previous, question=question)}]
 
 OUT = ROOT / "docs" / "eval" / "answer-time"
+# The questions: Q&A dataset v1 and the four v2 files (D8), as in src/kan180_val_results.ipynb (KAN-180).
+EVAL_FILES = ["eval-set-v1.csv"] + [f"eval-set-v2-{u}.csv" for u in "abcd"]
 
 
 def call(url, path, body=None, timeout=1800):
@@ -122,23 +126,30 @@ def main():
     p.add_argument("--url", default="http://localhost:11434", help="Ollama (default: the Ollama app on this computer)")
     p.add_argument("--label", help="name of the results folder after the date (default: the device)")
     p.add_argument("--model", default=GENERATION["model"], help=f"Ollama model (default: {GENERATION['model']})")
-    p.add_argument("--ids", nargs="*", help="only these val question IDs")
+    p.add_argument("--ids", nargs="*", help="only these val question IDs (default: every val question of the answers file)")
     p.add_argument("--answers", default="docs/eval/answers/val-with-retrieval-chunks.jsonl",
                    help="saved answers whose chunks each question gets (default: the Sprint 2 baseline, 8 chunks); "
-                        "for example docs/eval/answers/e3-k10-val.jsonl for k = 10 (E3, KAN-163)")
+                        "for example docs/eval/answers/e3-k10-val.jsonl for k = 10 (E3), or "
+                        "docs/eval/answers/kan179-k10-seed42-val.jsonl for the 42 val questions of D8 (KAN-163)")
     p.add_argument("--cold", action="store_true",
                    help="reload the model before every question, so no part of the prompt comes from Ollama's cache (stricter, slower)")
     a = p.parse_args()
 
     chunks = {c["chunk_id"]: c for c in map(json.loads, open(ROOT / "data" / "chunks.jsonl", encoding="utf-8"))}
-    val = list(csv.DictReader(open(ROOT / "docs" / "eval" / "eval-set-v1-val.csv", encoding="utf-8-sig")))
-    by_id = {q["id"]: q for q in val}
+    by_id = {}
+    for name in EVAL_FILES:
+        for q in csv.DictReader(open(ROOT / "docs" / "eval" / name, encoding="utf-8-sig")):
+            if q["split"] == "val":
+                by_id[q["id"]] = q
+    # the fingerprint of the val questions, computed as in src/kan180_val_results.ipynb
+    qhash = hashlib.sha256(json.dumps([[q["id"], q["question"], q["gold_ids"], q["gold_answer"]]
+                                       for q in by_id.values()]).encode()).hexdigest()[:12]
     baseline = {r["id"]: r for r in map(json.loads, open(ROOT / a.answers, encoding="utf-8"))}
     k = sorted({len(r["chunks"]) for r in baseline.values()})
-    ids = a.ids or [q["id"] for q in val]
-    unknown = [i for i in ids if i not in by_id]
+    ids = a.ids or [i for i in baseline if i in by_id]       # the val questions of the answers file, in its order
+    unknown = [i for i in ids if i not in by_id or i not in baseline]
     if unknown:
-        raise SystemExit(f"Not val question IDs: {', '.join(unknown)}")
+        raise SystemExit(f"Not val question IDs of the answers file: {', '.join(unknown)}")
 
     model = a.model
     options = {k: GENERATION[k] for k in ("temperature", "num_predict", "num_ctx")}
@@ -216,6 +227,7 @@ def main():
     med = statistics.median(times)
     summary = {"date": datetime.datetime.now().isoformat(timespec="minutes"), "device": a.device, "placement": where_end,
                "ollama": version, "model": model, "options": options, "cold": a.cold, "answers": a.answers, "chunks_per_question": k, "questions": len(rows),
+               "questions_fingerprint": qhash, "code_commit": sh(f"git -C '{ROOT}' rev-parse --short HEAD"),
                "load_s": round(load_s, 1), "median_s": round(med, 1), "mean_s": round(statistics.mean(times), 1),
                "p90_s": times[round(0.9 * (len(times) - 1))], "min_s": times[0], "max_s": times[-1],
                "over_60_s": [x["id"] for x in rows if x["answer_time_s"] > 60], "O1_met": med <= 60, "machine": info,
