@@ -114,6 +114,13 @@ def cited_chunks(answer, chunks):
     return cited
 
 
+def to_citations(cited):
+    """The source cards of the interface, numbered in order of first mention."""
+    return [Citation(n=n, chunk_id=c["chunk_id"], ref=c["ref"], cited_as=c["cited_as"], text=c["text"],
+                     version_date=c.get("version_date") or VERSION_DATE, source_url=SOURCE_URL)
+            for n, c in enumerate(cited, 1)]
+
+
 @app.post("/answer", response_model=AnswerResponse)
 def answer(req: AnswerRequest):
     mode = req.mode or DEFAULT_MODE
@@ -125,8 +132,12 @@ def answer(req: AnswerRequest):
     kind, notice_text, flags = checks.input_check(question)
     if kind:
         log.info("mode=%s notice=%s", mode, kind)            # no question content in the logs (C-10)
-        return AnswerResponse(status="notice", kind=kind, answer=notice_text, flags=flags, mode=mode,
-                              timing_ms={"total": int((time.time() - started) * 1000)})
+        # A refusal names the relevant provision (KAN-2 criterion 5); its text is shown under the refusal like the
+        # source cards of an answer. The provision comes from the fixed list of checks.py, so it is looked up in all
+        # 105 chunks, not in the retrieved ones. The other notices cite nothing.
+        notice_citations = to_citations(cited_chunks(notice_text, CHUNKS)) if kind == "refuse" else []
+        return AnswerResponse(status="notice", kind=kind, answer=notice_text, citations=notice_citations,
+                              flags=flags, mode=mode, timing_ms={"total": int((time.time() - started) * 1000)})
 
     # 2. Retriever (rag mode only; no_rag mode gives the model every chunk)
     chunks, num_ctx = CHUNKS, NUM_CTX_ALL_CHUNKS
@@ -157,9 +168,7 @@ def answer(req: AnswerRequest):
     # KAN-128, KAN-8 criterion 3: rag/app/citations.py, a copy of src/citations.py (the evaluation uses the same check)
     text, unsupported = citation_check.check_citations(text, [c["ref"] for c in chunks])
     cited = cited_chunks(text, chunks)
-    citations = [Citation(n=n, chunk_id=c["chunk_id"], ref=c["ref"], cited_as=c["cited_as"], text=c["text"],
-                          version_date=c.get("version_date") or VERSION_DATE, source_url=SOURCE_URL)
-                 for n, c in enumerate(cited, 1)]
+    citations = to_citations(cited)
     # KAN-5, criterion 2: name the out-of-scope part in one sentence. Added after the citation check, so the
     # "Annex III, point 3" of this fixed sentence is not counted as a citation of the answer.
     if flags.get("partly_out_of_scope"):

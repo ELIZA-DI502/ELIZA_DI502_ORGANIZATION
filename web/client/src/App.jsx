@@ -1,7 +1,7 @@
 // The one-page interface of D1, following user interface mockup v1 (KAN-104):
 // question box (KAN-21), personal-data reminder and warning (KAN-26), answer with the cited provisions
 // and their text (KAN-22), permanent not-legal-advice notice (KAN-25), waiting and error states.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { ask, AskError, health, newSession } from "./api.js";
 import { findPersonalData } from "./personalData.js";
 
@@ -14,15 +14,27 @@ export default function App() {
   const [draft, setDraft] = useState("");
   const [warning, setWarning] = useState(null); // personal data found before sending
   const [mode, setMode] = useState(null);
-  const endRef = useRef(null);
   const busy = turns.some((t) => t.status === "pending");
 
   useEffect(() => {
     health().then((h) => setMode(h?.rag?.default_mode ?? null));
   }, []);
+  // When a question is sent, the page puts it just under the sticky notice, with the waiting state below it. When the
+  // answer (or an error) arrives, the page puts the start of the answer there, so it is read from its first line.
+  // Scrolling to the end of the page instead would hide the start of a long answer, and its last lines behind the
+  // sticky composer. Only a new question or a new status scrolls; opening a source card does not.
+  const last = turns[turns.length - 1];
+  const lastKey = last ? `${last.id}:${last.status}` : "";
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [turns]);
+    if (!last) return;
+    const turn = document.querySelector(`[data-turn="${last.id}"]`);
+    const el = last.status === "pending" ? turn : turn?.querySelector("[data-answer]");
+    if (!el) return;
+    const notice = document.querySelector(".notice")?.getBoundingClientRect().height ?? 0;
+    const top = el.getBoundingClientRect().top + window.scrollY - notice - 16;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+  }, [lastKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function send(question, { checked = false } = {}) {
     const q = question.trim();
@@ -92,7 +104,6 @@ export default function App() {
         {turns.map((t) => (
           <Turn key={t.id} turn={t} onRetry={() => send(t.question, { checked: true })} />
         ))}
-        <div ref={endRef} />
       </main>
 
       <div className="composer">
@@ -153,12 +164,12 @@ export default function App() {
 
 function Turn({ turn, onRetry }) {
   return (
-    <section className="turn">
+    <section className="turn" data-turn={turn.id}>
       <div className="q-wrap">
         <p className="who">You</p>
         <div className="q">{turn.question}</div>
       </div>
-      <p className="who">Eliza</p>
+      <p className="who" data-answer>Eliza</p>
       {turn.status === "pending" && (
         <div className="state">
           <div className="dots3"><i /><i /><i /></div>
@@ -183,14 +194,16 @@ function Turn({ turn, onRetry }) {
 }
 
 function Answer({ response }) {
+  const citations = response.citations ?? [];
   if (response.status === "notice") {
+    // A refusal names the relevant provision; the RAG service sends its text as citations (the other notices cite nothing).
     return (
       <article className="a">
-        <p className="notice-answer">{response.answer}</p>
+        <p className="notice-answer">{withMarkers(response.answer, citations)}</p>
+        <Sources citations={citations} />
       </article>
     );
   }
-  const citations = response.citations ?? [];
   const paragraphs = withMarkers(response.answer, citations);
   return (
     <article className="a">
@@ -198,14 +211,22 @@ function Answer({ response }) {
         <p key={i} className={i === 0 ? "summary" : undefined}>{p}</p>
       ))}
       {response.notice && <p className="decline">{response.notice}</p>}
-      {sourcesLines(citations).map((line) => <p key={line} className="sources">{line}</p>)}
+      <Sources citations={citations} />
+    </article>
+  );
+}
 
+// The sources line and the source cards under an answer or a refusal.
+function Sources({ citations }) {
+  return (
+    <>
+      {sourcesLines(citations).map((line) => <p key={line} className="sources">{line}</p>)}
       {citations.length > 0 && (
         <div className="cited">
           {citations.map((c) => <Cite key={c.chunk_id} c={c} />)}
         </div>
       )}
-    </article>
+    </>
   );
 }
 
