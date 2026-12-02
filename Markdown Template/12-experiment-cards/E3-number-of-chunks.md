@@ -43,6 +43,23 @@ Links only:
 **Summary of Results:**
 <!-- The main scores go in the results table of the technical summary. Put the breakdown here: scores by question type, and failures by cause. -->
 
+Step 1, the search alone (the 29 `val` questions with gold provisions, the search of E4). Recall@k is the share of the gold provisions in the first k chunks; Hit@k is the number of questions with at least one gold provision in the first k chunks. MRR = 0.62; Hit@1 = 14/29 (48%).
+
+| k | Recall@k | Hit@k |
+|---|---|---|
+| 5 | 0.46 | 23/29 (79%) |
+| **8** | **0.62** | **26/29 (90%)** |
+| **10** | **0.63** | **27/29 (93%)** |
+| 12 | 0.65 | 27/29 (93%) |
+| 14 | 0.66 | 27/29 (93%) |
+| 16 | 0.69 | 28/29 (97%) |
+| 18 | 0.70 | 28/29 (97%) |
+| 20 | 0.71 | 28/29 (97%) |
+
+From 8 to 10 chunks, Hit@k gains one question (B-06, rank 9), and at 16 one more (D-10, rank 15); the other extra gold provisions go to questions that already have one. So only k = 8, 10 and 16 were answered.
+
+Step 2, the answers (21 in-scope `val` questions without follow-ups for O2 (a)):
+
 | k | O2 (a) | Verdict sentences | Wrong dates | Follow-ups cited | Median time (GPU) | Largest prompt |
 |---|---|---|---|---|---|---|
 | 8 | 20/21 = 95% | 2 | 1 | 3/4 | 7.6 s | 2,520 tokens |
