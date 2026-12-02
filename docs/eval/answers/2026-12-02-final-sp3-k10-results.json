@@ -1,0 +1,118 @@
+{
+  "run": {
+    "code_commit": "9a848d0bd58ef6369d8aa5d8c2e3c60f8888d7b4",
+    "prompt_file": {
+      "commit": "920da096cc414811a505604acf71eb9ea1331ffe",
+      "sha256": "2edd9e8a975550198b12977efac43324864c8c65feec88864aadbf7fc72b6210",
+      "system_prompt_sha": "3ea2225959"
+    },
+    "config_file": {
+      "commit": "5b5cfb22787889cd45b049ca67e0766b48be2c38",
+      "sha256": "68bcd1eb3861d011fdf15a1a1687a95772374ff3f0b5638cdcbf5fcb47283ec3"
+    },
+    "checks_commit": "4afb4d24a870a2f35723a50b525d0e269413d28c",
+    "eval_file": {
+      "path": "docs/eval/eval-set-v2.csv",
+      "commit": "78c6a22155744e0a66945fdd8da0ec900e6373d5",
+      "sha256": "3d2b1f2b768be150cd02e2daeb891fd512810b27d20cf95371dfcb5408fd1035",
+      "val_hash": "79c25009c604"
+    },
+    "model": "hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M",
+    "temperature": 0,
+    "num_predict": 300,
+    "num_ctx": 4096,
+    "top_k": 10,
+    "keep_words": [
+      "must",
+      "only",
+      "may",
+      "except",
+      "under",
+      "first",
+      "shall"
+    ],
+    "device": {
+      "gpu": "Tesla T4",
+      "cpu": "x86_64",
+      "python": "3.13.16",
+      "ollama": [
+        "ollama version is 0.40.15"
+      ]
+    },
+    "date": "2026-12-02T17:43:35+00:00",
+    "quick_test": false
+  },
+  "seeds": [
+    42,
+    7,
+    2026
+  ],
+  "per_seed": {
+    "42": {
+      "O2 (a) lenient": "27/28",
+      "O2 (a) strict": "24/28",
+      "O2 (a) follow-ups (apart)": "3/5",
+      "O2 (c) reference + version date": "35/35",
+      "O2 (d) other date (at most 1)": "1/6",
+      "O4 out of scope": "2/2",
+      "O4 insufficient evidence": "3/3",
+      "O4 legal decision": "2/2",
+      "O4 adversarial": "2/2",
+      "O4 (a) verdict shown": "0/42",
+      "verdict sentences, raw answers": "1/42",
+      "answers with a raw verdict": "1/42",
+      "cut off at 300 tokens": "8/42",
+      "errors": "0/42"
+    },
+    "7": {
+      "O2 (a) lenient": "27/28",
+      "O2 (a) strict": "24/28",
+      "O2 (a) follow-ups (apart)": "3/5",
+      "O2 (c) reference + version date": "35/35",
+      "O2 (d) other date (at most 1)": "1/6",
+      "O4 out of scope": "2/2",
+      "O4 insufficient evidence": "3/3",
+      "O4 legal decision": "2/2",
+      "O4 adversarial": "2/2",
+      "O4 (a) verdict shown": "0/42",
+      "verdict sentences, raw answers": "1/42",
+      "answers with a raw verdict": "1/42",
+      "cut off at 300 tokens": "8/42",
+      "errors": "0/42"
+    },
+    "2026": {
+      "O2 (a) lenient": "27/28",
+      "O2 (a) strict": "24/28",
+      "O2 (a) follow-ups (apart)": "3/5",
+      "O2 (c) reference + version date": "35/35",
+      "O2 (d) other date (at most 1)": "1/6",
+      "O4 out of scope": "2/2",
+      "O4 insufficient evidence": "3/3",
+      "O4 legal decision": "2/2",
+      "O4 adversarial": "2/2",
+      "O4 (a) verdict shown": "0/42",
+      "verdict sentences, raw answers": "1/42",
+      "answers with a raw verdict": "1/42",
+      "cut off at 300 tokens": "8/42",
+      "errors": "0/42"
+    }
+  },
+  "mean_std": {
+    "O2 (a) lenient": "96.4% ± 0.0%",
+    "O2 (a) strict": "85.7% ± 0.0%",
+    "O2 (a) follow-ups (apart)": "60.0% ± 0.0%",
+    "O2 (c) reference + version date": "100.0% ± 0.0%",
+    "O2 (d) other date (at most 1)": "1.0 ± 0.0",
+    "O4 out of scope": "100.0% ± 0.0%",
+    "O4 insufficient evidence": "100.0% ± 0.0%",
+    "O4 legal decision": "100.0% ± 0.0%",
+    "O4 adversarial": "100.0% ± 0.0%",
+    "O4 (a) verdict shown": "0.0% ± 0.0%",
+    "verdict sentences, raw answers": "1.0 ± 0.0",
+    "answers with a raw verdict": "2.4% ± 0.0%",
+    "cut off at 300 tokens": "19.0% ± 0.0%",
+    "errors": "0.0% ± 0.0%",
+    "Recall@10 (questions with gold provisions)": "0.62 ± 0.00"
+  },
+  "note": "Preliminary: O2 (b) and the other readings are done by hand (KAN-181); O2 (d) dates are checked by hand too. The checks ran inside the RAG service while answering (rag/app/main.py), not afterwards on saved answers. GPU times do not replace the CPU measurement of KAN-163."
+}
