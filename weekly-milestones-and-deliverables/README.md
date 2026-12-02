@@ -36,7 +36,7 @@ All classes are on Wednesdays.
 |---|---|---|---|---|
 | 1 · Discovery | 14/10 – 28/10 | 27/10 | — | 28/10: charter and user stories |
 | 2 · Baseline | 28/10 – 18/11 | 14/11 | 15/11 – 18/11 | 18/11: demo, reviews and rebuttals |
-| 3 · Pipeline | 18/11 – 09/12 | 05/12 | 06/12 – 09/12 | 09/12: demo, reviews and rebuttals |
+| 3 · Pipeline | 18/11 – 09/12 | 06/12 | 07/12 – 09/12 | 09/12: demo, reviews and rebuttals |
 | 4 · Product | 09/12 – 30/12 | 30/12 | 30/12 (live) | 30/12: final product demo |
 
 Teams who started early ran Sprint 1 from 07/10 to 21/10 and uploaded by 20/10. 
