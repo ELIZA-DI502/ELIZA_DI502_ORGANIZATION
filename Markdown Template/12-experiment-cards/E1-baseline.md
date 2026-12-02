@@ -96,7 +96,7 @@ The settings of this card were chosen in three Sprint 2 experiments. They were r
 |---|---|---|
 | Embedding model | all-MiniLM-L6-v2, bge-small-en-v1.5, bge-base-en-v1.5, bge-large-en-v1.5, bge-m3 | bge-m3 |
 | Dense weight in the weighted RRF (rest BM25) | 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 (dense only) | 0.8 |
-| Words removed before embedding | none, the LLM jury's words, stopwords | none |
+| Words removed before embedding | none, the LLM jury's words, stopwords | none (words are removed only for BM25, [E1b](#e1b-word-removal-for-bm25-with-an-llm-jury-kan-221); in Sprint 3, [E4](E4-search-settings.md) keeps the legal words) |
 | Top-k | 3, 5, 8 | 8 |
 
 **Search method and runs:** grid over the models and the dense weights, every option scored at 8 chunks (Recall@8, then MRR), one run.
