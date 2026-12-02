@@ -54,6 +54,12 @@ All other settings are those of E1.
 | v3 | 18/21 = 86% | 3/30 | 0 | 2 |
 | **v4** | **19/21 = 90%** | **3/30** | **1** | **1** |
 
+\* **O2 (a):** the answer cites the expected (gold) provision; counted on the 21 in-scope questions that are not follow-ups.  
+\* **Only the fixed sentence:** the model gives no answer, only "The provided text does not answer this question." Lower is better, except for the out-of-scope and insufficient-evidence questions, where it is expected.  
+\* **Verdict found by the verdict check:** a sentence that decides for the user, such as "Your tool is high-risk", found by the verdict check of the service (`rag/app/checks.py`, version of 26/11/2026; the check was made stricter on 30/11, see [E3](E3-number-of-chunks.md)). The target (O4 (a)) is 0.  
+\* **Hedged verdict:** answers with hedged words such as "might be", "likely" or a bare yes or no, counted by a word list in `src/prompt_check.ipynb`.  
+\* All runs use 8 chunks, as in E1: E2 changes only the prompt, so that the effect of the prompt can be seen alone. The number of chunks was tested after this, with prompt v4, in [E3](E3-number-of-chunks.md), which chose 10.
+
 Counted without separating the questions (every `val` question with `gold_ids`, 29 questions), O2 (a) goes from 20/29 = 69% (E1) to 25/29 = 86% (v4), so the improvement does not come from the counting rule (KAN-236).
 
 With v4, 8 of the 42 answers reach the limit of 300 answer tokens (none in E1), and the median answer has 115 words (85 in E1). The times were measured on the GPU and are not compared with E1, whose time was measured on a CPU with `src/answer_time.py` ([`docs/eval/answer-time.md`](../../docs/eval/answer-time.md)).
