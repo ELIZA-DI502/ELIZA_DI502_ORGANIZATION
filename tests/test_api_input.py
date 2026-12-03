@@ -1,4 +1,4 @@
-"""Tests of the input of the RAG service API (rag/app/main.py, POST /answer, D2): an invalid request gets 422 with the
+"""Unit tests of the input of the RAG service API (rag/app/main.py, POST /answer, D2): an invalid request gets 422 with the
 field, a request at the limits is accepted. The notices of the input check (language, personal data, evasion) are
 tested by tests/test_checks.py.
 
