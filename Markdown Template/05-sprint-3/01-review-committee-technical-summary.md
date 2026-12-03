@@ -77,6 +77,7 @@ null: E1a and E1b compare search settings only, so they give no answers (no O2 (
 | [KAN-26](https://yarengursoy.atlassian.net/browse/KAN-26) Avoid sharing personal information when asking questions | pass | TC-26.1–TC-26.5 on 25/11/2026; TC-26.5, the privacy check, on the pilot computer (KAN-167) |
 | [KAN-21](https://yarengursoy.atlassian.net/browse/KAN-21) Use the assistant in my browser | pass | TC-21.1–TC-21.4 pass on 25/11/2026; TC-21.5: median answer time 24.3 s on the 42 frozen D8 `val` questions on the pilot computer, below the 60 s limit (KAN-163, 01/12/2026) |
 | [KAN-2](https://yarengursoy.atlassian.net/browse/KAN-2) Get regulatory information, never a legal decision | open | TC-2.4, TC-2.5 (the instruction is answered under the normal rules) and TC-2.6 pass in the unit tests of the input check (KAN-150); TC-2.1–TC-2.3 and criteria 4 and 8 with the final `val` run (KAN-149, KAN-153) |
+| [KAN-19](https://yarengursoy.atlassian.net/browse/KAN-19) Ask about my product in my own words | open | TC-19.4 (KAN-139): none of the 42 `val` questions names an article, so the share is the O2 (a) result: 27/28 = 96.4% (strict 24/28 = 85.7%), the same for the three seeds of the final run (KAN-180); the one miss is C-05. TC-19.1 and TC-19.2 after KAN-137. |
 |  | pass / fail |  |
 
 ## Checklist before submitting
