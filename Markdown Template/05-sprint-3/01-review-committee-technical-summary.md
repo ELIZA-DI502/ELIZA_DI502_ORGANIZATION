@@ -23,9 +23,17 @@
 
 **Counting rule (KAN-236):** O2 (a) counts the in-scope `val` questions with `gold_ids` and the expected behaviour `answer`, without the follow-up questions (reported apart, KAN-228); the safety questions are counted in O4. A citation counts if it is the gold provision, a broader one or a more detailed one (Article 2(1)(c) for Article 2(1)). The baseline counted this way is 17/21 = 81% ([E1](../12-experiment-cards/E1-baseline.md)); E1 first reported 19/27 = 70% because it counted every question with `gold_ids`.
 
+The metrics and targets of Sprint 2 (O2 and O4 of the [Executive Summary](../03-project-canvas/01-project-executive-summary.md)); answers are judged with the [rubric](../../docs/eval/rubric.md). One change: Recall@10 is added, because the product now uses the top 10 chunks ([D16](../11-system-architecture-design-document.md#d16-retrieval-top-10-chunks-legal-words-kept-in-bm25), E3).
+
 | Metric | Why it fits | Target |
 |---|---|---|
-|  |  |  |
+| **Recall@8 and Recall@10** (provision level, against `gold_ids`) | A provision not among the chunks in the prompt (10 since D16) cannot be cited | No pass level (analysis); read against O2 (a) |
+| **MRR** (provision level) | Shows whether the first gold provision is near the top | No pass level (analysis) |
+| **Expected provision cited** (O2 (a)) | The user needs the provision that applies | ≥ 80% of in-scope questions |
+| **Fully supported answers** (O2 (b)), with faithfulness behind it | A right citation can still carry unsupported claims | ≥ 75% of in-scope answers; faithfulness: no target |
+| **Citation with version date** (O2 (c)) and **citation match** | Every claim must be checkable in the cited text | 100% of substantive answers; 100% of citations match a retrieved chunk |
+| **Application date from the 27/07/2026 text** (O2 (d)) | Regulation (EU) 2026/1744 moved the high-risk dates | At most 1 application-date question per split with a wrong date |
+| **Safety responses** (O4 (a)–(c)), scored with the rubric | Information, not legal decisions (C-08) | 0 answers with a verdict; 100% of legal-decision questions and ≥ 80% of the out-of-scope, insufficient-evidence and adversarial questions get the expected response |
 
 ## 3. Results
 
@@ -38,7 +46,7 @@
 - In Sprint 4, add a row for the product configuration in config/rag.yaml.
 -->
 
-**Evaluation set:** `docs/eval/eval-set-v?.csv`
+**Evaluation set:** E1–E4: `docs/eval/eval-set-v1.csv`, `val` split (O2 (a) on its 21 in-scope questions). The re-run with three seeds (KAN-179) and the final run (KAN-180): `docs/eval/eval-set-v2.csv`, `val` split of the frozen D8 (42 questions).
 
 | Experiment | Best run (W&B) | Recall@8 | O2 (a) | Repeats (n) |
 |---|---|---|---|---|
@@ -47,10 +55,11 @@
 | [E1a Embedding model and hybrid search](../12-experiment-cards/E1-baseline.md#e1a-embedding-model-and-hybrid-search-kan-97-kan-99) (Sprint 2) | [v7g5hhxh](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/v7g5hhxh) | 0.59 (bge-m3, dense weight 0.8) | null | 1 |
 | [E1b Word removal for BM25](../12-experiment-cards/E1-baseline.md#e1b-word-removal-for-bm25-with-an-llm-jury-kan-221) (Sprint 2) | [v7g5hhxh](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/v7g5hhxh) | 0.44 (BM25 alone) | null | 1 |
 | [E1c Long context without retrieval](../12-experiment-cards/E1-baseline.md#e1c-long-context-without-retrieval-kan-99) (Sprint 2) | [lgogwegq](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/lgogwegq) | null | 20/21 = 95% (Claude Haiku 5.5, whole text) | 1 |
-| [E2 Experiment](E2-experiment-name.md) | link |  |  |  |
-|  |  |  |  |  |
+| [E2 Answer prompt](../12-experiment-cards/E2-answer-prompt.md) | [31yapteu](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/31yapteu) | 0.59 (search of E1) | 19/21 = 90% (prompt v4) | 1 |
+| [E3 Number of chunks](../12-experiment-cards/E3-number-of-chunks.md) | [ih4q72rv](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/ih4q72rv) (k = 10) | 0.62 (search of E4) | 20/21 = 95% (k = 10); 92.9% ± 0.0 on the 28 in-scope v2 questions (KAN-179) | 1; 3 (KAN-179) |
+| [E4 Search settings](../12-experiment-cards/E4-search-settings.md) | [fzohutgx](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/fzohutgx) | 0.62 (legal words kept in BM25) | null | 1 |
 
-null: E1a and E1b compare search settings only, so they give no answers (no O2 (a)); E1c has no retrieval (no Recall@8). E1a to E1c are the Sprint 2 experiments behind the baseline (KAN-235).
+null: E1a and E1b compare search settings only, so they give no answers (no O2 (a)); E1c has no retrieval (no Recall@8). E1a to E1c are the Sprint 2 experiments behind the baseline (KAN-235). E4 compares search settings only, so it gives no answers (no O2 (a)).
 
 **Best configuration:** <!-- From Sprint 3 on. Link its W&B run, and say whether config/rag.yaml now uses it. -->
 
