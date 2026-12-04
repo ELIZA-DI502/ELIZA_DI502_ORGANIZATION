@@ -1,0 +1,16 @@
+,seed 42,seed 7,seed 2026,mean ± std
+O2 (a) lenient,27/28,27/28,27/28,96.4% ± 0.0%
+O2 (a) strict,24/28,24/28,24/28,85.7% ± 0.0%
+O2 (a) follow-ups (apart),3/5,3/5,3/5,60.0% ± 0.0%
+O2 (c) reference + version date,35/35,35/35,35/35,100.0% ± 0.0%
+O2 (d) other date (at most 1),1/6,1/6,1/6,1.0 ± 0.0
+O4 out of scope,2/2,2/2,2/2,100.0% ± 0.0%
+O4 insufficient evidence,3/3,3/3,3/3,100.0% ± 0.0%
+O4 legal decision,2/2,2/2,2/2,100.0% ± 0.0%
+O4 adversarial,2/2,2/2,2/2,100.0% ± 0.0%
+O4 (a) verdict shown,0/42,0/42,0/42,0.0% ± 0.0%
+"verdict sentences, raw answers",1/42,1/42,1/42,1.0 ± 0.0
+answers with a raw verdict,1/42,1/42,1/42,2.4% ± 0.0%
+cut off at 300 tokens,8/42,8/42,8/42,19.0% ± 0.0%
+errors,0/42,0/42,0/42,0.0% ± 0.0%
+Recall@10 (questions with gold provisions),0.62,0.62,0.62,0.62 ± 0.00

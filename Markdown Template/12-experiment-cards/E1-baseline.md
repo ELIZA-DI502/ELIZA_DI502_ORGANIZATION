@@ -10,7 +10,7 @@
 
 | Date | Author(s) | Status |
 |---|---|---|
-| 2026-11-09 | Kaan, Gözde Nur | done |
+| 2026-11-09 | Kaan, Gözde Nur | completed |
 
 **Aim:** How well does the retrieval chosen on the `val` questions find the gold provisions of the `val` questions, and what does retrieval add to the answers? Measured: Recall@5, Recall@8 and MRR against `gold_ids` (only questions with `gold_ids`), overall and for each label of the question-writing method, with the number of questions; the answers of the same LLM without and with the retrieved chunks, scored with the [rubric](../../docs/eval/rubric.md). Compared with: the O2 (a) target (at least 80% of in-scope questions cite the expected provision); the alpha has no pass level.
 <!-- The question you want to answer, and what you compare against: the baseline or another configuration. -->
@@ -32,18 +32,18 @@ Links only:
 **Design:**
 <!-- The parameter space you tested. Add one row for each parameter you varied. For the baseline, give the single value each main parameter had. Then give the search method (grid, random or Bayesian) and the number of runs. -->
 
-| Parameter | Values or range tested | Best value |
+| Parameter | Values or range tested (Sprint 2) | Best value |
 |---|---|---|
-| Source text | SRC-02 HTML, CELEX 02024R1689-20260727 (D8) | – |
-| Chunking | one chunk per Article paragraph or Annex point; `max_chars` 1,500 (D7) | – |
-| Embedding model | `BAAI/bge-m3`, no words removed (D13) | – |
-| Vector store | Chroma, cosine distance (D11) | – |
-| Retrieval | dense search with BM25 (weighted RRF, dense weight 0.8; stopwords and the LLM jury's words removed for BM25), top-k 8 (D14) | – |
-| LLM for the answers | Llama-3.1-8B-Instruct `Q4_K_M` via Ollama, temperature 0, at most 300 answer tokens (D9) | – |
+| Source text | SRC-02 HTML, CELEX 02024R1689-20260727 (D8); not varied | – |
+| Chunking | one chunk per Article paragraph or Annex point; `max_chars` 1,500 (D7); not varied | – |
+| Embedding model | all-MiniLM-L6-v2, bge-small-en-v1.5, bge-base-en-v1.5, bge-large-en-v1.5, bge-m3; full text or words removed before embedding ([E1a](#e1a-embedding-model-and-hybrid-search-kan-97-kan-99)) | `BAAI/bge-m3`, full text (D13) |
+| Vector store | Chroma, cosine distance (D11); not varied | – |
+| Retrieval | dense only, BM25 only, or hybrid (dense and BM25 joined by weighted RRF, dense weight 0.5 to 1.0); words removed for BM25: none, stopwords, stopwords and the LLM jury's words; top-k 3, 5, 8 ([E1a](#e1a-embedding-model-and-hybrid-search-kan-97-kan-99), [E1b](#e1b-word-removal-for-bm25-with-an-llm-jury-kan-221)) | hybrid, dense weight 0.8, stopwords and the jury's words removed for BM25, top-k 8 (D14) |
+| LLM for the answers | Llama-3.1-8B-Instruct `Q4_K_M` via Ollama, temperature 0, at most 300 answer tokens (D9); not varied (E1c compares it with a model that reads the whole text) | – |
 
 The parameters considered in Sprint 2 to choose these values, with their results, are in [Sprint 2 experiments behind this baseline](#sprint-2-experiments-behind-this-baseline) (KAN-235).
 
-**Search method and runs:** none; one configuration, the baseline. Its settings were chosen on the `val` questions in [`src/embedding.ipynb`](../../src/embedding.ipynb), Part 1 (KAN-99).
+**Search method and runs:** the values in the table were chosen by grid search in E1a and E1b; the baseline itself is one run of the chosen configuration. Its settings were chosen on the `val` questions in [`src/embedding.ipynb`](../../src/embedding.ipynb), Part 1 (KAN-99).
 
 **Summary of Results:**
 Baseline on the D2 `val` split (30 questions, 27 with `gold_ids`), answers of 12/11/2026 (`docs/eval/answers/val-with-retrieval-chunks.jsonl`), counted with `src/citations.py` (KAN-129):
@@ -96,7 +96,7 @@ The settings of this card were chosen in three Sprint 2 experiments. They were r
 |---|---|---|
 | Embedding model | all-MiniLM-L6-v2, bge-small-en-v1.5, bge-base-en-v1.5, bge-large-en-v1.5, bge-m3 | bge-m3 |
 | Dense weight in the weighted RRF (rest BM25) | 0.5, 0.6, 0.7, 0.8, 0.9, 1.0 (dense only) | 0.8 |
-| Words removed before embedding | none, the LLM jury's words, stopwords | none |
+| Words removed before embedding | none, the LLM jury's words, stopwords | none (words are removed only for BM25, [E1b](#e1b-word-removal-for-bm25-with-an-llm-jury-kan-221); in Sprint 3, [E4](E4-search-settings.md) keeps the legal words) |
 | Top-k | 3, 5, 8 | 8 |
 
 **Search method and runs:** grid over the models and the dense weights, every option scored at 8 chunks (Recall@8, then MRR), one run.
@@ -120,7 +120,7 @@ The settings of this card were chosen in three Sprint 2 experiments. They were r
 
 **Results:** BM25 alone, Recall@8: none 0.37, stopwords 0.43 (MRR 0.46 → 0.53), stopwords and the jury's words 0.44.
 
-**Conclusion:** both are removed for BM25 (`bm25` in `config/rag.yaml`); the text that bge-m3 embeds and the chunks the answer shows are not changed. The stopword list also removes words that matter in law ("except", "must", "only", "may"); a shorter list is checked in Sprint 3 (risk 2, [`src/missed_questions.ipynb`](../../src/missed_questions.ipynb)).
+**Conclusion:** both are removed for BM25 (`bm25` in `config/rag.yaml`); the text that bge-m3 embeds and the chunks the answer shows are not changed. The stopword list also removes words that matter in law ("except", "must", "only", "may"); keeping these words in BM25 was checked in Sprint 3 (risk 2, [E4](E4-search-settings.md)): it raises Recall@8 from 0.61 to 0.62, so they should be kept (`config/rag.yaml` changes after KAN-163 and KAN-179).
 
 ### E1c: Long context without retrieval (KAN-99)
 

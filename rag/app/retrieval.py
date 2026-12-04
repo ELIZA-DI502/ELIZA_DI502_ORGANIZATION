@@ -40,7 +40,7 @@ class Retriever:
         self.chunks = chunks
         self.by_chunk = {c["chunk_id"]: c for c in chunks}
         self.ids = [c["chunk_id"] for c in chunks]
-        self.remove = (set(ENGLISH_STOP_WORDS) - {"not", "no", "nor"}) | set(CONFIG["bm25"]["jury_words"])
+        self.remove = ((set(ENGLISH_STOP_WORDS) - {"not", "no", "nor"}) | set(CONFIG["bm25"]["jury_words"])) - set(CONFIG["bm25"].get("keep_words", []))   # E4: legal words stay
         self.bm25 = BM25Okapi([[w for w in words(c["embed_text"]) if w not in self.remove] for c in chunks])
         device = os.environ.get("EMBED_DEVICE") or ("cuda" if torch.cuda.is_available() else "cpu")
         self.embedder = SentenceTransformer(CONFIG["embedding"]["model"], device=device)

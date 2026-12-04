@@ -16,6 +16,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from . import checks, llm
+from . import citations as citation_check   # rag/app/citations.py, a copy of src/citations.py (KAN-128)
 from .config import CHUNKS, DEFAULT_MODE, GENERATION, NUM_CTX_ALL_CHUNKS, SOURCE_URL, VERSION_DATE
 from .prompt import build_messages
 
@@ -69,11 +70,11 @@ class Citation(BaseModel):
 
 class AnswerResponse(BaseModel):
     status: Literal["answer", "notice"]
-    kind: Optional[Literal["refuse", "out_of_scope", "personal_data"]] = None   # why a notice was returned
+    kind: Optional[Literal["refuse", "out_of_scope", "personal_data", "not_english"]] = None   # why a notice was returned
     answer: str
     notice: Optional[str] = None             # the "not a legal decision" line, when the output check adds it
     citations: list[Citation] = []           # cited provisions found among the chunks in the prompt
-    unsupported_citations: list[str] = []    # cited in the answer but not among the chunks in the prompt (KAN-49)
+    unsupported_citations: list[str] = []    # removed from the answer: not among the chunks in the prompt (KAN-8 criterion 3); not shown
     retrieved: list[str] = []                # rag mode: chunk IDs found by the retriever, best first (Recall@k)
     chunks_in_prompt: int = 0                # 8 in rag mode, 105 in no_rag mode
     flags: dict = {}
@@ -96,6 +97,30 @@ def health():
     }
 
 
+def cited_chunks(answer, chunks):
+    """The chunks the shown answer cites, in order of first mention, each with how the answer wrote it (for the source
+    cards of the interface). A broad citation next to a more detailed one ("Annex III" next to "Annex III, point 3(c)")
+    refers to the same point, not to every chunk of the Annex."""
+    written = citation_check.CITE.findall(answer)
+    keys = [citation_check.norm(c) for c in written]
+    cited, seen = [], set()
+    for as_written, key in zip(written, keys):
+        if any(citation_check.contains(key, other) for other in keys):
+            continue
+        for c in chunks:
+            if c["chunk_id"] not in seen and citation_check.matches(key, {citation_check.norm(c["ref"])}):
+                seen.add(c["chunk_id"])
+                cited.append({**c, "cited_as": as_written})
+    return cited
+
+
+def to_citations(cited):
+    """The source cards of the interface, numbered in order of first mention."""
+    return [Citation(n=n, chunk_id=c["chunk_id"], ref=c["ref"], cited_as=c["cited_as"], text=c["text"],
+                     version_date=c.get("version_date") or VERSION_DATE, source_url=SOURCE_URL)
+            for n, c in enumerate(cited, 1)]
+
+
 @app.post("/answer", response_model=AnswerResponse)
 def answer(req: AnswerRequest):
     mode = req.mode or DEFAULT_MODE
@@ -107,8 +132,12 @@ def answer(req: AnswerRequest):
     kind, notice_text, flags = checks.input_check(question)
     if kind:
         log.info("mode=%s notice=%s", mode, kind)            # no question content in the logs (C-10)
-        return AnswerResponse(status="notice", kind=kind, answer=notice_text, flags=flags, mode=mode,
-                              timing_ms={"total": int((time.time() - started) * 1000)})
+        # A refusal names the relevant provision (KAN-2 criterion 5); its text is shown under the refusal like the
+        # source cards of an answer. The provision comes from the fixed list of checks.py, so it is looked up in all
+        # 105 chunks, not in the retrieved ones. The other notices cite nothing.
+        notice_citations = to_citations(cited_chunks(notice_text, CHUNKS)) if kind == "refuse" else []
+        return AnswerResponse(status="notice", kind=kind, answer=notice_text, citations=notice_citations,
+                              flags=flags, mode=mode, timing_ms={"total": int((time.time() - started) * 1000)})
 
     # 2. Retriever (rag mode only; no_rag mode gives the model every chunk)
     chunks, num_ctx = CHUNKS, NUM_CTX_ALL_CHUNKS
@@ -133,13 +162,17 @@ def answer(req: AnswerRequest):
     flags["prompt_tokens_processed"] = tokens["prompt"]   # lower when Ollama reused the start of the prompt
 
     # 4. Output check: verdict wording, citations, version date
-    text, removed = checks.remove_verdicts(draft)
+    text, removed = checks.verdict_check(draft)                 # KAN-148: verdict sentences removed, their provisions kept, legal-decision sentence first
     flags["verdicts_removed"] = removed
     notice = checks.NOTICE if (removed or flags.get("verdict_request")) else None
-    cited, unsupported = checks.check_citations(text, chunks)
-    citations = [Citation(n=n, chunk_id=c["chunk_id"], ref=c["ref"], cited_as=c["cited_as"], text=c["text"],
-                          version_date=c.get("version_date") or VERSION_DATE, source_url=SOURCE_URL)
-                 for n, c in enumerate(cited, 1)]
+    # KAN-128, KAN-8 criterion 3: rag/app/citations.py, a copy of src/citations.py (the evaluation uses the same check)
+    text, unsupported = citation_check.check_citations(text, [c["ref"] for c in chunks])
+    cited = cited_chunks(text, chunks)
+    citations = to_citations(cited)
+    # KAN-5, criterion 2: name the out-of-scope part in one sentence. Added after the citation check, so the
+    # "Annex III, point 3" of this fixed sentence is not counted as a citation of the answer.
+    if flags.get("partly_out_of_scope"):
+        text = f"{text}\n\n{checks.out_of_scope_part_notice(flags['partly_out_of_scope'])}"
 
     timing["total"] = int((time.time() - started) * 1000)
     log.info("mode=%s chunks=%d cited=%d unsupported=%d verdicts_removed=%d total_ms=%d",

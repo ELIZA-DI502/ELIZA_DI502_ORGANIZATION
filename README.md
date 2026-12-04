@@ -4,6 +4,31 @@ ELIZA helps technical teams that build AI systems for education find the provisi
 
 **Status (Sprint 3, beta):** the whole pipeline runs with its interface in three containers (*Run the assistant*): a question typed in the browser goes through the input check, the retrieval, the answer model and the output check, and the answer is shown with its citations and the version date. The input and output checks are rule-based; their unit tests are in `tests/`. The Sprint 2 baseline (retrieval measured on `val`, answers compared with a baseline without retrieval, KAN-99) is kept in the notebooks below.
 
+## Quick start: run the assistant
+
+You need **Git**, **Python 3.12 or 3.13** and **Docker Desktop** (running), and about 15 GB of free disk. The notebooks, the LLM jury and Weights & Biases further below are only for repeating the experiments; the assistant does not need them.
+
+```bash
+# 1. Get the code and the Python environment (once)
+git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
+cd ELIZA_DI502_ORGANIZATION
+python3 -m venv .venv
+source .venv/bin/activate              # Windows: python -m venv .venv, then .venv\Scripts\activate
+pip install -r requirements.txt
+
+# 2. Build the vector store (once; writes data/vector-store/)
+pip install -r rag/requirements.txt
+python rag/ingest.py
+
+# 3. Start the three containers and download the answer model (once, 4.9 GB)
+docker compose up -d --build
+docker compose exec ollama ollama pull hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M
+```
+
+4. Open http://localhost:3000 and ask a question. The first start downloads the embedding model bge-m3 (about 2.3 GB); until it is loaded, the page answers "Eliza is still starting" (follow it with `docker compose logs -f rag`). If port 3000 is in use, run `cp .env.example .env`, set `WEB_PORT`, and start again.
+
+To stop: `docker compose down`. To start again later: `docker compose up -d` (with `--build` after a `git pull`). More options are in [Run the assistant](#run-the-assistant-docker-compose).
+
 ## What is where
 
 | Folder or file | What it holds |
@@ -14,6 +39,10 @@ ELIZA helps technical teams that build AI systems for education find the provisi
 | `src/rag_vs_no_rag.ipynb` | Answers the `val` questions with retrieval (Llama-3.1-8B and 8 chunks) and compares them with the answers of Claude Haiku 5.5 given the whole text without retrieval; logs both in W&B (KAN-99, KAN-125) |
 | `src/rag_vs_no_rag_charts.ipynb` | Draws the charts of `src/rag_vs_no_rag.ipynb` from the saved answers and saves them in `docs/eval/answers-results.pdf` (CPU, a few seconds) (KAN-99) |
 | `src/wandb_results.ipynb` | Opens the W&B run of `src/embedding.ipynb`, shows its charts and downloads the PDF (CPU, about 1 minute) (KAN-99) |
+| `src/evaluation.ipynb` | Scores the saved answers of one system version: O2 (a), (c), (d), the citations and O4 (CPU, a few seconds) (KAN-225, KAN-226) |
+| `src/follow_up_questions.ipynb` | Scores the follow-up questions apart from O2 (CPU, a few seconds) (KAN-228) |
+| `src/prompt_check.ipynb` | Experiment E2: the answer prompt rules of PR #108 and PR #110, answered and read (KAN-146, KAN-147, KAN-151, KAN-152) |
+| `src/search_and_k.ipynb` | Experiments E4 and E3: the search settings checked again, then the number of chunks chosen with the answers (KAN-245, KAN-177) |
 | `config/rag.yaml` | The chosen settings of the system (chunking, models, top-k, LLM settings) |
 | `prompts/` | The prompt templates, one file per template |
 | `data/` | The stored AI Act text, its manifest, the provision list and the chunks ([data/README.md](data/README.md)) |
@@ -50,7 +79,7 @@ pip install -r requirements.txt
 
 On Windows, use `python -m venv .venv` and `.venv\Scripts\activate` instead. On a Linux computer without an NVIDIA GPU, you can install the smaller CPU build of PyTorch first: `pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu`, then `pip install -r requirements.txt`.
 
-For the LLM jury, install Ollama 0.40.15 (on Linux: `curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.15 sh`; check with `ollama --version`) and download the three models once:
+Only for the experiments (not needed to run the assistant): for the LLM jury, install Ollama 0.40.15 (on Linux: `curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.40.15 sh`; check with `ollama --version`) and download the three models once:
 
 ```bash
 ollama pull qwen3:14b
@@ -76,6 +105,9 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 | `split.ipynb` | CPU | a few seconds to run; in Colab, plus the time to download the repository and install the libraries | every rule says OK, and the SHA-256 of the test file is `f68bfa569b69…` |
 | `embedding.ipynb` | Ollama with the three jury models; a GPU is recommended | about 1.5 hours on a Colab T4 GPU (most of it the download and the LLM jury), longer on a CPU | the settings table at the end matches `config/rag.yaml` |
 | `rag_vs_no_rag.ipynb` | Ollama with Llama-3.1-8B; a GPU is recommended | about 15–20 minutes on a Colab T4 GPU, most of it the model download | the Recall@8 check prints 0.59, and every val question has an answer |
+| `evaluation.ipynb` | CPU | a few seconds | O2 (a) 17/21 = 81% on the Sprint 2 answers |
+| `prompt_check.ipynb` | Ollama with Llama-3.1-8B; a Colab T4 GPU (a CPU is enough when the answers are saved) | about 15 minutes on a T4 | prompt v4: O2 (a) 19/21 |
+| `search_and_k.ipynb` | Ollama with Llama-3.1-8B and the 5 embedding models; a Colab T4 GPU | about 35 minutes on a T4 | bge-m3 with dense weight 0.8 wins; k = 8 and k = 10 both give O2 (a) 20/21 |
 
 `split.ipynb` uses seed 42, so the same questions always go to `val` and `test`. The `test` file was frozen on 09/11/2026 (SHA-256 `f68bfa569b69…`). Do not run `split.ipynb` again and commit its output: since the review of the questions (KAN-52), `eval-set-v1.csv` has changed, so running it would rewrite the `val` and `test` files and change the hash. `embedding.ipynb` builds the vector store in `data/vector-store/`; it is not in Git and is rebuilt on every run.
 
@@ -90,7 +122,7 @@ The system runs in three containers (design document, section 5, Deployment): `w
    pip install -r rag/requirements.txt
    python rag/ingest.py
    ```
-2. Optional: `cp .env.example .env` and change the settings. `ELIZA_MODE=no_rag` turns the retrieval off: the model gets all 105 chunks (about 8,700 tokens) instead of the 8 retrieved ones, with the same prompt and rules; the page then shows an "LLM mode" note. This mode is slower, because the first question of a session makes the model read the whole prompt. It is not the "without retrieval" side of KAN-99, which was Claude Haiku 5.5 with the whole text.
+2. Optional: `cp .env.example .env` and change the settings. `ELIZA_MODE=no_rag` turns the retrieval off: the model gets all 105 chunks (about 8,700 tokens) instead of the 10 retrieved ones, with the same prompt and rules; the page then shows an "LLM mode" note. This mode is slower, because the first question of a session makes the model read the whole prompt. It is not the "without retrieval" side of KAN-99, which was Claude Haiku 5.5 with the whole text.
 3. Start the containers and download the answer model of `config/rag.yaml` once (4.9 GB, kept in a Docker volume):
    ```bash
    docker compose up -d --build
@@ -132,6 +164,7 @@ The `ollama` container uses only the CPU, also on a Mac. While developing on a M
   ```bash
   pytest
   ```
+
 
 ## Source and licence
 
