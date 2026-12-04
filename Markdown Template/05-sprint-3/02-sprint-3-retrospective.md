@@ -61,7 +61,7 @@
 
 **Kaan:** 
 
-**Gözde Nur:** 
+**Gözde Nur:** I wrote the shared evaluation notebook and the O2 results (KAN-225), reported the follow-up questions apart (KAN-228), fixed the counting rule of O2 (a) and recomputed the baseline with it (KAN-236), and made the Sprint 2 experiments visible in the E1 card (KAN-235). I wrote the use case (b) questions of Q&A dataset v2 (KAN-231) and named the five pilot users (KAN-158). I planned the Sprint 3 experiments and wrote their cards E1–E4 (KAN-177), ran them in W&B and measured the first improvement over the baseline: prompt v4 raises O2 (a) from 17/21 to 19/21 (KAN-245, PR #110). Prompt v4 holds the rules for declining legal decisions (KAN-146, KAN-147, KAN-151, KAN-152). I reported the expected-provision rate for questions that name no article (KAN-139) and wrote the unit and integration tests of the pipeline, run on a Colab T4; they found a bug in the counting rule and three gaps in the service (KAN-246). KAN-147 and KAN-151 are carried over to Sprint 4.
 
 ## Lessons Learned
 
