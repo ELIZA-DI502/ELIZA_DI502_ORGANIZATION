@@ -1,7 +1,5 @@
 # Sprint 3 Retrospective
-
-> **Draft (30/11/2026)**, prepared by Yaren before the end of the sprint ([KAN-191](https://yarengursoy.atlassian.net/browse/KAN-191)). The rows below are from the work done so far; they are to be checked, completed and agreed in the retrospective meeting, and the owners marked *(proposed)* confirmed there.
-> > **Updated (03/12/2026)**, prepared by Yaren before the end of the sprint
+> > **Updated (04/12/2026)**, prepared by Yaren before the end of the sprint
 
 **Sprint 3:** 18/11/2026 – 09/12/2026 · **Release:** Beta 0.5 · 
 
