@@ -1,5 +1,5 @@
 # Sprint 3 Retrospective
-> > **Updated (04/12/2026)**, prepared by Yaren before the end of the sprint
+> **Held in writing (30/11–05/12/2026)**, prepared by Yaren ([KAN-191](https://yarengursoy.atlassian.net/browse/KAN-191)). The team agreed to hold the Sprint 3 retrospective in writing instead of a meeting: Yaren drafted the rows, each member added their own comment, and every owner confirmed their action in the team chat.
 
 **Sprint 3:** 18/11/2026 – 09/12/2026 · **Release:** Beta 0.5 · 
 
@@ -13,7 +13,7 @@
 | Following the instructor's testing feedback, the repository has a `tests/` folder (KAN-234, KAN-165) and a GitHub Action that runs the unit tests on every pull request and on every push to `main` (KAN-140). | Several changes went straight to `main` without a branch, a Jira key or a pull request. A test file reached `main` before the code it tests, so 7 tests failed on `main` from 28/11 to 30/11; stray files (`test-check-v2`, `tests/tests`) had to be deleted. | Every change goes through a branch named with its Jira key and a pull request. Turn on branch protection on `main` so that the unit tests must pass before a merge. | Kaan  |
 | The pipeline runs with its interface (screenshot, KAN-174); the personal-data reminder and check work (KAN-26, KAN-165, KAN-167); out-of-scope questions are detected and the notice names the covered use cases (KAN-140, KAN-141). | The experiments and the beta measurement (KAN-169, KAN-178–180) started late: on 30/11 the measurement task was still "To do", so the reporting falls into the last days before the upload on 05/12. The final `val` run was done on 02/12 and its results are preliminary until the reading by hand (KAN-181). | Start the work that the measurement depends on in the first week, and check it at the sprint midpoint. | Gözde Nur  |
 | The final `val` run of the beta (KAN-180) asked the 42 frozen `val` questions through the RAG service itself, with prompt v4, k = 10 and three seeds, so the checks are the ones the user sees; every answer keeps the raw and the shown text. 0 errors; O2 (a) 27/28 = 96.4%, O2 (c) 35/35, O2 (d) 1 wrong date of 6, O4 100% in every category; the automatic check showed no verdict, but the human review found 5 (KAN-181). The run followed a written instruction (Yeşim, 02/12) with a checklist. | The three-seed re-run of KAN-179 (30/11) used the prompt before v4, because v4 was merged only on 01/12, so the run had to be repeated. On the day of the final run the W&B sign-up failed (logged offline, synced afterwards) and Colab first ran the model on the CPU. With temperature 0 the seeds hardly change the answers (3 of 42 differ), so "mean ± std" gives std = 0. | Freeze the prompt and the configuration before any repeated run; before a measurement run, check the GPU (`ollama ps`) and the W&B access with a short test. Decide in Sprint 4 what the repeats should vary, since the seed has almost no effect at temperature 0. | Yaren |
-| The second review of O2 (b) was read blind to the first review and compared against the rubric (agreement 5/7 on support, 6/7 on verdicts; KAN-181). | The automatic verdict check missed 5 verdicts in the shown answers that the human review found (B-01, B-04, C-05, D-08, D-12), so "0/42 verdicts shown" had to be corrected; O2 (b) is 8/28, far below the target. | Add the 5 missed verdict sentences to the tests of the output check (KAN-148) and report verdicts only after the human review. | Kaan *(proposed)* |
+| The second review of O2 (b) was read blind to the first review and compared against the rubric (agreement 5/7 on support, 6/7 on verdicts; KAN-181). | The automatic verdict check missed 5 verdicts in the shown answers that the human review found (B-01, B-04, C-05, D-08, D-12), so "0/42 verdicts shown" had to be corrected; O2 (b) is 8/28, far below the target. | Add the 5 missed verdict sentences to the tests of the output check (KAN-148) and report verdicts only after the human review. | Kaan  |
 | | The rules of the input check (KAN-150) were written while the texts of the `test` adversarial questions were seen, so those questions are no longer unseen. | Write new adversarial `test` questions in Sprint 4 that nobody who writes the rules sees, or report the 4 seen ones apart (KAN-199). | Kaan |
 
 
@@ -31,6 +31,7 @@
 
 *Status on 30/11/2026; to be completed at the end of the sprint.*
 *Status on 03/12/2026; to be completed at the end of the sprint.*
+*Status on 04/12/2026, at the end of the sprint work.*
 
 | Commitment | Promised in | Fulfilled? | Notes |
 |---|---|---|---|
