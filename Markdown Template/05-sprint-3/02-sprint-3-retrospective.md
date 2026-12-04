@@ -15,11 +15,10 @@
 | The final `val` run of the beta (KAN-180) asked the 42 frozen `val` questions through the RAG service itself, with prompt v4, k = 10 and three seeds, so the checks are the ones the user sees; every answer keeps the raw and the shown text. 0 errors; O2 (a) 27/28 = 96.4%, O2 (c) 35/35, O2 (d) 1 wrong date of 6, O4 100% in every category; the automatic check showed no verdict, but the human review found 5 (KAN-181). The run followed a written instruction (Yeşim, 02/12) with a checklist. | The three-seed re-run of KAN-179 (30/11) used the prompt before v4, because v4 was merged only on 01/12, so the run had to be repeated. On the day of the final run the W&B sign-up failed (logged offline, synced afterwards) and Colab first ran the model on the CPU. With temperature 0 the seeds hardly change the answers (3 of 42 differ), so "mean ± std" gives std = 0. | Freeze the prompt and the configuration before any repeated run; before a measurement run, check the GPU (`ollama ps`) and the W&B access with a short test. Decide in Sprint 4 what the repeats should vary, since the seed has almost no effect at temperature 0. | Yaren |
 | The second review of O2 (b) was read blind to the first review and compared against the rubric (agreement 5/7 on support, 6/7 on verdicts; KAN-181). | The automatic verdict check missed 5 verdicts in the shown answers that the human review found (B-01, B-04, C-05, D-08, D-12), so "0/42 verdicts shown" had to be corrected; O2 (b) is 8/28, far below the target. | Add the 5 missed verdict sentences to the tests of the output check (KAN-148) and report verdicts only after the human review. | Kaan *(proposed)* |
 | | The rules of the input check (KAN-150) were written while the texts of the `test` adversarial questions were seen, so those questions are no longer unseen. | Write new adversarial `test` questions in Sprint 4 that nobody who writes the rules sees, or report the 4 seen ones apart (KAN-199). | Kaan |
-| *(to add in the meeting)* | *(to add in the meeting)* | | |
+
 
 ## Hot Air Balloon Retrospective
 
-*To be filled in the meeting. Suggestions:*
 
 | ☀️ Sunny Skies | 🔥 Hot Air | ⛈️ Storm Clouds | 🎒 Sandbags |
 |---|---|---|---|
@@ -44,8 +43,6 @@
 
 ## Follow-up on the Sprint 2 actions
 
-*Status on 30/11/2026; to be confirmed by each owner in the meeting.*
-
 | Sprint 2 action | Owner | Done? | Comment |
 |---|---|---|---|
 | When the course changes how we work, update the DoR/DoD that week and add the rework to Jira | Yaren | Done | The instructor's testing feedback (24/11) led to the tests and the GitHub Action; the DoD still has to name them. |
@@ -67,4 +64,4 @@
 
 - **Process:** Agree the review rules before a review, and change frozen files only through their own pull request.
 - **Development environment:** Every change goes through a branch and a pull request; the unit tests run on every pull request and should pass before a merge.
-- *(to add in the meeting)*
+- **Evaluation:** Report the result of an automatic check (for example verdicts) only together with a human reading of a sample, and agree the review rules before the reading (KAN-181).
