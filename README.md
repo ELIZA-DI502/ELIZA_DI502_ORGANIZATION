@@ -43,17 +43,20 @@ To stop: `docker compose down`. To start again later: `docker compose up -d` (wi
 | `src/follow_up_questions.ipynb` | Scores the follow-up questions apart from O2 (CPU, a few seconds) (KAN-228) |
 | `src/prompt_check.ipynb` | Experiment E2: the answer prompt rules of PR #108 and PR #110, answered and read (KAN-146, KAN-147, KAN-151, KAN-152) |
 | `src/search_and_k.ipynb` | Experiments E4 and E3: the search settings checked again, then the number of chunks chosen with the answers (KAN-245, KAN-177) |
+| `src/run_tests.ipynb` | Runs all unit and integration tests on a Colab T4 and reports the results, with the saved run of 03/12/2026 (KAN-246) |
+| `src/kan180_wandb_sync.ipynb` | Uploads the offline W&B runs of the final `val` run from the shared Drive folder (KAN-180) |
+| `src/scoring.py` | The counting rule of O2 (a), used by `src/evaluation.ipynb` and tested in `tests/test_scoring.py` (KAN-236, KAN-246) |
 | `config/rag.yaml` | The chosen settings of the system (chunking, models, top-k, LLM settings) |
 | `prompts/` | The prompt templates, one file per template |
 | `data/` | The stored AI Act text, its manifest, the provision list and the chunks ([data/README.md](data/README.md)) |
-| `docs/eval/` | The evaluation questions (`eval-set-v1.csv`, `-val.csv`, `-test.csv`), the rubric and how the questions were written |
+| `docs/eval/` | The evaluation questions: Q&A dataset v1 (`eval-set-v1.csv`, `-val.csv`, `-test.csv`) and v2 (`eval-set-v2.csv`, 70 questions: 42 `val`, frozen on 01/12/2026 (KAN-185), and 28 `test`), the rubric, how the questions were written, and the saved answers (`answers/`) |
 | `docs/spikes/` | Spike notes |
 | `Markdown Template/` | Course pages: project charter, user stories, design document, SBOM, datasheets, sprint folders, experiment cards |
 | `requirements.txt` | The Python packages, with exact versions |
 | `rag/` | The RAG service (FastAPI, `POST /answer`) with the search and prompt of `src/rag_vs_no_rag.ipynb`; `rag/ingest.py`, which builds the vector store once; and `rag/verify_val.py`, which checks that the service gives the notebook's results |
 | `web/` | The user interface (React + Vite, `web/client`) and the web backend (Node.js + Express, `web/server`) |
 | `docker-compose.yml`, `.env.example` | The three containers (web, rag, ollama) and their settings |
-| `tests/`, `pytest.ini` | Unit tests of the rule-based checks of the RAG service (`rag/app/checks.py`); run with `pytest` (KAN-234) |
+| `tests/`, `pytest.ini` | Unit tests of the rule-based checks of the RAG service (KAN-234), and the unit, regression and integration tests of the prompt, evaluation, search, answer model and service (KAN-246); what each file tests is in [`tests/README.md`](tests/README.md) |
 
 ## What you need
 
@@ -108,6 +111,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 | `evaluation.ipynb` | CPU | a few seconds | O2 (a) 17/21 = 81% on the Sprint 2 answers |
 | `prompt_check.ipynb` | Ollama with Llama-3.1-8B; a Colab T4 GPU (a CPU is enough when the answers are saved) | about 15 minutes on a T4 | prompt v4: O2 (a) 19/21 |
 | `search_and_k.ipynb` | Ollama with Llama-3.1-8B and the 5 embedding models; a Colab T4 GPU | about 35 minutes on a T4 | bge-m3 with dense weight 0.8 wins; k = 8 and k = 10 both give O2 (a) 20/21 |
+| `run_tests.ipynb` | Ollama with Llama-3.1-8B and the vector store; a Colab T4 GPU | about 20 minutes on a T4 | "All tests passed except the 3 known gaps" (unit and regression 63 passed, integration 25 passed) |
 
 `split.ipynb` uses seed 42, so the same questions always go to `val` and `test`. The `test` file was frozen on 09/11/2026 (SHA-256 `f68bfa569b69…`). Do not run `split.ipynb` again and commit its output: since the review of the questions (KAN-52), `eval-set-v1.csv` has changed, so running it would rewrite the `val` and `test` files and change the hash. `embedding.ipynb` builds the vector store in `data/vector-store/`; it is not in Git and is rebuilt on every run.
 
@@ -157,13 +161,15 @@ The `ollama` container uses only the CPU, also on a Mac. While developing on a M
   # expected: f68bfa569b69783ba2d0203c7ecbc2a0317c9bbf24225100f406e8f16aac9d0a
   ```
   (on macOS: `shasum -a 256 docs/eval/eval-set-v1-test.csv`)
+- Since Sprint 3, the final runs use the `val` split of `docs/eval/eval-set-v2.csv` (42 questions, frozen on 01/12/2026; its SHA-256 is recorded in KAN-185).
 - The retrieval scores on `val` are in `src/embedding.ipynb`, in [Weights & Biases](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/v7g5hhxh) and, as charts, in `docs/eval/embedding-results.pdf` (written by step 12 of the notebook).
 - The answers without and with retrieval on `val` are in `src/rag_vs_no_rag.ipynb`, in [Weights & Biases](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/lgogwegq) and, as charts with Recall@8 and Recall@5, in `docs/eval/answers-results.pdf` (made by `src/rag_vs_no_rag_charts.ipynb`). The answers themselves are in `docs/eval/answers/`.
 - The RAG service retrieves the same chunks as `src/rag_vs_no_rag.ipynb` on 28 of 30 `val` questions; the other two differ only because the service breaks ties in the BM25 ranking the same way on every computer (Recall@8 0.59 in both): [`docs/eval/service-vs-notebook.md`](docs/eval/service-vs-notebook.md), checked with `rag/verify_val.py`.
-- Unit tests of the rule-based checks of the RAG service (`rag/app/checks.py`) are in `tests/`. They need no Ollama and no vector store. Run them from the repository root:
+- The tests are in `tests/` ([`tests/README.md`](tests/README.md)). The unit and regression tests need no Ollama and no vector store; GitHub Actions runs them on every pull request. Run them from the repository root:
   ```bash
   pytest
   ```
+  The integration tests use the real search, the answer model in Ollama and the service: `ELIZA_INTEGRATION=1 pytest -m integration`, or `src/run_tests.ipynb` on a Colab T4.
 
 
 ## Source and licence
