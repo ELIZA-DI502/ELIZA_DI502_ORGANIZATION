@@ -113,7 +113,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeou
 | `evaluation.ipynb` | CPU | a few seconds | O2 (a) 17/21 = 81% on the Sprint 2 answers |
 | `prompt_check.ipynb` | Ollama with Llama-3.1-8B; a Colab T4 GPU (a CPU is enough when the answers are saved) | about 15 minutes on a T4 | prompt v4: O2 (a) 19/21 |
 | `search_and_k.ipynb` | Ollama with Llama-3.1-8B and the 5 embedding models; a Colab T4 GPU | about 35 minutes on a T4 | bge-m3 with dense weight 0.8 wins; k = 8 and k = 10 both give O2 (a) 20/21 |
-| `run_tests.ipynb` | Ollama with Llama-3.1-8B and the vector store; a Colab T4 GPU | about 20 minutes on a T4 | "All tests passed except the 3 known gaps" (unit and regression 63 passed, integration 25 passed) |
+| `run_tests.ipynb` | Ollama with Llama-3.1-8B and the vector store; a Colab T4 GPU | about 20 minutes on a T4 | "All tests passed except the 1 known gap(s)" (unit and regression 65 passed, integration 25 passed; on 03/12/2026, before two gaps were fixed: 63 passed and 3 known gaps) |
 
 `split.ipynb` uses seed 42, so the same questions always go to `val` and `test`. The `test` file was frozen on 09/11/2026 (SHA-256 `f68bfa569b69…`). Do not run `split.ipynb` again and commit its output: since the review of the questions (KAN-52), `eval-set-v1.csv` has changed, so running it would rewrite the `val` and `test` files and change the hash. `embedding.ipynb` builds the vector store in `data/vector-store/`; it is not in Git and is rebuilt on every run.
 

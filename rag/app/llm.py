@@ -23,7 +23,10 @@ def chat(messages, num_ctx=None, model=None):
         raise LLMError(f"model {payload['model']} is not in Ollama; run: ollama pull {payload['model']}")
     if not r.ok:
         raise LLMError(f"Ollama answered {r.status_code}")
-    reply = r.json()
+    try:
+        reply = r.json()
+    except ValueError as error:   # a reply that is not JSON, e.g. an HTML error page of a proxy (KAN-246)
+        raise LLMError("Ollama's reply is not JSON") from error
     if "error" in reply:
         raise LLMError(reply["error"])
     tokens = {"prompt": reply.get("prompt_eval_count"), "answer": reply.get("eval_count")}

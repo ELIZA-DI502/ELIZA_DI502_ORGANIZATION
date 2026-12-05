@@ -74,10 +74,9 @@ def test_an_error_reply_of_ollama_gives_an_llm_error(monkeypatch, reply, message
         llm.chat(MESSAGES)
 
 
-@pytest.mark.xfail(strict=True, raises=requests.exceptions.JSONDecodeError,
-                   reason="found on 02/12/2026: a reply that is not JSON raises a JSON decoding error instead of an "
-                          "LLMError; rag/app/main.py answers 502 only for an LLMError, so this reply does not get 502")
 def test_a_reply_that_is_not_json_gives_an_llm_error(monkeypatch):
+    # Found on 02/12/2026 (marked xfail), fixed on 05/12/2026: rag/app/llm.py turns the decoding error into an
+    # LLMError, which the service answers with 502
     fake_post(monkeypatch, Reply(text="<html>bad gateway</html>"))
-    with pytest.raises(llm.LLMError):
+    with pytest.raises(llm.LLMError, match="not JSON"):
         llm.chat(MESSAGES)

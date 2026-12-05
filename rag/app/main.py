@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from typing import Literal, Optional
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from . import checks, llm
 from . import citations as citation_check   # rag/app/citations.py, a copy of src/citations.py (KAN-128)
@@ -56,6 +56,14 @@ class AnswerRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     history: list[Turn] = Field(default_factory=list, max_length=10)
     mode: Optional[Literal["rag", "no_rag"]] = None
+
+    @field_validator("question")
+    @classmethod
+    def question_not_blank(cls, value):
+        # A question of only spaces would be stripped to nothing and still reach the search and the model (KAN-246)
+        if not value.strip():
+            raise ValueError("the question is empty")
+        return value
 
 
 class Citation(BaseModel):
