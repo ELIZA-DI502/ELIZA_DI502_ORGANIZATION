@@ -33,6 +33,7 @@ The versions are those pinned in [`requirements.txt`](../requirements.txt) (D6 c
 | pytest | 9.2.0 | Runs the tests in `tests/`: the rule-based checks (KAN-234) and the unit, regression and integration tests of the pipeline (KAN-246; `pytest -m integration` with `ELIZA_INTEGRATION=1`) | MIT | pytest-dev | – |
 | fastapi | 0.162.2 | Web framework of the RAG service, `POST /answer` (D2); in `rag/requirements.txt` | MIT | Sebastián Ramírez (FastAPI) | – |
 | uvicorn | 0.54.0 | Runs the RAG service; in `rag/requirements.txt` | BSD-3-Clause | Encode | – |
+| opentelemetry-api, -sdk, -proto, -exporter-otlp-proto-common/-grpc/-http | 1.45.3 (exporter-otlp-common, exporter-http-transport, semantic-conventions 0.66b3) | Pulled in by chromadb and used by FastAPI's telemetry; pinned in `rag/requirements.txt` because 1.46.0 made every request of the RAG service fail (KAN-247) | Apache-2.0 | OpenTelemetry (CNCF) | – |
 | react, react-dom | 19.3.1 | The one-page user interface (D1); in `web/client/package.json` | MIT | Meta | – |
 | vite, @vitejs/plugin-react | 8.3.7, 6.3.0 | Build the React page (D1); development dependencies in `web/client/package.json` | MIT | Vite team | – |
 | express | 5.3.0 | Web backend: session, rate limiting and forwarding questions to the RAG service (D1, D15); in `web/server/package.json` | MIT | OpenJS Foundation | – |

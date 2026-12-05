@@ -5,3 +5,15 @@
 
 fastapi==0.162.2
 uvicorn==0.54.0
+
+# OpenTelemetry, pulled in by chromadb and used by FastAPI's telemetry. Pinned because
+# opentelemetry-api 1.46.0 makes every request of the service fail with 500 (KAN-247, 04/12/2026).
+opentelemetry-api==1.45.3
+opentelemetry-sdk==1.45.3
+opentelemetry-proto==1.45.3
+opentelemetry-exporter-otlp-proto-common==1.45.3
+opentelemetry-exporter-otlp-proto-grpc==1.45.3
+opentelemetry-exporter-otlp-proto-http==1.45.3
+opentelemetry-exporter-otlp-common==0.66b3
+opentelemetry-exporter-http-transport==0.66b3
+opentelemetry-semantic-conventions==0.66b3

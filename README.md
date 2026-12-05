@@ -13,19 +13,21 @@ You need **Git**, **Python 3.12 or 3.13** and **Docker Desktop** (running), and 
 git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
 cd ELIZA_DI502_ORGANIZATION
 python3 -m venv .venv
-source .venv/bin/activate              # Windows: python -m venv .venv, then .venv\Scripts\activate
+source .venv/bin/activate              # Windows: py -3.12 -m venv .venv, then .venv\Scripts\activate
 pip install -r requirements.txt
 
-# 2. Build the vector store (once; writes data/vector-store/)
+# 2. Build the vector store (once; writes data/vector-store/; downloads bge-m3, about 4.5 GB, and can take an hour)
 pip install -r rag/requirements.txt
 python rag/ingest.py
 
-# 3. Start the three containers and download the answer model (once, 4.9 GB)
+# 3. Only after step 2 has ended: start the three containers and download the answer model (once, 4.9 GB)
 docker compose up -d --build
 docker compose exec ollama ollama pull hf.co/bartowski/Meta-Llama-3.1-8B-Instruct-GGUF:Q4_K_M
 ```
 
-4. Open http://localhost:3000 and ask a question. The first start downloads the embedding model bge-m3 (about 2.3 GB); until it is loaded, the page answers "Eliza is still starting" (follow it with `docker compose logs -f rag`). If port 3000 is in use, run `cp .env.example .env`, set `WEB_PORT`, and start again.
+4. Open http://localhost:3000 and ask a question. The first start downloads the embedding model bge-m3 again, into the container (about 2.3 GB); until it is loaded, the page answers "Eliza is still starting" (follow it with `docker compose logs -f rag`). The first answer takes a few minutes, because the answer model is loaded into memory; later answers take under a minute. If port 3000 is in use, run `cp .env.example .env`, set `WEB_PORT`, and start again.
+
+The containers need about 8 GB of memory (in Docker Desktop: Settings → Resources). A Hugging Face token (`HF_TOKEN`) makes the bge-m3 downloads faster but is not needed.
 
 To stop: `docker compose down`. To start again later: `docker compose up -d` (with `--build` after a `git pull`). More options are in [Run the assistant](#run-the-assistant-docker-compose).
 
