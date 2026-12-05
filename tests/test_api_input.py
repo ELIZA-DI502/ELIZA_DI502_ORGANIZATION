@@ -53,7 +53,8 @@ def test_a_request_at_the_limits_is_accepted(client, body):
     assert post(client, **body).status_code == 503              # valid: it reaches the search, which is not loaded here
 
 
-@pytest.mark.xfail(strict=True, reason="found on 02/12/2026: rag/app/main.py strips the question but does not check that "
-                                       "something is left, so a question of only spaces reaches the search and the model")
 def test_a_question_of_only_spaces_gets_422(client):
-    assert post(client, question="   ").status_code == 422
+    # Found on 02/12/2026 (marked xfail), fixed on 05/12/2026: rag/app/main.py now stops a question of only spaces
+    r = post(client, question="   ")
+    assert r.status_code == 422
+    assert any("question" in error["loc"] for error in r.json()["detail"])
