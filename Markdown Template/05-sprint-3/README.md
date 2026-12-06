@@ -8,7 +8,7 @@ Welcome. This is the main page of Sprint 3 of team **ELIZA**: an information ass
 | Release | Beta 0.5 (D9): the whole pipeline with its interface, run from `README.md`, measured on the frozen `val` split of Q&A dataset v2 (D8) |
 | Team | Yeşim (Product Owner) · Yaren (Scrum Master) · Kaan and Gözde Nur (Data Scientists) |
 | Jira | Project KAN, sprint "KAN Sprint 3": 9 user stories and 5 tasks, 109 story points |
-| Submitted version | Pending final submission. The submitted commit and `sprint-3` tag will be recorded after the final checks. |
+| Submitted version | Submission version will be identified by the [`sprint-3`](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/tree/sprint-3) tag after this page's final update is merged. |
 
 **Screenshot:** [the interface answering a question](interface-answering-a-question.png) (KAN-174).
 
@@ -29,7 +29,7 @@ Partly met. The beta runs with its interface, boundary notices and personal-data
 
 ## Sprint results
 
-Status in Jira on 06/12/2026: **5 of 14 items done (44 of 109 story points)**.
+Status in Jira on 06/12/2026 at 17:10, before the upload: **6 of 14 items done (52 of 109 story points)**.
 
 | Item | Type | Points | Status |
 |---|---|---|---|
@@ -38,15 +38,15 @@ Status in Jira on 06/12/2026: **5 of 14 items done (44 of 109 story points)**.
 | [KAN-26](https://yarengursoy.atlassian.net/browse/KAN-26) Avoid sharing personal information when asking questions | Story | 5 | Done |
 | [KAN-65](https://yarengursoy.atlassian.net/browse/KAN-65) Test the assistant on in-scope questions checked against the official text | Story | 13 | Done |
 | [KAN-169](https://yarengursoy.atlassian.net/browse/KAN-169) Measure the beta against the baseline and the charter targets | Task | 13 | Done |
+| [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170) Extend the question set for the beta | Task | 8 | Done |
 | [KAN-2](https://yarengursoy.atlassian.net/browse/KAN-2) Get regulatory information, never a legal decision | Story | 13 | In progress |
 | [KAN-4](https://yarengursoy.atlassian.net/browse/KAN-4) Understand the relevant requirements in plain language | Story | 5 | In progress |
 | [KAN-8](https://yarengursoy.atlassian.net/browse/KAN-8) See the provisions that relate to my use case, with their references | Story | 8 | In progress |
 | [KAN-19](https://yarengursoy.atlassian.net/browse/KAN-19) Ask about my product in my own words | Story | 3 | In progress |
 | [KAN-23](https://yarengursoy.atlassian.net/browse/KAN-23) Get a notice when the provisions do not answer my question | Story | 5 | In progress |
 | [KAN-168](https://yarengursoy.atlassian.net/browse/KAN-168) Run the whole pipeline from one README | Task | 13 | In progress |
-| [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170) Extend the question set for the beta | Task | 8 | In progress |
 | [KAN-171](https://yarengursoy.atlassian.net/browse/KAN-171) Follow Sprint 3 from one welcome page | Task | 5 | In progress |
-| [KAN-222](https://yarengursoy.atlassian.net/browse/KAN-222) Cite every provision down to the paragraph or point and show the sources line in the interface | Task | 5 | To do |
+| [KAN-222](https://yarengursoy.atlassian.net/browse/KAN-222) Cite every provision down to the paragraph or point and show the sources line in the interface | Task | 5 | In progress |
 
 **Not finished at the upload, and why:**
 
@@ -55,7 +55,7 @@ Status in Jira on 06/12/2026: **5 of 14 items done (44 of 109 story points)**.
 - [KAN-8](https://yarengursoy.atlassian.net/browse/KAN-8) and [KAN-222](https://yarengursoy.atlassian.net/browse/KAN-222): the sources line is shown in the interface (KAN-240, done), but citation down to the paragraph or point (KAN-239) and how several provisions relate (KAN-127) are open, and TC-8.1–TC-8.4 were not run on the final version. Carried over to Sprint 4.
 - [KAN-19](https://yarengursoy.atlassian.net/browse/KAN-19): TC-19.4 is reported (27/28, KAN-139); TC-19.1 and TC-19.2 follow KAN-137, carried over to Sprint 4.
 - [KAN-168](https://yarengursoy.atlassian.net/browse/KAN-168): the [install test](readme-install-test.md) of 04/12/2026 ran the assistant, but only with a local pin of OpenTelemetry; the pin is in the repository since 05/12/2026, and a [repeat install](readme-install-test.md#repeat-install-after-the-opentelemetry-pin-06122026) on 06/12/2026 ran without a local change; it was done by a member who built parts of the pipeline, so it does not replace the test by a member who did not.
-- [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170) and [KAN-171](https://yarengursoy.atlassian.net/browse/KAN-171): the remaining sub-tasks remain pending: the data-card merge, burndown, backlog export and welcome-page completion; the Sprint 2 review (KAN-188) waits for the reviewing team (below).
+- [KAN-171](https://yarengursoy.atlassian.net/browse/KAN-171): the burndown, the backlog export, this page and the zip (KAN-189, KAN-190, KAN-192, KAN-176) are closed after the upload; the Sprint 2 review (KAN-188) waits for the reviewing team (below), and the demo and the M8 go/no-go belong to the review on 09/12/2026 (KAN-193, KAN-238). [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170) (Q&A dataset v2) was closed on 06/12/2026, with its documented limitations accepted by the Product Owner.
 
 **Definition of Done.** The Sprint 3 Definition of Ready and Done is on the [Definition of Ready and Done page](../03-definition-of-ready-definition-of-done.md#sprint-3); the checks of the sprint are in the [retrospective](02-sprint-3-retrospective.md).
 
