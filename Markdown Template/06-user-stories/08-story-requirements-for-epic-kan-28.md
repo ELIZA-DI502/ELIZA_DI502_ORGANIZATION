@@ -76,6 +76,13 @@ Run on the frozen v1, `docs/eval/eval-set-v1.csv` at commit [`c62de1c`](https://
 | TC-65.6 | Passed under Q-32 | 46 unique IDs; 30 `val` and 16 `test` questions (35%); follow-up pairs remain in the same split. Split membership was fixed on 09/11/2026 ([KAN-53](https://yarengursoy.atlassian.net/browse/KAN-53)). The reviewed v1 gold content was frozen on 14/11/2026 at commit `c62de1c` under Q-32. |
 | TC-65.7 | Passed | Every section of the Q&A data report template is filled ([KAN-85](https://yarengursoy.atlassian.net/browse/KAN-85)). |
 
+**Sprint 3 follow-up — 06/12/2026.** The results above are kept as they were on 14/11/2026. [KAN-65](https://yarengursoy.atlassian.net/browse/KAN-65) was closed on 24/11/2026; its closure note of 06/12/2026 records the status:
+
+| Test | Status on 06/12/2026 | Evidence |
+|---|---|---|
+| TC-65.1 | Passed | The 4 follow-up questions of v1 are reported apart from the O2 and O4 results ([KAN-228](https://yarengursoy.atlassian.net/browse/KAN-228), 20/11/2026, [`src/follow_up_questions.ipynb`](../../src/follow_up_questions.ipynb)). |
+| TC-65.4 | Original requirement not fully met; closed with an accepted, documented limitation ([KAN-229](https://yarengursoy.atlassian.net/browse/KAN-229)) | The original prompts of the 13 use case (d) questions were not archived. Reconstructed prompts ([`docs/eval/prompts-3d.md`](../../docs/eval/prompts-3d.md), 21/11/2026) are linked in v2 and clearly identified as reconstructions; the frozen v1 is unchanged (`c62de1c`; a change of 21/11/2026 was undone on 30/11/2026, PR #127). Recorded in the [data card change log](../11-datasheets/03-qa-data-report.md#change-log-v1--v2). The Product Owner accepted this limitation; the original prompt records are not presented as recovered. |
+
 **Sub-tasks**
 
 | Sub-task | Done when | Owner | Status | Jira |
