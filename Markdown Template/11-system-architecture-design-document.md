@@ -122,9 +122,9 @@ flowchart LR
     style ollama fill:#efefef,stroke:#999999
 ```
 
-![System architecture v4: the AI user, the web, rag and ollama containers on a team computer (CPU only), the offline data pipeline and the evaluation](https://raw.githubusercontent.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/main/docs/images/system-architecture-v4.png)
+![System architecture v6: the AI user, the web, rag and ollama containers on a team computer (CPU only), the offline data pipeline and the evaluation](https://raw.githubusercontent.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/main/docs/images/system-architecture-v6.png)
 
-The same diagram as an image, for viewers that do not draw Mermaid (for example Confluence). Source: the Mermaid block above.
+The same diagram (v6) as an image, for viewers that do not draw Mermaid (for example Confluence). Source: the Mermaid block above, drawn with the Mermaid CLI on 06/12/2026; the images of earlier versions are kept in `docs/images/` (`system-architecture-v1.png` to `-v4.png`).
 
 ## 4. Components
 
