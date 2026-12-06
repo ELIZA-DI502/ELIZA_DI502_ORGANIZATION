@@ -92,4 +92,4 @@ From the Sprint 2 sub-tasks in Jira.
 
 ## Sprint 2 review (18/11/2026)
 
-Planned: the demo (10 minutes or less) in [KAN-122](https://yarengursoy.atlassian.net/browse/KAN-122); the review of the assigned team's Sprint 2 deliverables between 15/11 and 18/11/2026 ([KAN-123](https://yarengursoy.atlassian.net/browse/KAN-123)), and the answers to the review of our deliverables on the [Sprint 2 review page](03-sprint-2-review-page.md) ([KAN-124](https://yarengursoy.atlassian.net/browse/KAN-124)).
+Planned: the demo (10 minutes or less) in [KAN-122](https://yarengursoy.atlassian.net/browse/KAN-122); the review of the assigned team's Sprint 2 deliverables between 15/11 and 18/11/2026 ([KAN-123](https://yarengursoy.atlassian.net/browse/KAN-123)), and the answers to the review of our deliverables on the [Sprint 2 review page](03-sprint-2-review-page-git-copy.md) ([KAN-124](https://yarengursoy.atlassian.net/browse/KAN-124)).

@@ -18,3 +18,7 @@ From Sprint 2, every learning spike states what it changes in the product, and e
 ## Sprint 2
 
 No spikes in Sprint 2. Following the Sprint 1 review (comment 9), the technical comparisons were run as experiments, not as spikes: the embedding model, the BM25 weight and the number of retrieved chunks are in the [baseline experiment card (E1)](../../Markdown%20Template/12-experiment-cards/E1-baseline.md) and design decisions [D13 and D14](../../Markdown%20Template/11-system-architecture-design-document.md), and the choice of benchmark questions is in [`docs/eval/benchmark-selection.md`](../eval/benchmark-selection.md).
+
+## Sprint 3
+
+No spikes in Sprint 3. As in Sprint 2, the technical comparisons were run as experiments, each with an experiment card and W&B runs: the answer prompt ([E2](../../Markdown%20Template/12-experiment-cards/E2-answer-prompt.md)), the number of chunks ([E3](../../Markdown%20Template/12-experiment-cards/E3-number-of-chunks.md)) and the search settings ([E4](../../Markdown%20Template/12-experiment-cards/E4-search-settings.md)).
