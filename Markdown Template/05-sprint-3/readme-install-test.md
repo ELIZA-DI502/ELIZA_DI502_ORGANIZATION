@@ -25,3 +25,23 @@
 - Time: the README says the first start of the containers downloads bge-m3 (about 2.3 GB), but `rag/ingest.py` in step 2 already downloads it once on the computer, and in two formats (`pytorch_model.bin` and `model.safetensors`, 2.27 GB each), so step 2 alone downloads about 4.5 GB and the container downloads bge-m3 again. The README could say that step 2 downloads about 4.5 GB and can take a long time (here more than an hour), and that an `HF_TOKEN` makes the download faster.
 - Memory: with 16 GB of RAM, running `rag/ingest.py` (bge-m3 on the computer) and the containers at the same time filled the memory (`MemoryError`, then Docker Desktop stopped). The README could say to wait until step 2 has fully finished before step 3, and that the containers need about 7–8 GB of RAM.
 - Not a gap, a note for Windows: if an older Python is also installed, `python -m venv .venv` uses whichever Python comes first; `py -3.12 -m venv .venv` makes sure the venv uses 3.12. Here `python` was already 3.12.10 after installing it, so the README command would also have worked.
+
+## Repeat install after the OpenTelemetry pin (06/12/2026)
+
+**Who:** Kaan (built parts of the pipeline, so this repeat does not replace the test above by a member who did not build it) · **Date:** 06/12/2026 · **Commit:** `6a2e300` (main), a new clone in a new folder · **Computer:** the pilot computer (MacBook Pro M3 Pro, macOS), Python 3.13.3, Docker Desktop
+
+**Followed:** only the "Quick start: run the assistant" section of `README.md`, without any local change to the repository.
+
+| Step in README | Result | Time (approx.) | Note |
+|---|---|---|---|
+| 1. Clone + Python environment | ok | from 15:46 | Cloned at `6a2e300`; `.venv` created with Python 3.13.3 at 15:48; `pip install -r requirements.txt` without errors. |
+| 2. Build the vector store (`rag/ingest.py`) | ok | about 15:57 – 16:00 | `data/vector-store` written (`chroma.sqlite3` and one collection folder). bge-m3 was already in the Hugging Face cache of this computer, so it was not downloaded again. |
+| 3. `docker compose up -d --build` | ok, with the README's port step | image built at 15:59; web started at 16:18 | The rag image was built at 15:59 with the pinned OpenTelemetry and the rag container became healthy, with no local change. The web container did not start because port 3000 was in use on this computer; as the README says, `WEB_PORT` was set to 3001 in `.env`. |
+| 3b. `ollama pull` of the answer model | ok | finished by 16:15 | "success". |
+| 4. Ask a question at localhost:3001 | problem, solved | 16:18 – 16:25 | The first four questions got "The answer could not be prepared": Ollama's process was killed while loading the model (`llama-server process has terminated: signal: killed`, rag: `Ollama answered 500`, web: 502), because containers of another project on the same Docker Desktop used the memory. After those were stopped, the question was answered. |
+
+Question: "Where in the AI Act can I find out whether an AI tool that monitors students during exams is treated as high-risk?" Answer: Article 6(2) and Annex III, point 3(d), each with its source card and the version date 27/07/2026 ([screenshot](readme-install-test-2026-12-06.png)). Observations: the answer adds "This decision belongs to your company's legal team." although the question does not ask for a decision, and the conditions are shown as one line with " - " instead of a list (both also seen in the test above).
+
+**Not a full install from zero:** the Docker volumes of the project (`eliza` name: the answer model and the bge-m3 cache of the container) and the Docker build cache were already on this computer, so the model and bge-m3 were not downloaded again and parts of the image build may have come from the cache.
+
+**Result:** with the OpenTelemetry pin in the repository, the assistant installs and answers from `README.md` alone, without a local change. Only gap: the README says the containers need about 8 GB of memory; it could add that other containers on the same Docker Desktop must leave that memory free.
