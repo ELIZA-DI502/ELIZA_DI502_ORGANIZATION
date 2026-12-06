@@ -19,10 +19,6 @@ bm25:
   remove: stopwords + jury                           # step 5: scikit-learn stopwords without "not", "no", "nor", plus the words below
   jury_words: [a, and, for, of, paragraph, shall, that, the, this, to]   # step 4: majority of qwen3:14b, phi4:14b, gemma3:12b (10/11/2026)
   keep_words: [must, only, may, except, under, first, shall]            # E4 (risk 2): legal words that BM25 keeps, even if they are stopwords or jury words
-judge:
-  url: http://localhost:11434/api/chat               # Ollama, for the LLM jury of step 4
-  temperature: 0                                     # same answer every run
-  num_predict: 2000                                  # room to finish thinking if Ollama cannot switch it off
 retrieval:
   mode: hybrid                                       # step 6: embedding search with some BM25 (weighted RRF) was the best (D14)
   dense_weight: 0.8                                  # weight of the dense list in weighted RRF; BM25 gets 0.2; 1.0 = dense only
