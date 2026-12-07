@@ -167,11 +167,11 @@ We did these tests to understand how the text is split and how each model answer
 
 **Built in Sprint 2:** the chunking ([`src/chunking.ipynb`](../src/chunking.ipynb), KAN-93), the vector index and the retriever ([`src/embedding.ipynb`](../src/embedding.ipynb), KAN-97; the vector store in `data/vector-store/` is rebuilt by the notebook and not committed), the retrieval tests on the `val` questions (same notebook, KAN-221, KAN-99), [`config/rag.yaml`](../config/rag.yaml) with the values below, and [`docs/eval/preprocessing.md`](../docs/eval/preprocessing.md). `rag/ingest.py` and `requirements.txt` are still planned. The rest of this section describes the design.
 
-**NLP pipeline** (v4, 2026-11-10; decisions D7–D14; v3 showed bge-large-en-v1.5, v2 of 2026-11-09 bge-m3 and dense search only, v1 of 2026-10-25 bge-base-en-v1.5 and hybrid search):
+**NLP pipeline** (v5, 2026-12-07; decisions D7–D18: top 10 chunks and legal words kept in BM25 (D16), answer prompt v4 (D18); v4 of 2026-11-10 showed top 8 chunks (D14); v3 showed bge-large-en-v1.5, v2 of 2026-11-09 bge-m3 and dense search only, v1 of 2026-10-25 bge-base-en-v1.5 and hybrid search):
 
-![NLP pipeline v4](https://raw.githubusercontent.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/main/docs/images/nlp-pipeline-v4.png)
+![NLP pipeline v5](https://raw.githubusercontent.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/main/docs/images/nlp-pipeline-v5.png)
 
-Diagram source: [nlp-pipeline-v4.svg](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/blob/main/docs/images/nlp-pipeline-v4.svg)
+Diagram source: [nlp-pipeline-v5.svg](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/blob/main/docs/images/nlp-pipeline-v5.svg)
 
 How to read the diagram:
 
