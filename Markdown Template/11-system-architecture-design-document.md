@@ -262,7 +262,7 @@ O1 (search time) and O3 (understanding) are measured with pilot users in Sprint 
 - There is no `train` split, because no model is trained or fine-tuned (C-03); the models are used as published.
 - Every question is in either the `val` (validation) or the `test` split (column `split`); a follow-up question is in the same split as the question it follows.
 - All choices (top-k, dense or hybrid, point granularity, prompt changes) are made on `val` only.
-- **How top-k was chosen (D14):** dense and hybrid search were compared in the settings run of the [E1 baseline experiment card](12-experiment-cards/E1-baseline.md), every option scored at 8 chunks; for the chosen hybrid search, top-k 3, 5 and 8 were compared, and 8 found the most gold provisions (Recall 0.38 / 0.43 / 0.59) while still fitting the answer model's context. Recall@8 is reported for that cutoff, and Recall@5 for comparison (D6 criterion 5).
+- **How top-k was chosen (D14, D16):** dense and hybrid search were compared in the settings run of the [E1 baseline experiment card](12-experiment-cards/E1-baseline.md), every option scored at 8 chunks; for the chosen hybrid search, top-k 3, 5 and 8 were compared, and 8 found the most gold provisions (Recall 0.38 / 0.43 / 0.59) while still fitting the answer model's context. Recall@8 is reported for that cutoff, and Recall@5 for comparison (D6 criterion 5). In Sprint 3 (D16), k = 8, 10 and 16 were compared with answers in E3, and k = 10 was chosen, also on `val` only.
 - The `test` split is not looked at during development. It is run once for the release candidate (deliverable D11), and those are the final results.
 - The `test` split has at least one question of each safety category.
 
@@ -807,6 +807,7 @@ Web and deployment part:
 | v4      | 2026-11-17 | Sprint 2 review comment of Reviewer 3 on O1 (KAN-223): the answer time in Goals is the CPU-only measurement of 17/11/2026 on the 30 `val` questions (median 13.1 s), with Ollama's evidence that no part of the model was in GPU memory; the D9 table and status use the same measurement (KAN-223); the BM25 weight in the Components row is corrected to 0.2, as in D14; the baseline in the RAG pipeline section now describes the run of E1 (Claude Haiku 5.5 with the whole text) | — |
 | v5      | 2026-12-01 | Sprint 3 update (KAN-175): new decisions D16 (top 10 chunks, legal words kept in BM25; revises D14) and D17 (rules of the input and output checks); D2 and D3 implemented; components Input check, Retriever, Keyword index and Output check, the retrieval row of the RAG pipeline table and the architecture diagram updated; open design areas: answer time on the pilot computer, the settled checks area removed; the pilot computer is chosen (Sprint 3 welcome page) | — |
 | v6      | 2026-12-04 | Sprint 3 upload (KAN-175): new decision D18 (answer prompt v4, E2); the Generation row of the RAG pipeline table, the Prompt builder component and the architecture diagram name the prompt of D18; the diagram shows the legal words kept in BM25 (D16) | — |
+| v6      | 2026-12-07 | NLP pipeline v5: top 10 chunks and legal words kept in BM25 (D16), answer prompt v4 (D18); the top-k rule in Evaluation adds D16 (KAN-175) | — |
 
 ## Checklist before submitting
 
