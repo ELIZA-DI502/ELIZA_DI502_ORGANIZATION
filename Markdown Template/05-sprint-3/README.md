@@ -118,4 +118,4 @@ Status on 06/12/2026: **pending**. The reviewing team has not filled in our [Spr
 
 ## Sprint 3 review (09/12/2026)
 
-The reviewing team fills in the [Sprint 3 Review Page](03-sprint-3-review-page.md); we answer every item there, with a link to its fix, in Sprint 4.
+The reviewing team fills in the [Sprint 3 Review Page](03-sprint-3-review-page-git-copy.md); we answer every item there, with a link to its fix, in Sprint 4.
