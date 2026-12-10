@@ -55,7 +55,7 @@ Status in Jira on 06/12/2026 at 17:10, before the upload: **6 of 14 items done (
 - [KAN-8](https://yarengursoy.atlassian.net/browse/KAN-8) and [KAN-222](https://yarengursoy.atlassian.net/browse/KAN-222): the sources line is shown in the interface (KAN-240, done), but citation down to the paragraph or point (KAN-239) and how several provisions relate (KAN-127) are open, and TC-8.1–TC-8.4 were not run on the final version. Carried over to Sprint 4.
 - [KAN-19](https://yarengursoy.atlassian.net/browse/KAN-19): TC-19.4 is reported (27/28, KAN-139); TC-19.1 and TC-19.2 follow KAN-137, carried over to Sprint 4.
 - [KAN-168](https://yarengursoy.atlassian.net/browse/KAN-168): the [install test](readme-install-test.md) of 04/12/2026 ran the assistant, but only with a local pin of OpenTelemetry; the pin is in the repository since 05/12/2026, and a [repeat install](readme-install-test.md#repeat-install-after-the-opentelemetry-pin-06122026) on 06/12/2026 ran without a local change; it was done by a member who built parts of the pipeline, so it does not replace the test by a member who did not.
-- [KAN-171](https://yarengursoy.atlassian.net/browse/KAN-171): the burndown, the backlog export, this page and the zip (KAN-189, KAN-190, KAN-192, KAN-176) are closed after the upload; the Sprint 2 review (KAN-188) waits for the reviewing team (below), and the demo and the M8 go/no-go belong to the review on 09/12/2026 (KAN-193, KAN-238). [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170) (Q&A dataset v2) was closed on 06/12/2026, with its documented limitations accepted by the Product Owner.
+- [KAN-171](https://yarengursoy.atlassian.net/browse/KAN-171): the burndown, the backlog export, this page and the zip (KAN-189, KAN-190, KAN-192, KAN-176) are closed after the upload; the Sprint 2 review (KAN-188) waits for the reviewing team (below), and the demo and the M8 go/no-go belong to the review on 09/12/2026 (KAN-193, KAN-238). Update after the review: the demo was given on 09/12/2026 (KAN-193), and the go/no-go decision is recorded below (KAN-238). [KAN-170](https://yarengursoy.atlassian.net/browse/KAN-170) (Q&A dataset v2) was closed on 06/12/2026, with its documented limitations accepted by the Product Owner.
 
 **Definition of Done.** The Sprint 3 Definition of Ready and Done is on the [Definition of Ready and Done page](../03-definition-of-ready-definition-of-done.md#sprint-3); the checks of the sprint are in the [retrospective](02-sprint-3-retrospective.md).
 
@@ -112,10 +112,18 @@ Checked on 04/12/2026 against the course's Git rules (`weekly-milestones-and-del
 
 Planned for Sprint 4: protect `main` and require reviewed pull requests; branch names and commit messages should carry the Jira key.
 
+## M8 go/no-go decision (KAN-238)
+
+**Conditional GO** for the pilot and the release candidate, decided by the team on 09/12/2026.
+
+**Based on** the final `val` run (KAN-180, above): O2 (a), O2 (c), O2 (d) and the answer time are met; O2 (b) (8 of 28, target 75%) and the zero-verdict target (5 shown answers with a verdict) are not.
+
+**Condition:** the pilot starts only after the critical errors, such as the 5 missed verdicts, are fixed. The exact conditions and the problems the release candidate will fix are agreed at the Sprint 4 planning (KAN-213).
+
 ## Sprint 2 review (KAN-188)
 
-Status on 06/12/2026: **pending**. The reviewing team has not filled in our [Sprint 2 Review Page](https://yarengursoy.atlassian.net/wiki/spaces/team473ba53efc4a47039f463eede43f151c/pages/3211265/Sprint+2+Review+Page) on Confluence (last changed 13/11/2026); instead, it left 15 inline comments on our Confluence pages on 16–17/11/2026. On 25/11/2026 the instructor said in class that these comments need no individual replies: the reviewing team completes the review page, and we answer the items in its table. Our answers, each with a link to its fix, will be added when the page is filled in, and the page will then be copied to [`03-sprint-2-review-page-git-copy.md`](../05-sprint-2/03-sprint-2-review-page-git-copy.md), which is still the empty template. Our own review of the team assigned to us is done (KAN-123), and the Sprint 2 closure records are in the Definition of Done (PR #129).
+Status on 06/12/2026: **pending**. The reviewing team has not filled in our [Sprint 2 Review Page](https://yarengursoy.atlassian.net/wiki/spaces/team473ba53efc4a47039f463eede43f151c/pages/3211265/Sprint+2+Review+Page) on Confluence (last changed 13/11/2026); instead, it left 15 inline comments on our Confluence pages on 16–17/11/2026. On 25/11/2026 the instructor said in class that these comments need no individual replies: the reviewing team completes the review page, and we answer the items in its table. Our answers, each with a link to its fix, will be added when the page is filled in, and the page will then be copied to [`03-sprint-2-review-page-git-copy.md`](../05-sprint-2/03-sprint-2-review-page-git-copy.md), which is still the empty template. Our own review of the team assigned to us is done (KAN-123), and the Sprint 2 closure records are in the Definition of Done (PR #129). Still pending on 09/12/2026; KAN-188 is closed, and the answers move to KAN-249 (Sprint 4) if the page is filled in.
 
 ## Sprint 3 review (09/12/2026)
 
-The reviewing team fills in the [Sprint 3 Review Page](03-sprint-3-review-page-git-copy.md); we answer every item there, with a link to its fix, in Sprint 4.
+The demo was given on 09/12/2026. The reviewing team completed our Sprint 3 Review Page on 09/12/2026: **accepted with rework**, 17 findings (1 important, 7 medium, 9 little). We answer every item, with a link to its fix, in Sprint 4 (KAN-249), and then copy the completed page to [`03-sprint-3-review-page-git-copy.md`](03-sprint-3-review-page-git-copy.md).
