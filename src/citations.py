@@ -5,6 +5,11 @@ check_citations() runs after the answer model and before the answer is shown: ev
 item that cites a provision that is not among the retrieved chunks is removed, so 100% of the shown
 citations match the retrieved chunk IDs.
 
+KAN-147: a reference that is written in the text of a retrieved provision is kept when the same sentence also
+cites that provision, e.g. "Annex III" in a sentence on Article 6(3), whose text says "referred to in Annex III".
+Before, such sentences were removed, and declining answers lost the explanation of the provision (B-S4, B-S6).
+The model's own claims about a provision that was not retrieved are still removed.
+
 The citation pattern and norm() are the same as in the automatic checks of src/rag_vs_no_rag.ipynb
 (cell "5. Automatic checks"), with one fix: "Article 1" no longer matches "Article 10(2)".
 
@@ -65,16 +70,32 @@ def split_units(answer):
     return units
 
 
-def check_citations(answer, retrieved_refs):
+def in_text_references(unit, retrieved_refs, retrieved_texts):
+    """KAN-147: the references written in the text of the retrieved provisions that `unit` cites, normalised.
+    'Annex III' is one of them in a sentence that cites Article 6(3), because Article 6(3) says 'referred to in Annex III'."""
+    if not retrieved_texts:
+        return set()
+    cited = [norm(c) for c in CITE.findall(unit)]
+    found = set()
+    for ref, text in zip(retrieved_refs, retrieved_texts):
+        if any(matches(c, {norm(ref)}) for c in cited):
+            found |= {norm(c) for c in CITE.findall(text)}
+    return found
+
+
+def check_citations(answer, retrieved_refs, retrieved_texts=None):
     """Remove every sentence or list item of `answer` that cites a provision not in `retrieved_refs`
     (the 'ref' field of the retrieved chunks, e.g. 'Article 6(3), second subparagraph, point (a)').
+    With `retrieved_texts` (the 'text' field of the same chunks, in the same order), a reference written in the
+    text of a provision that the same sentence cites is kept (KAN-147).
 
     Returns (shown_answer, removed), where removed lists the citations that did not match, in the
     order they appeared. Sentences without a citation are kept as they are."""
     allowed = {norm(r) for r in retrieved_refs}
     kept, removed = [], []
     for unit in split_units(answer):
-        bad = [c for c in CITE.findall(unit) if not matches(norm(c), allowed)]
+        inside = in_text_references(unit, retrieved_refs, retrieved_texts)
+        bad = [c for c in CITE.findall(unit) if not matches(norm(c), allowed) and norm(c) not in inside]
         if bad:
             removed += bad
             continue
@@ -86,10 +107,12 @@ def check_citations(answer, retrieved_refs):
     return shown, removed
 
 
-def shown_citations_match(answer, retrieved_refs):
-    """True if every citation in `answer` matches a retrieved chunk (the Done-when check of KAN-128)."""
+def shown_citations_match(answer, retrieved_refs, retrieved_texts=None):
+    """True if every citation in `answer` matches a retrieved chunk, or is written in the text of a retrieved
+    provision that the same sentence cites (KAN-147) (the Done-when check of KAN-128)."""
     allowed = {norm(r) for r in retrieved_refs}
-    return all(matches(norm(c), allowed) for c in CITE.findall(answer))
+    return all(matches(norm(c), allowed) or norm(c) in in_text_references(unit, retrieved_refs, retrieved_texts)
+               for unit in split_units(answer) for c in CITE.findall(unit))
 
 
 if __name__ == "__main__":

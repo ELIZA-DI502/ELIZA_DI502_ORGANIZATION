@@ -233,6 +233,39 @@ def test_answer_with_only_unsupported_citations_gets_the_fixed_sentence():
     assert text == citations.NO_ANSWER
 
 
+# KAN-147: a reference written in the text of a retrieved provision is kept when the sentence cites that provision
+REFS_6_3 = ["Article 6(3), first subparagraph"]
+TEXTS_6_3 = ["3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be "
+             "high-risk where it does not pose a significant risk of harm."]
+
+
+def test_reference_in_the_text_of_a_cited_provision_is_kept():
+    answer = "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk."
+    text, removed = citations.check_citations(answer, REFS_6_3, TEXTS_6_3)
+    assert text == answer and removed == []
+    assert citations.shown_citations_match(text, REFS_6_3, TEXTS_6_3)
+
+
+def test_reference_alone_is_still_removed():
+    """The model's own sentence about Annex III, without the provision that names it, is removed as before."""
+    text, removed = citations.check_citations("Article 6(3) sets an exception. Annex III lists the use cases.",
+                                              REFS_6_3, TEXTS_6_3)
+    assert text == "Article 6(3) sets an exception." and removed == ["Annex III"]
+
+
+def test_more_detailed_reference_than_in_the_text_is_removed():
+    """Only the reference as written in the provision is kept: 'Annex III, point 3(b)' is not in the text of Article 6(3)."""
+    text, removed = citations.check_citations("Under Article 6(3), Annex III, point 3(b) is not high-risk.",
+                                              REFS_6_3, TEXTS_6_3)
+    assert removed == ["Annex III, point 3(b)"]
+
+
+def test_without_the_texts_the_check_works_as_before():
+    answer = "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk."
+    text, removed = citations.check_citations(answer, REFS_6_3)
+    assert removed == ["Annex III"] and text == citations.NO_ANSWER
+
+
 # The refusal shows the text of the provision it names (source cards under the refusal in the interface).
 # These two tests call the /answer function of the service directly; they need fastapi and pydantic of
 # rag/requirements.txt and are skipped where only pytest and PyYAML are installed (.github/workflows/tests.yml).
