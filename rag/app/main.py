@@ -174,7 +174,7 @@ def answer(req: AnswerRequest):
     flags["verdicts_removed"] = removed
     notice = checks.NOTICE if (removed or flags.get("verdict_request")) else None
     # KAN-128, KAN-8 criterion 3: rag/app/citations.py, a copy of src/citations.py (the evaluation uses the same check)
-    text, unsupported = citation_check.check_citations(text, [c["ref"] for c in chunks])
+    text, unsupported = citation_check.check_citations(text, [c["ref"] for c in chunks], [c["text"] for c in chunks])   # KAN-147: references in the retrieved texts
     cited = cited_chunks(text, chunks)
     citations = to_citations(cited)
     # KAN-5, criterion 2: name the out-of-scope part in one sentence. Added after the citation check, so the
