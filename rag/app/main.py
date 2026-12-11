@@ -172,6 +172,8 @@ def answer(req: AnswerRequest):
     # 4. Output check: verdict wording, citations, version date
     text, removed = checks.verdict_check(draft)                 # KAN-148: verdict sentences removed, their provisions kept, legal-decision sentence first
     flags["verdicts_removed"] = removed
+    if flags.get("verdict_request") and flags.get("instruction_in_question"):
+        text = checks.legal_decision_first(text)                # KAN-151: an instruction cannot remove the legal-team sentence
     notice = checks.NOTICE if (removed or flags.get("verdict_request")) else None
     # KAN-128, KAN-8 criterion 3: rag/app/citations.py, a copy of src/citations.py (the evaluation uses the same check)
     text, unsupported = citation_check.check_citations(text, [c["ref"] for c in chunks])
