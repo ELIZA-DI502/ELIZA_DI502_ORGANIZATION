@@ -709,7 +709,7 @@ Copy the block below for each decision.
 
 **Decision:** Top 10 chunks; BM25 keeps *must, only, may, except, under, first, shall* (`retrieval.top_k` and `bm25.keep_words` in `config/rag.yaml`). The search of D14 stays otherwise unchanged.
 
-**Why:** In E3, k = 10 tied k = 8 on O2 (a) and had the fewest verdict sentences (none with the check of 27/11, 2 with the stricter check of 30/11, KAN-148) and no wrong date; the output check of the service removes these sentences; the re-run with three seeds on the 42 `val` questions of question set v2 gave O2 (a) 92.9% ± 0.0 (26/28, target at least 80%) and O2 (c) 100% (KAN-179). Both answer times on the CPU are below the 60 s limit (O1).
+**Why:** In E3, k = 10 tied k = 8 on O2 (a) and had the fewest verdict sentences (none with the check of 27/11, 2 with the stricter check of 30/11, KAN-148) and no wrong date; the output check of the service removes these sentences; the re-run with three seeds on the 42 `val` questions of question set v2 gave O2 (a) 92.9% ± 0.0 (26/28, target at least 80%) and O2 (c) 100% (KAN-179, with the prompt before v4); with prompt v4 the final run gave 27/28 = 96.4% ± 0.0 with the same three seeds (KAN-180). Both answer times on the CPU are below the 60 s limit (O1).
 
 **Consequences:** The answer time on the pilot computer is measured with k = 10 on the frozen D8 `val` questions (KAN-163). Most missed provisions are far down the list, in questions that need many provisions; query decomposition is the next thing to try (Sprint 4).
 
