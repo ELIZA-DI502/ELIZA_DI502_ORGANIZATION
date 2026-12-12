@@ -43,7 +43,7 @@ Links only:
 **Summary of Results:**
 <!-- The main scores go in the results table of the technical summary. Put the breakdown here: scores by question type, and failures by cause. -->
 
-Step 1, the search alone (the 29 `val` questions with gold provisions, the search of E4). Recall@k is the share of the gold provisions in the first k chunks; Hit@k is the number of questions with at least one gold provision in the first k chunks. MRR = 0.62; Hit@1 = 14/29 (48%).
+Step 1, the search alone (the 29 `val` questions with gold provisions, the search of E4). Recall@k is the share of a question's gold provisions in the first k chunks, averaged over the 29 questions (counted over all 132 gold provisions together, Recall@8 is 45/132 = 0.34, because the questions with many provisions miss the most); Hit@k is the number of questions with at least one gold provision in the first k chunks. MRR = 0.62; Hit@1 = 14/29 (48%).
 
 | k | Recall@k | Hit@k |
 |---|---|---|
@@ -89,7 +89,7 @@ k = 16 brings 14 more gold provisions, but most go to questions that already cit
 A one-question difference is within the noise of 21 questions. Before `config/rag.yaml` changes to k = 10, the choice is checked on the frozen D8 `val` split, the CPU time of k = 10 is measured on the pilot computer (KAN-163, O1: median at most 60 s), and the configuration is re-run with three seeds (KAN-179).
 
 
-**Re-run with three seeds (KAN-179, 30/11/2026):** the chosen configuration (the search of E4 with the legal words kept in BM25, k = 10, the answer prompt of `main` at `84142b8`) was answered with seeds 42, 7 and 2026 on the 42 `val` questions of Q&A dataset v2 (D8: 30 from `eval-set-v1.csv` and 12 from `eval-set-v2-{a,b,c,d}.csv`, read from the four files because the merged `eval-set-v2.csv` was not ready yet). Notebook: [`src/kan179_seeds.ipynb`](../../src/kan179_seeds.ipynb); answers and results: [`docs/eval/answers/`](../../docs/eval/answers/), `kan179-*`. Run on a Colab T4 GPU; Yaren Gürsoy.
+**Re-run with three seeds (KAN-179, 30/11/2026):** the chosen configuration (the search of E4 with the legal words kept in BM25, k = 10, the answer prompt of `main` at `84142b8`, which is the prompt before v4: prompt v4 was merged only on 01/12) was answered with seeds 42, 7 and 2026 on the 42 `val` questions of Q&A dataset v2 (D8: 30 from `eval-set-v1.csv` and 12 from `eval-set-v2-{a,b,c,d}.csv`, read from the four files because the merged `eval-set-v2.csv` was not ready yet). Notebook: [`src/kan179_seeds.ipynb`](../../src/kan179_seeds.ipynb); answers and results: [`docs/eval/answers/`](../../docs/eval/answers/), `kan179-*`. Run on a Colab T4 GPU; Yaren Gürsoy.
 
 | Measure | Mean ± std (3 seeds) | Charter target |
 |---|---|---|
@@ -101,3 +101,5 @@ A one-question difference is within the noise of 21 questions. Before `config/ra
 | Median answer time (GPU) | 6.1 s ± 0.6 | |
 
 Every score is the same for the three seeds, although the texts are not: 31 (seed 7) and 26 (seed 2026) of the 42 answers are identical to seed 42, because the GPU is not fully deterministic at temperature 0. The choice of k = 10 is therefore stable. The 7 new v2 in-scope questions cite their expected provision (7/7); on the 21 v1 questions the result is 19/21 (E3: 20/21; A-05 differs, within the noise noted above). The misses are A-05 and C-05 (a search miss, as in E4). The verdict sentence of D-09, "Document your assessment that the system is not high-risk (Article 6(4))", repeats the documentation duty of Article 6(4) and may be a false positive of the automatic check; it is to be confirmed in the review of the `val` answers (KAN-181). `config/rag.yaml` now holds this configuration (`top_k: 10`, `bm25.keep_words`).
+
+This re-run is evidence for k = 10, not for prompt v4. Prompt v4 with k = 10 was run with the same three seeds in the final run (KAN-180, 02/12/2026, through the RAG service): O2 (a) 96.4% ± 0.0 (27/28; strict 24/28), O2 (c) 100% ± 0.0 (35/35); see the [technical summary](../05-sprint-3/01-review-committee-technical-summary.md).
