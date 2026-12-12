@@ -184,7 +184,6 @@ Ticked by the team before the upload on 14/11/2026 and again before the review o
 | Sprint | The demo took 10 minutes or less on 09/12/2026, and the assigned team's Sprint 3 deliverables were reviewed between 06/12 and 09/12/2026 (KAN-193). |
 
 
-## Sprint 4:
 
 ## Sprint 4:
 
@@ -204,7 +203,7 @@ Agreed at the Sprint 4 planning (KAN-213). Working order after the instructor's 
 | Column | Definition of Done |
 | --- | --- |
 | Story | Every acceptance criterion is met and checked by a team member other than the owner; all sub-tasks are done; the evidence (commit, file or W&B run) is linked in a Jira comment; the test of every story is run and its result is on the story requirements page by 23/12/2026 (KAN-204 criterion 2). |
-| Code / Git | Every change is on a branch named with its Jira key and reaches the protected `main` through a pull request that a teammate read and ran, with the unit tests passing|
+| Code / Git | Every change is on a branch named with its Jira key and reaches the protected `main` through a pull request that a teammate read and ran, with the unit tests passing. |
 | Code | Every fix to answer generation, retrieval or the safety checks links to its KAN-251 finding and records the expected behaviour and the check result; no new feature is added after the pilot (KAN-203, KAN-210). |
 | Evaluation | `docs/eval/evaluation-measures.md` defines every measure, is checked by a second member, and every difference between the definition and the code is recorded; a changed rule has a version and a date, and any Sprint 3 result it changes is reported next to the original value (KAN-250). |
 | Evaluation | `docs/eval/error-analysis-sp3-final.csv` has one row for each of the 42 `val` questions, each use case checked by another member, and `error-analysis-sp3-final.md` ends with the priority list of fixes linked to Jira (KAN-251). |
@@ -213,4 +212,4 @@ Agreed at the Sprint 4 planning (KAN-213). Working order after the instructor's 
 | Documents | The Sprint 4 technical summary reports the release candidate against the baseline and the charter targets, gives pass or fail for the test of every story, and lists the known limitations (KAN-215); the README, SBOM, design document and data cards describe the release candidate shown in the final demo (KAN-211). |
 | Sprint | The Sprint 3 review page has a correction status and explanation for every item and a link to the fix for every accepted item, and the completed page is copied into `Markdown Template/05-sprint-3/` (KAN-249). |
 | Sprint | The burndown chart is in the sprint folder, the Jira backlog export is in `docs/backlog/`, and the retrospective has an action and an owner for every "what went bad" row. |
-| Sprint | Every Sprint 4 deliverable is uploaded to ODTUClass as a zip by <due 30.12> and linked, with the submitted Git commit, from the Sprint 4 welcome page; the final demo is given on 30/12/2026 (KAN-204, KAN-218). |
+| Sprint | Every Sprint 4 deliverable is uploaded to ODTUClass as a zip by due 30.12 and linked, with the submitted Git commit, from the Sprint 4 welcome page; the final demo is given on 30/12/2026 (KAN-204, KAN-218). |
