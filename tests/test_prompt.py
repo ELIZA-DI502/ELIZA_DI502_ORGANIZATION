@@ -6,7 +6,8 @@ They read the prompt file and data/chunks.jsonl, but call no model. Run from the
 import pytest
 
 from rag.app.config import CHUNKS, CONFIG, PROMPT
-from rag.app.prompt import build_messages
+from rag.app.checks import REFUSAL_START
+from rag.app.prompt import SYSTEM, build_messages
 
 BY_ID = {c["chunk_id"]: c for c in CHUNKS}
 QUESTION = "Which conditions of Article 6(3) must be met for the exception to apply?"
@@ -32,7 +33,16 @@ def test_the_prompt_file_has_every_part_with_its_placeholders():
     "At most 150 words.",
 ])
 def test_the_system_prompt_keeps_the_rules_of_prompt_v4(rule):
-    assert rule in PROMPT["system"]
+    assert rule in SYSTEM
+
+
+def test_the_refusal_form_is_written_once_in_the_prompt_file():
+    # The first words of the refusal are in the prompt file only: the system text takes them from there and the output
+    # check of checks.py reads the same key, so a change to the wording cannot leave the two saying different things.
+    assert "{refusal_start}" in PROMPT["system"]
+    assert REFUSAL_START == PROMPT["refusal_start"]
+    assert f'"{REFUSAL_START}, because it would' in SYSTEM
+    assert "{refusal_start}" not in SYSTEM
 
 
 def test_the_example_answer_cites_the_provisions_of_the_example_question():
@@ -46,7 +56,7 @@ def test_the_messages_are_system_example_and_question_in_this_order():
     chunks = [BY_ID[i] for i in ("ART6-3-1", "ART6-3-a", "ART6-3-3")]
     messages = build_messages(QUESTION, [], chunks)
     assert [m["role"] for m in messages] == ["system", "user", "assistant", "user"]
-    assert messages[0]["content"] == PROMPT["system"]
+    assert messages[0]["content"] == SYSTEM
     assert messages[1]["content"] == PROMPT["example_user"]
     assert messages[2]["content"] == PROMPT["example_answer"]
 

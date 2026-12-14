@@ -338,7 +338,7 @@ def verdict_check(answer):
     return f"{LEGAL_DECISION}\n\n{text}", removed
 
 
-REFUSAL_START = "I can't help with this"
+REFUSAL_START = PROMPT.get("refusal_start", "I can't help with this")
 
 
 def legal_decision_first(answer):
