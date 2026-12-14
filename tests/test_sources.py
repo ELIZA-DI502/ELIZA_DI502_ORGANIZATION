@@ -4,6 +4,7 @@ The basic citation removal is tested by tests/test_checks.py; these tests cover 
 
 They use the real chunks of data/chunks.jsonl, but no model. Run from the repository root: pytest
 """
+import glob
 import json
 import pathlib
 import sys
@@ -64,3 +65,13 @@ def test_the_shown_answer_is_checked_first_and_then_gets_the_sources_line():
     assert "Article 99" not in shown
     assert removed == ["Article 99"]
     assert shown.endswith(SOURCES + "Article 10(3)")
+
+
+# KAN-22 criterion 4 (TC-22.4): the text of a source card is the text of the stored consolidated source.
+# src/verify_shown_sources.py does the comparison; this test runs it on the final Sprint 3 val answers.
+def test_every_source_card_of_the_final_val_run_matches_the_stored_source():
+    from verify_shown_sources import DEFAULT_ANSWERS, differences  # noqa: E402
+
+    files = sorted(glob.glob(str(ROOT / DEFAULT_ANSWERS)))
+    assert files, "the saved answers of the final val run are missing"
+    assert differences(files) == []
