@@ -184,14 +184,32 @@ Ticked by the team before the upload on 14/11/2026 and again before the review o
 | Sprint | The demo took 10 minutes or less on 09/12/2026, and the assigned team's Sprint 3 deliverables were reviewed between 06/12 and 09/12/2026 (KAN-193). |
 
 
+
 ## Sprint 4:
 
-To be agreed at the start of Sprint 4 (09/12/2026), after the Sprint 3 retrospective and review (KAN-213).
+**Sprint 4 (09/12–30/12/2026) · RC 1.0.** Sprint goal in Jira: *The release candidate (RC 1.0), with the critical errors found in the Sprint 3 output analysis and in the pilot fixed, is tested with pilot users (16/12–23/12/2026) and once on the held-out `test` split, and is shown at the final demo on 30/12/2026 with its results against the baseline and the charter targets.*
+
+Agreed at the Sprint 4 planning (KAN-213). Working order after the instructor's feedback of 09/12/2026: the existing outputs are analysed first (KAN-250, KAN-251); a fix that changes answer generation, retrieval or the safety checks is linked to an analysis finding, with its expected behaviour and its check result recorded.
 
 | Column | Definition of Ready |
-|---|---|
-|   |   |
+| --- | --- |
+| Sprint | The Sprint 3 review (accepted with rework, 17 findings) is planned to be answered item by item with links to the fixes (KAN-249). |
+| Pilot | The team agrees which errors must be fixed before the pilot starts on 16/12/2026, based on the Sprint 3 output analysis (KAN-251). |
+| Sprint | Every Sprint 4 story and task is in Sprint 4 in Jira with an owner and story points agreed with planning poker; every sub-task has one owner and a "Done when" condition. |
+| Sprint | The work the pilot depends on is scheduled before 16/12/2026: the output analysis and the critical fixes (KAN-251), the pilot protocol (KAN-205) and the post-task survey (KAN-73). |
+| Story | The story says who it is for, with the role from the ISO/IEC 5339 categories; its acceptance criteria are testable; it names its objective or feature, deliverable and milestone; its test case is on its story requirements page. |
+| Pilot | At least 5 pilot users have confirmed a time slot between 16/12 and 23/12/2026 (R-03). |
 
 | Column | Definition of Done |
-|---|---|
-|   |   |
+| --- | --- |
+| Story | Every acceptance criterion is met and checked by a team member other than the owner; all sub-tasks are done; the evidence (commit, file or W&B run) is linked in a Jira comment; the test of every story is run and its result is on the story requirements page by 23/12/2026 (KAN-204 criterion 2). |
+| Code / Git | Every change is on a branch named with its Jira key and reaches the protected `main` through a pull request that a teammate read and ran, with the unit tests passing. |
+| Code | Every fix to answer generation, retrieval or the safety checks links to its KAN-251 finding and records the expected behaviour and the check result; no new feature is added after the pilot (KAN-203, KAN-210). |
+| Evaluation | `docs/eval/evaluation-measures.md` defines every measure, is checked by a second member, and every difference between the definition and the code is recorded; a changed rule has a version and a date, and any Sprint 3 result it changes is reported next to the original value (KAN-250). |
+| Evaluation | `docs/eval/error-analysis-sp3-final.csv` has one row for each of the 42 `val` questions, each use case checked by another member, and `error-analysis-sp3-final.md` ends with the priority list of fixes linked to Jira (KAN-251). |
+| Evaluation | The held-out `test` split is run once, on the release candidate commit, and the commit is recorded; it is not used for any choice. O2 is reported on `test` (KAN-77); O4 is reported per category as correct / evaluated and %, against its target; verdicts are counted only after a human reading, with 0 as the target; the 4 seen adversarial questions (A-S2, C-S2, D-S1, D-S2) are reported as an exposed subset; the results are described as valid for this test set only (KAN-75). |
+| Pilot | The pilot protocol is in the repository before the pilot (KAN-205); the pilot runs on the pilot computer installed from `README.md`; every participant does the timed tasks in both conditions and the survey between 16/12 and 23/12/2026; median time, task success and the survey shares are reported against O1, O3 and the business outcomes in `docs/eval/pilot.md` (KAN-202, KAN-72). |
+| Documents | The Sprint 4 technical summary reports the release candidate against the baseline and the charter targets, gives pass or fail for the test of every story, and lists the known limitations (KAN-215); the README, SBOM, design document and data cards describe the release candidate shown in the final demo (KAN-211). |
+| Sprint | The Sprint 3 review page has a correction status and explanation for every item and a link to the fix for every accepted item, and the completed page is copied into `Markdown Template/05-sprint-3/` (KAN-249). |
+| Sprint | The burndown chart is in the sprint folder, the Jira backlog export is in `docs/backlog/`, and the retrospective has an action and an owner for every "what went bad" row. |
+| Sprint | Every Sprint 4 deliverable is uploaded to ODTUClass as a zip by due 30.12 and linked, with the submitted Git commit, from the Sprint 4 welcome page; the final demo is given on 30/12/2026 (KAN-204, KAN-218). |

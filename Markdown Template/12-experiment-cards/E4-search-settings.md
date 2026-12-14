@@ -40,7 +40,7 @@ Links only:
 | BM25 word list inside the hybrid search | the same 6 lists; each list that removes legal words also with them kept (11 versions) | stopwords + jury, legal words kept |
 | Words removed before embedding | none and the same 5 lists | none |
 
-**Search method and runs:** grid search, scored by Recall@8, then MRR (the Sprint 2 rules). A setting changes only if it is better on one and worse on neither; a tie keeps the Sprint 2 setting. One run on the Colab T4 GPU on 27/11/2026 (the search is deterministic).
+**Search method and runs:** grid search, scored by Recall@8, then MRR (the Sprint 2 rules). Recall@8 is the share of a question's gold provisions in the first 8 chunks, averaged over the questions; counted over all 132 gold provisions together it is lower (45/132 = 0.34 for the chosen search), because the questions with many provisions miss the most. A setting changes only if it is better on one and worse on neither; a tie keeps the Sprint 2 setting. One run on the Colab T4 GPU on 27/11/2026 (the search is deterministic).
 
 **Summary of Results:**
 <!-- The main scores go in the results table of the technical summary. Put the breakdown here: scores by question type, and failures by cause. -->
