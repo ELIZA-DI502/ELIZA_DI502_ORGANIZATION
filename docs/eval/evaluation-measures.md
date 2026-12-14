@@ -83,13 +83,15 @@ The examples are from the final `val` run (KAN-180, 02/12/2026, seed 42): [score
 
 ### 7. Citation match
 
-- **What:** every citation shown to the user is among the retrieved chunks.
-- **Computed:** the citation check (KAN-128) removes each citation that is not in a retrieved chunk, before the answer is shown. So 100% of the shown citations match by construction. The measure reported is how many answers had a citation removed.
+- **What:** every citation shown to the user is among the retrieved chunks, or is written in the text of a retrieved provision that the same sentence cites and repeats.
+- **Computed:** the citation check (KAN-128) removes each sentence with a citation that does not match a retrieved chunk, before the answer is shown. So 100% of the shown citations match by construction. The measure reported is how many answers had a citation removed.
+- **Rule v2 (KAN-147, from 14/12/2026):** a reference that is not retrieved is kept when the sentence also cites a retrieved provision whose text contains that reference, and at least half of the sentence's content words are in that text (`MIN_OVERLAP` in `rag/app/citations.py`). "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk" keeps "Annex III". "Annex III requires annual retraining (Article 6(3))" is removed.
 - **Target:** 100% of shown citations match.
 - **Questions:** every answer.
 - **Not measured:** whether the claim next to the citation is in the chunk (that is O2 (b)).
 - **Made by:** `rag/app/citations.py` in the service; `removed_citations` in the answer file.
-- **Example:** `B-05` cited "Article 43" and "Article 17", which were not retrieved: both removed. `A-01` had no citation removed.
+- **Example:** with rule v1, `B-05` cited "Article 43" and "Article 17", which were not retrieved: both removed. With rule v2 both are kept, because Article 16, points (c) and (f), cite them and the sentences repeat those points. `A-01` had no citation removed.
+- **Effect on reporting:** the Sprint 3 results were counted with rule v1 and are not changed. On the final `val` run, rule v2 keeps 17 more sentences, in 9 of the 42 answers of seed 42 (`B-05`, `B-06`, `B-S4`, `B-S6`, `C-03`, `C-04`, `D-04`, `D-07`, `D-13`); no sentence kept by v1 is removed. Their human review is in [kan147-restored-sentences-review.csv](answers/kan147-restored-sentences-review.csv) (14/12/2026): 6 fully supported, 11 partly supported, none not supported, no verdict. The partly supported ones shorten the provision ("the system" for the provider, "the high-risk rules" for Chapter III, Sections 1 to 3); none makes a claim about the kept reference that is not in the text. Results from Sprint 4 on are counted with rule v2.
 
 ### 8. Summary format (KAN-4, TC-4.4)
 
@@ -190,3 +192,4 @@ These are not Sprint 3 measures. They are listed so that they are not mixed with
 | Date | Change | By |
 |---|---|---|
 | 13/12/2026 | First draft | Gözde Nur |
+| 14/12/2026 | Citation match: rule v2 of KAN-147, with its effect on reporting (review of PR #162) | Gözde Nur |

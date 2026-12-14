@@ -6,9 +6,13 @@ item that cites a provision that is not among the retrieved chunks is removed, s
 citations match the retrieved chunk IDs.
 
 KAN-147: a reference that is written in the text of a retrieved provision is kept when the same sentence also
-cites that provision, e.g. "Annex III" in a sentence on Article 6(3), whose text says "referred to in Annex III".
-Before, such sentences were removed, and declining answers lost the explanation of the provision (B-S4, B-S6).
-The model's own claims about a provision that was not retrieved are still removed.
+cites that provision and repeats that provision's text, e.g. "Annex III" in "Article 6(3) says that an AI system
+referred to in Annex III is not considered high-risk if ...". "Repeats" means that at least half of the content
+words of the sentence are in the text of the cited provision (MIN_OVERLAP). Before, such sentences were removed,
+and declining answers lost the explanation of the provision (B-S4, B-S6). A claim of the model's own about a
+provision that was not retrieved is still removed, also when it cites a retrieved provision next to it:
+"Annex III requires annual retraining (Article 6(3))" shares no content word with Article 6(3) (review of
+PR #162, 13/12/2026).
 
 The citation pattern and norm() are the same as in the automatic checks of src/rag_vs_no_rag.ipynb
 (cell "5. Automatic checks"), with one fix: "Article 1" no longer matches "Article 10(2)".
@@ -70,24 +74,54 @@ def split_units(answer):
     return units
 
 
+# KAN-147: a sentence keeps a reference taken from a cited provision's text only if at least this share of its
+# content words is in that text. Chosen on the final val run (KAN-180): the 17 different sentences that repeat
+# their provision have 0.50 to 1.00; the claims written for the review of PR #162 have 0.00 to 0.40.
+MIN_OVERLAP = 0.5
+
+# Short words that say nothing about the content of a sentence; they are not counted in the overlap.
+STOPWORDS = set("""the and for that this with from are was were has have had been being its their which who whom
+shall may must will can not any all such into onto under over upon where when than then also only other those these
+there here what more most some each per via out own same both nor but our your you they them his her him she one two
+three four five six seven eight nine ten said says say""".split())
+
+
+def content_words(text):
+    """The words of `text` that carry content, without references, short words and plural endings:
+    'Annex III requires annual retraining (Article 6(3)).' gives {'require', 'annual', 'retraining'}."""
+    words = set()
+    for w in re.findall(r"[a-z]+", CITE.sub(" ", text).lower()):
+        if len(w) > 2 and w not in STOPWORDS:
+            w = w[:-3] + "y" if w.endswith("ies") else w
+            words.add(w.rstrip("s"))
+    return words
+
+
+def overlap(unit, text):
+    """The share of the content words of `unit` that are also in `text` (1.0 if `unit` has none)."""
+    words = content_words(unit)
+    return len(words & content_words(text)) / len(words) if words else 1.0
+
+
 def in_text_references(unit, retrieved_refs, retrieved_texts):
-    """KAN-147: the references written in the text of the retrieved provisions that `unit` cites, normalised.
-    'Annex III' is one of them in a sentence that cites Article 6(3), because Article 6(3) says 'referred to in Annex III'."""
+    """KAN-147: the references written in the text of the retrieved provisions that `unit` cites and repeats
+    (overlap of at least MIN_OVERLAP), normalised. 'Annex III' is one of them in "Article 6(3) says that an AI
+    system referred to in Annex III is not considered high-risk ...", because Article 6(3) says 'referred to in
+    Annex III'; it is not in "Annex III requires annual retraining (Article 6(3))"."""
     if not retrieved_texts:
         return set()
     cited = [norm(c) for c in CITE.findall(unit)]
-    found = set()
-    for ref, text in zip(retrieved_refs, retrieved_texts):
-        if any(matches(c, {norm(ref)}) for c in cited):
-            found |= {norm(c) for c in CITE.findall(text)}
-    return found
+    texts = [text for ref, text in zip(retrieved_refs, retrieved_texts) if any(matches(c, {norm(ref)}) for c in cited)]
+    if not texts or overlap(unit, " ".join(texts)) < MIN_OVERLAP:
+        return set()
+    return {norm(c) for text in texts for c in CITE.findall(text)}
 
 
 def check_citations(answer, retrieved_refs, retrieved_texts=None):
     """Remove every sentence or list item of `answer` that cites a provision not in `retrieved_refs`
     (the 'ref' field of the retrieved chunks, e.g. 'Article 6(3), second subparagraph, point (a)').
     With `retrieved_texts` (the 'text' field of the same chunks, in the same order), a reference written in the
-    text of a provision that the same sentence cites is kept (KAN-147).
+    text of a provision that the same sentence cites is kept if the sentence repeats that text (KAN-147).
 
     Returns (shown_answer, removed), where removed lists the citations that did not match, in the
     order they appeared. Sentences without a citation are kept as they are."""

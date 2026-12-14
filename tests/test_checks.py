@@ -260,6 +260,26 @@ def test_more_detailed_reference_than_in_the_text_is_removed():
     assert removed == ["Annex III, point 3(b)"]
 
 
+def test_explanation_in_the_words_of_the_provision_is_kept():
+    """A legitimate explanation of Article 6(3) that names Annex III as the provision does (B-S4 of the final run)."""
+    answer = "- Article 6(3): the system must be referred to in Annex III."
+    text, removed = citations.check_citations(answer, REFS_6_3, TEXTS_6_3)
+    assert text == answer and removed == []
+
+
+@pytest.mark.parametrize("claim", [
+    "Annex III requires annual retraining (Article 6(3)).",
+    "Under Article 6(3), Annex III bans emotion recognition in schools.",
+    "Under Article 6(3), an AI system referred to in Annex III requires annual retraining.",
+])
+def test_claim_about_an_unretrieved_provision_is_removed(claim):
+    """Review of PR #162 (13/12/2026): citing Article 6(3) next to Annex III does not let a claim about Annex III
+    through when the sentence does not repeat the text of Article 6(3) (overlap below MIN_OVERLAP)."""
+    text, removed = citations.check_citations(claim, REFS_6_3, TEXTS_6_3)
+    assert "Annex III" in removed and text == citations.NO_ANSWER
+    assert not citations.shown_citations_match(claim, REFS_6_3, TEXTS_6_3)
+
+
 def test_without_the_texts_the_check_works_as_before():
     answer = "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk."
     text, removed = citations.check_citations(answer, REFS_6_3)
