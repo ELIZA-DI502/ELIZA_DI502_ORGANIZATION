@@ -2,6 +2,8 @@
 
 Each pilot user fills in this survey right after the timed tasks. The survey does not ask for names, email addresses or other personal data.
 
+Survey form link: https://forms.gle/JJeLFMofxDXz1vF16
+
 ## Text shown to the participant
 
 Thank you for taking part in the pilot. Please answer these questions about the assistant you have just used. The survey takes about two minutes. Please do not write your name or any personal information.
