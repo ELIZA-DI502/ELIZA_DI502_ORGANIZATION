@@ -12,7 +12,9 @@ words of the sentence are in the text of the cited provision (MIN_OVERLAP). Befo
 and declining answers lost the explanation of the provision (B-S4, B-S6). A claim of the model's own about a
 provision that was not retrieved is still removed, also when it cites a retrieved provision next to it:
 "Annex III requires annual retraining (Article 6(3))" shares no content word with Article 6(3) (review of
-PR #162, 13/12/2026).
+PR #162, 13/12/2026). Each mention of the kept reference must also follow the same words as in the provision's text
+("referred to in Annex III"); so "…, so Annex III never covers admission tools" is removed even when the rest of
+the sentence repeats Article 6(3) (second review of PR #162, 15/12/2026).
 
 The citation pattern and norm() are the same as in the automatic checks of src/rag_vs_no_rag.ipynb
 (cell "5. Automatic checks"), with one fix: "Article 1" no longer matches "Article 10(2)".
@@ -97,6 +99,20 @@ def content_words(text):
     return words
 
 
+def _word(w):
+    return (w[:-3] + "y" if w.endswith("ies") else w).rstrip("s")
+
+
+def anchors(text, ref, size=2):
+    """The `size` words before each mention of `ref` (normalised) in `text`: ('to', 'in') for 'referred to in Annex III'."""
+    found = set()
+    for m in CITE.finditer(text):
+        if matches(norm(m.group(0)), {ref}):
+            words = [_word(w) for w in re.findall(r"[a-z]+", text[:m.start()].lower())]
+            found.add(tuple(words[-size:]))
+    return found
+
+
 def overlap(unit, text):
     """The share of the content words of `unit` that are also in `text` (1.0 if `unit` has none)."""
     words = content_words(unit)
@@ -114,7 +130,10 @@ def in_text_references(unit, retrieved_refs, retrieved_texts):
     texts = [text for ref, text in zip(retrieved_refs, retrieved_texts) if any(matches(c, {norm(ref)}) for c in cited)]
     if not texts or overlap(unit, " ".join(texts)) < MIN_OVERLAP:
         return set()
-    return {norm(c) for text in texts for c in CITE.findall(text)}
+    source = " ".join(texts)
+    refs = {norm(c) for c in CITE.findall(source)}
+    # each mention in the sentence must follow the same words as a mention in the provision's text
+    return {r for r in refs if anchors(unit, r) <= anchors(source, r)}
 
 
 def check_citations(answer, retrieved_refs, retrieved_texts=None):

@@ -271,6 +271,10 @@ def test_explanation_in_the_words_of_the_provision_is_kept():
     "Annex III requires annual retraining (Article 6(3)).",
     "Under Article 6(3), Annex III bans emotion recognition in schools.",
     "Under Article 6(3), an AI system referred to in Annex III requires annual retraining.",
+    # second review of PR #162 (15/12/2026): repeats Article 6(3), then adds a claim about Annex III
+    "Article 6(3) says that an AI system referred to in Annex III is not considered to be high-risk where it does not "
+    "pose a significant risk of harm to the health, safety or fundamental rights of natural persons, so Annex III "
+    "never covers admission tools.",
 ])
 def test_claim_about_an_unretrieved_provision_is_removed(claim):
     """Review of PR #162 (13/12/2026): citing Article 6(3) next to Annex III does not let a claim about Annex III

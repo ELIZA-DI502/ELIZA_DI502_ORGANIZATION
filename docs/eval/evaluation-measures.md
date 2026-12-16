@@ -85,7 +85,7 @@ The examples are from the final `val` run (KAN-180, 02/12/2026, seed 42): [score
 
 - **What:** every citation shown to the user is among the retrieved chunks, or is written in the text of a retrieved provision that the same sentence cites and repeats.
 - **Computed:** the citation check (KAN-128) removes each sentence with a citation that does not match a retrieved chunk, before the answer is shown. So 100% of the shown citations match by construction. The measure reported is how many answers had a citation removed.
-- **Rule v2 (KAN-147, from 14/12/2026):** a reference that is not retrieved is kept when the sentence also cites a retrieved provision whose text contains that reference, and at least half of the sentence's content words are in that text (`MIN_OVERLAP` in `rag/app/citations.py`). "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk" keeps "Annex III". "Annex III requires annual retraining (Article 6(3))" is removed.
+- **Rule v2 (KAN-147, from 14/12/2026):** a reference that is not retrieved is kept when the sentence also cites a retrieved provision whose text contains that reference, at least half of the sentence's content words are in that text (`MIN_OVERLAP` in `rag/app/citations.py`), and each mention of the reference follows the same two words as in that text ("referred to in Annex III"; added 15/12/2026). "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk" keeps "Annex III". "Annex III requires annual retraining (Article 6(3))" is removed, and so is a sentence that repeats Article 6(3) and adds "so Annex III never covers admission tools".
 - **Target:** 100% of shown citations match.
 - **Questions:** every answer.
 - **Not measured:** whether the claim next to the citation is in the chunk (that is O2 (b)).
@@ -193,3 +193,4 @@ These are not Sprint 3 measures. They are listed so that they are not mixed with
 |---|---|---|
 | 13/12/2026 | First draft | Gözde Nur |
 | 14/12/2026 | Citation match: rule v2 of KAN-147, with its effect on reporting (review of PR #162) | Gözde Nur |
+| 15/12/2026 | Citation match: rule v2 also checks the words before each kept reference (second review of PR #162); same 17 sentences kept on the final run | Gözde Nur |
