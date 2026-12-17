@@ -37,7 +37,7 @@ All classes are on Wednesdays.
 | 1 · Discovery | 14/10 – 28/10 | 27/10 | — | 28/10: charter and user stories |
 | 2 · Baseline | 28/10 – 18/11 | 14/11 | 15/11 – 18/11 | 18/11: demo, reviews and rebuttals |
 | 3 · Pipeline | 18/11 – 09/12 | 06/12 | 07/12 – 09/12 | 09/12: demo, reviews and rebuttals |
-| 4 · Product | 09/12 – 30/12 | 30/12 | 30/12 (live) | 30/12: final product demo |
+| 4 · Product | 09/12 – 27/12 | 27/12 | 30/12 (live) | 30/12: final product demo |
 
 Teams who started early ran Sprint 1 from 07/10 to 21/10 and uploaded by 20/10. 
 
@@ -208,19 +208,19 @@ If you are not familiar with Git and GitHub, such as using issues, pull requests
 
 **Goal:** Assemble the final product, with all the improvements you and your reviewers judged necessary. Prepare a live-demo for the end-of-term presentation.
 
-### Deliverables, in addition to every sprint's
+### Sole Deliverables
 
-- [ ] **Final test results:** every story's tests are run, and the results are in the technical summary.
-- [ ] **In the technical summary:** the test results, and the final system against the baseline and the charter's success criteria.
-- [ ] **Final documents:** the data cards, SBOM, design document and `README.md` describe the system you demo.
-- [ ] **Git**, assessed at the end of the sprint: a Jira key in every branch name and commit message, branches merged with `git merge --no-ff`, and the repository structure below. Upload a `.zip` file to ODTUClass. 
+- [ ] **Final report** 
+- [ ] **Git bundle zip** 
 - [ ] **Final demo** in class on 30/12.
+- [ ] **Presentation file**
+- [ ] **Individual reviews**
 
 ### Halfway check (23/12)
 
-- [ ] The improvements are in, and they are measured.
-- [ ] The test cases for your user stories have been run.
-- [ ] Everything you plan to demo is in Git.
+- [ ] Features are frozen as they are.
+
+For further instructions please head to the pdf file provided in  [ODTUClass](https://odtuclass2026f.metu.edu.tr/pluginfile.php/438937/mod_resource/content/0/DI_502_Sprint_4.pdf).
 
 ---
 
