@@ -5,8 +5,8 @@ No participant names or other personal data are recorded here (C-10); participan
 
 ## System version
 
-- **Tested commit:** `<fill in git commit hash before the first session; same commit for all participants>`
-- **Pilot dates:** `<DD/12/2026 – DD/12/2026>` (planned window: 16/12–23/12/2026)
+- **Tested commit:** `6abb476` (tag `pilot-1`)
+- **Pilot dates:** `18/12/2026 – 23/12/2026`
 - **Pilot computer setup:** Installed from `README.md` only (KAN-206)
 
 ## Task log (KAN-207)
