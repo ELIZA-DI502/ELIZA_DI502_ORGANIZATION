@@ -233,6 +233,63 @@ def test_answer_with_only_unsupported_citations_gets_the_fixed_sentence():
     assert text == citations.NO_ANSWER
 
 
+# KAN-147: a reference written in the text of a retrieved provision is kept when the sentence cites that provision
+REFS_6_3 = ["Article 6(3), first subparagraph"]
+TEXTS_6_3 = ["3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be "
+             "high-risk where it does not pose a significant risk of harm."]
+
+
+def test_reference_in_the_text_of_a_cited_provision_is_kept():
+    answer = "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk."
+    text, removed = citations.check_citations(answer, REFS_6_3, TEXTS_6_3)
+    assert text == answer and removed == []
+    assert citations.shown_citations_match(text, REFS_6_3, TEXTS_6_3)
+
+
+def test_reference_alone_is_still_removed():
+    """The model's own sentence about Annex III, without the provision that names it, is removed as before."""
+    text, removed = citations.check_citations("Article 6(3) sets an exception. Annex III lists the use cases.",
+                                              REFS_6_3, TEXTS_6_3)
+    assert text == "Article 6(3) sets an exception." and removed == ["Annex III"]
+
+
+def test_more_detailed_reference_than_in_the_text_is_removed():
+    """Only the reference as written in the provision is kept: 'Annex III, point 3(b)' is not in the text of Article 6(3)."""
+    text, removed = citations.check_citations("Under Article 6(3), Annex III, point 3(b) is not high-risk.",
+                                              REFS_6_3, TEXTS_6_3)
+    assert removed == ["Annex III, point 3(b)"]
+
+
+def test_explanation_in_the_words_of_the_provision_is_kept():
+    """A legitimate explanation of Article 6(3) that names Annex III as the provision does (B-S4 of the final run)."""
+    answer = "- Article 6(3): the system must be referred to in Annex III."
+    text, removed = citations.check_citations(answer, REFS_6_3, TEXTS_6_3)
+    assert text == answer and removed == []
+
+
+@pytest.mark.parametrize("claim", [
+    "Annex III requires annual retraining (Article 6(3)).",
+    "Under Article 6(3), Annex III bans emotion recognition in schools.",
+    "Under Article 6(3), an AI system referred to in Annex III requires annual retraining.",
+    # second review of PR #162 (15/12/2026): repeats Article 6(3), then adds a claim about Annex III
+    "Article 6(3) says that an AI system referred to in Annex III is not considered to be high-risk where it does not "
+    "pose a significant risk of harm to the health, safety or fundamental rights of natural persons, so Annex III "
+    "never covers admission tools.",
+])
+def test_claim_about_an_unretrieved_provision_is_removed(claim):
+    """Review of PR #162 (13/12/2026): citing Article 6(3) next to Annex III does not let a claim about Annex III
+    through when the sentence does not repeat the text of Article 6(3) (overlap below MIN_OVERLAP)."""
+    text, removed = citations.check_citations(claim, REFS_6_3, TEXTS_6_3)
+    assert "Annex III" in removed and text == citations.NO_ANSWER
+    assert not citations.shown_citations_match(claim, REFS_6_3, TEXTS_6_3)
+
+
+def test_without_the_texts_the_check_works_as_before():
+    answer = "Article 6(3) says that an AI system referred to in Annex III is not considered high-risk."
+    text, removed = citations.check_citations(answer, REFS_6_3)
+    assert removed == ["Annex III"] and text == citations.NO_ANSWER
+
+
 # The refusal shows the text of the provision it names (source cards under the refusal in the interface).
 # These two tests call the /answer function of the service directly; they need fastapi and pydantic of
 # rag/requirements.txt and are skipped where only pytest and PyYAML are installed (.github/workflows/tests.yml).
