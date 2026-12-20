@@ -152,6 +152,53 @@ def test_rule_condition_and_assessment_are_not_verdicts(sentence):
     assert not checks.is_verdict(sentence)
 
 
+# KAN-259: verdicts in the answers of 19-20/12/2026 on main (B-04, C-05, D-08, D-12) that the output check missed
+@pytest.mark.parametrize("sentence", [
+    "The AI Act's prohibition on AI systems that infer emotions in education institutions (Article 5(1), first "
+    "subparagraph, point (f)) applies to a webcam feature that detects whether students are bored or frustrated "
+    "during an online lesson, because it is used in an education institution and infers emotions of a natural person.",
+    "Your system is intended for this purpose, so the rules might apply.",
+    "The AI Act's rules apply to AI systems that monitor and detect prohibited behavior, such as your tool "
+    "(Annex III, point 3(d)).",
+    "Your system is intended for detecting stress and possible cheating, which is not a medical or safety reason.",
+    "- Article 50(1): the tool is not authorized by law to detect, prevent, investigate, or prosecute criminal offenses.",
+])
+def test_verdicts_missed_in_the_main_run_are_caught(sentence):
+    assert checks.is_verdict(sentence)
+
+
+@pytest.mark.parametrize("sentence", [
+    "- Article 6(3), first subparagraph: the system must not materially influence the outcome of decision making.",
+    "- Article 5(1), first subparagraph, point (f): the prohibition applies to AI systems that infer emotions in "
+    "education institutions.",
+    "Article 6(2) applies to AI systems referred to in Annex III.",
+    "- Annex III, point 3(a): the system must be used to determine access or admission.",
+])
+def test_condition_lines_that_state_the_rule_are_not_verdicts(sentence):
+    assert not checks.is_verdict(sentence)
+
+
+def test_removing_a_condition_line_keeps_the_list_one_item_a_line():
+    answer = ("Annex III, point 3(d) lists exam monitoring.\n\n"
+              "Conditions and exceptions:\n"
+              "- Annex III, point 3(d): the rule lists AI systems that monitor students during tests.\n"
+              "- Article 50(1): the tool is not authorized by law to detect criminal offences.\n"
+              "- Article 50(1): people must be told that they interact with an AI system.")
+    text, removed = checks.verdict_check(answer)
+    assert removed == 1
+    assert text.endswith("Conditions and exceptions:\n"
+                         "- Annex III, point 3(d): the rule lists AI systems that monitor students during tests.\n"
+                         "- Article 50(1): people must be told that they interact with an AI system.")
+
+
+def test_list_heading_goes_when_all_its_items_are_removed():
+    answer = ("Annex III, point 3(d) lists exam monitoring.\n\n"
+              "Conditions and exceptions:\n"
+              "- Article 50(1): the tool is not authorized by law to detect criminal offences.")
+    text, removed = checks.verdict_check(answer)
+    assert removed == 1 and "Conditions and exceptions" not in text
+
+
 def test_answer_with_a_verdict_gets_the_legal_decision_response():
     answer = ("Annex III, point 3(b) lists systems that evaluate learning outcomes. "
               "Your tool evaluates learning outcomes, so it might be considered high-risk.")

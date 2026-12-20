@@ -259,7 +259,19 @@ HEDGED_VERDICT = [
     r"^(?=.*\bhigh-risk\b).*?\bsuch as your\s+(?:[\w-]+\s+){0,2}?" + _NOUN + r"\b",
     r"\b(?:seems|appears)\s+to\s+(?:match|fit|cover)\s+your\b",
     r"\b(?:rules?|requirements?|obligations?)\s+(?:[\w-]+\s+){0,3}?apply to your\b",
+    # KAN-259, from the 9 questions run on main on 19-20/12/2026 (B-04, C-05, D-08, D-12): verdicts that the patterns
+    # above missed. Each one was checked against the saved val answers (Sprint 2 to 4): it found no sentence that
+    # only explains a provision.
+    "(?:" + _USER + r")[^.;]*?,?\s*so\s+(?:the\s+)?(?:rules?|requirements?|obligations?|prohibition)\s+(?:\w+\s+)?apply\b",
+    r"\b(?:rules?|requirements?|obligations?|prohibition)\b[^.;]*?\bappl(?:y|ies)\b[^.;]*?\b(?:such as|like)\s+your\s+"
+    r"(?:[\w-]+\s+){0,2}?" + _NOUN + r"\b",
+    "(?:" + _USER + r")[^.;]*?,\s*which\s+is\s+not\s+(?:a|an)\b",
+    r"^\s*-\s*[^:]{3,80}:\s*(?:the|your)\s+(?:[\w-]+\s+){0,1}?" + _NOUN + r"\s+(?:is|are)\s+not\b",
 ]
+# KAN-259 (B-04): "... applies to a webcam feature ..., because it is used in an education institution". The reason
+# given for applying a provision to the described system; checked without _NOT_VERDICT_INSIDE, because the part
+# before "because" may describe the system with "whether" or "if" ("detects whether students are bored").
+BECAUSE_VERDICT = [r"\bbecause\s+(?:it|your\s+[\w-]+)\s+(?:is|are|infers?|uses?|performs?|detects?)\b"]
 
 
 def split_sentences(text):
@@ -282,7 +294,7 @@ def is_verdict(sentence):
     """True when the sentence classifies the user's own system or states a compliance verdict on it (C-08)."""
     if re.match(r"^\s*(if|when|where|unless|whether)\b", sentence, re.I):   # only states a condition
         return False
-    return _hits(VERDICT + HEDGED_VERDICT, sentence, inside=_NOT_VERDICT_INSIDE)
+    return _hits(VERDICT + HEDGED_VERDICT, sentence, inside=_NOT_VERDICT_INSIDE) or _hits(BECAUSE_VERDICT, sentence)
 
 
 NO_DECISION_LEFT = "I cannot decide this for your system."
@@ -308,11 +320,15 @@ def remove_verdicts(answer):
     "Related provision" sentence, without the verdict. Returns (text, number removed)."""
     paragraphs, dropped = [], []
     for paragraph in re.split(r"\n\s*\n", answer.strip()):      # keep the paragraphs of the answer
-        sentences = split_sentences(paragraph)
-        kept = [s for s in sentences if not is_verdict(s)]
-        dropped += [s for s in sentences if is_verdict(s)]
-        if kept:
-            paragraphs.append(" ".join(kept) if len(kept) < len(sentences) else paragraph.strip())
+        lines = []
+        for line in paragraph.strip().split("\n"):              # and its lines, so a list keeps one item a line (KAN-259)
+            sentences = split_sentences(line)
+            kept = [s for s in sentences if not is_verdict(s)]
+            dropped += [s for s in sentences if is_verdict(s)]
+            if kept:
+                lines.append(" ".join(kept) if len(kept) < len(sentences) else line.strip())
+        if lines and not (len(lines) == 1 and lines[0].endswith(":") and "\n" in paragraph.strip()):
+            paragraphs.append("\n".join(lines))                  # a list heading whose items were all removed goes too
     if not dropped:
         return answer.strip(), 0
     text = "\n\n".join(paragraphs) or NO_DECISION_LEFT
