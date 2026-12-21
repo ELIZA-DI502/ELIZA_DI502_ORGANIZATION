@@ -275,13 +275,33 @@ def test_explanation_in_the_words_of_the_provision_is_kept():
     "Article 6(3) says that an AI system referred to in Annex III is not considered to be high-risk where it does not "
     "pose a significant risk of harm to the health, safety or fundamental rights of natural persons, so Annex III "
     "never covers admission tools.",
+    # third review of PR #162 (19/12/2026): repeats Article 6(3), then adds a claim, without or with the anchor words
+    "Under Article 6(3), an AI system referred to in Annex III does not pose a significant risk of harm and requires "
+    "annual retraining.",
+    "Under Article 6(3), an AI system referred to in Annex III shall not be considered to be high-risk where it does "
+    "not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, because all "
+    "systems referred to in Annex III are exempt from conformity assessment.",
+    "Under Article 6(3), an AI system referred to in Annex III never poses a significant risk of harm.",
 ])
 def test_claim_about_an_unretrieved_provision_is_removed(claim):
     """Review of PR #162 (13/12/2026): citing Article 6(3) next to Annex III does not let a claim about Annex III
-    through when the sentence does not repeat the text of Article 6(3) (overlap below MIN_OVERLAP)."""
+    through when the sentence adds words that are not in the text of Article 6(3) (added_words)."""
     text, removed = citations.check_citations(claim, REFS_6_3, TEXTS_6_3)
     assert "Annex III" in removed and text == citations.NO_ANSWER
     assert not citations.shown_citations_match(claim, REFS_6_3, TEXTS_6_3)
+
+
+def test_d07_explanation_on_main_is_kept():
+    """D-07 on main (f7e6f8d, 20/12/2026): the model's explanation of Article 6(3), in the words of the provision."""
+    texts = ["3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be "
+             "high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights "
+             "of natural persons, including by not materially influencing the outcome of decision making."]
+    answer = ("Article 6(3), first subparagraph, says that an AI system referred to in Annex III shall not be "
+              "considered high-risk if it does not pose a significant risk of harm to the health, safety or "
+              "fundamental rights of natural persons, including by not materially influencing the outcome of "
+              "decision making.")
+    text, removed = citations.check_citations(answer, REFS_6_3, texts)
+    assert text == answer and removed == []
 
 
 def test_without_the_texts_the_check_works_as_before():

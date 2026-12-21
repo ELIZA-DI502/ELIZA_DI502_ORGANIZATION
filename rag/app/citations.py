@@ -6,15 +6,15 @@ item that cites a provision that is not among the retrieved chunks is removed, s
 citations match the retrieved chunk IDs.
 
 KAN-147: a reference that is written in the text of a retrieved provision is kept when the same sentence also
-cites that provision and repeats that provision's text, e.g. "Annex III" in "Article 6(3) says that an AI system
-referred to in Annex III is not considered high-risk if ...". "Repeats" means that at least half of the content
-words of the sentence are in the text of the cited provision (MIN_OVERLAP). Before, such sentences were removed,
-and declining answers lost the explanation of the provision (B-S4, B-S6). A claim of the model's own about a
-provision that was not retrieved is still removed, also when it cites a retrieved provision next to it:
-"Annex III requires annual retraining (Article 6(3))" shares no content word with Article 6(3) (review of
-PR #162, 13/12/2026). Each mention of the kept reference must also follow the same words as in the provision's text
-("referred to in Annex III"); so "…, so Annex III never covers admission tools" is removed even when the rest of
-the sentence repeats Article 6(3) (second review of PR #162, 15/12/2026).
+cites that provision and repeats that provision's text without adding to it, e.g. "Annex III" in "Article 6(3)
+says that an AI system referred to in Annex III is not considered high-risk if ...". "Without adding to it" means
+that every content word of the sentence is in the text of the cited provision, apart from a few FRAMING words
+("applies", "rules", ...). Before, such sentences were removed, and declining answers lost the explanation of the
+provision (B-S4, B-S6, D-07). A claim of the model's own is still removed, also when it cites a retrieved provision
+next to it or repeats that provision first: "Annex III requires annual retraining (Article 6(3))", "…, so Annex III
+never covers admission tools", "…, because all systems referred to in Annex III are exempt from conformity
+assessment" (reviews of PR #162, 13/12, 15/12 and 19/12/2026). Each mention of the kept reference must also follow
+the same words as in the provision's text ("referred to in Annex III").
 
 The citation pattern and norm() are the same as in the automatic checks of src/rag_vs_no_rag.ipynb
 (cell "5. Automatic checks"), with one fix: "Article 1" no longer matches "Article 10(2)".
@@ -76,10 +76,12 @@ def split_units(answer):
     return units
 
 
-# KAN-147: a sentence keeps a reference taken from a cited provision's text only if at least this share of its
-# content words is in that text. Chosen on the final val run (KAN-180): the 17 different sentences that repeat
-# their provision have 0.50 to 1.00; the claims written for the review of PR #162 have 0.00 to 0.40.
-MIN_OVERLAP = 0.5
+# KAN-147: a sentence keeps a reference taken from a cited provision's text only if it adds nothing to that text:
+# every content word of the sentence is in the text (matched by its first six letters, so 'undergo' matches
+# 'undergoes'), apart from the FRAMING words below, which say how a provision is used, not what it says.
+# Third review of PR #162 (19/12/2026): a sentence that repeats the provision and appends a claim ('…, because all
+# systems referred to in Annex III are exempt from conformity assessment') was kept by the overlap rule of 15/12.
+FRAMING = ("apply", "appli", "rule", "oblig", "howev", "accor", "provi", "regul", "act", "date", "consid")
 
 # Short words that say nothing about the content of a sentence; they are not counted in the overlap.
 STOPWORDS = set("""the and for that this with from are was were has have had been being its their which who whom
@@ -113,24 +115,26 @@ def anchors(text, ref, size=2):
     return found
 
 
-def overlap(unit, text):
-    """The share of the content words of `unit` that are also in `text` (1.0 if `unit` has none)."""
-    words = content_words(unit)
-    return len(words & content_words(text)) / len(words) if words else 1.0
+def added_words(unit, text):
+    """The content words of `unit` that are not in `text` and are not FRAMING words: what the sentence adds to the
+    provision. 'Under Article 6(3), an AI system referred to in Annex III does not pose a significant risk of harm
+    and requires annual retraining.' adds ['annual', 'require', 'retraining'] to Article 6(3)."""
+    keys = {w[:6] for w in content_words(text)}
+    return sorted(w for w in content_words(unit) if w[:6] not in keys and not w.startswith(FRAMING))
 
 
 def in_text_references(unit, retrieved_refs, retrieved_texts):
     """KAN-147: the references written in the text of the retrieved provisions that `unit` cites and repeats
-    (overlap of at least MIN_OVERLAP), normalised. 'Annex III' is one of them in "Article 6(3) says that an AI
+    without adding anything (no added_words), normalised. 'Annex III' is one of them in "Article 6(3) says that an AI
     system referred to in Annex III is not considered high-risk ...", because Article 6(3) says 'referred to in
     Annex III'; it is not in "Annex III requires annual retraining (Article 6(3))"."""
     if not retrieved_texts:
         return set()
     cited = [norm(c) for c in CITE.findall(unit)]
     texts = [text for ref, text in zip(retrieved_refs, retrieved_texts) if any(matches(c, {norm(ref)}) for c in cited)]
-    if not texts or overlap(unit, " ".join(texts)) < MIN_OVERLAP:
-        return set()
     source = " ".join(texts)
+    if not texts or added_words(unit, source):
+        return set()
     refs = {norm(c) for c in CITE.findall(source)}
     # each mention in the sentence must follow the same words as a mention in the provision's text
     return {r for r in refs if anchors(unit, r) <= anchors(source, r)}
