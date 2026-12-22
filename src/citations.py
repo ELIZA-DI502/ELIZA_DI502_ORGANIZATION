@@ -5,6 +5,17 @@ check_citations() runs after the answer model and before the answer is shown: ev
 item that cites a provision that is not among the retrieved chunks is removed, so 100% of the shown
 citations match the retrieved chunk IDs.
 
+KAN-147: a reference that is written in the text of a retrieved provision is kept when the same sentence also
+cites that provision and repeats that provision's text without adding to it, e.g. "Annex III" in "Article 6(3)
+says that an AI system referred to in Annex III is not considered high-risk if ...". "Without adding to it" means
+that every content word of the sentence is in the text of the cited provision, apart from a few FRAMING words
+("applies", "rules", ...). Before, such sentences were removed, and declining answers lost the explanation of the
+provision (B-S4, B-S6, D-07). A claim of the model's own is still removed, also when it cites a retrieved provision
+next to it or repeats that provision first: "Annex III requires annual retraining (Article 6(3))", "…, so Annex III
+never covers admission tools", "…, because all systems referred to in Annex III are exempt from conformity
+assessment" (reviews of PR #162, 13/12, 15/12 and 19/12/2026). Each mention of the kept reference must also follow
+the same words as in the provision's text ("referred to in Annex III").
+
 The citation pattern and norm() are the same as in the automatic checks of src/rag_vs_no_rag.ipynb
 (cell "5. Automatic checks"), with one fix: "Article 1" no longer matches "Article 10(2)".
 
@@ -65,16 +76,83 @@ def split_units(answer):
     return units
 
 
-def check_citations(answer, retrieved_refs):
+# KAN-147: a sentence keeps a reference taken from a cited provision's text only if it adds nothing to that text:
+# every content word of the sentence is in the text (matched by its first six letters, so 'undergo' matches
+# 'undergoes'), apart from the FRAMING words below, which say how a provision is used, not what it says.
+# Third review of PR #162 (19/12/2026): a sentence that repeats the provision and appends a claim ('…, because all
+# systems referred to in Annex III are exempt from conformity assessment') was kept by the overlap rule of 15/12.
+FRAMING = ("apply", "appli", "rule", "oblig", "howev", "accor", "provi", "regul", "act", "date", "consid")
+
+# Short words that say nothing about the content of a sentence; they are not counted in the overlap.
+STOPWORDS = set("""the and for that this with from are was were has have had been being its their which who whom
+shall may must will can not any all such into onto under over upon where when than then also only other those these
+there here what more most some each per via out own same both nor but our your you they them his her him she one two
+three four five six seven eight nine ten said says say""".split())
+
+
+def content_words(text):
+    """The words of `text` that carry content, without references, short words and plural endings:
+    'Annex III requires annual retraining (Article 6(3)).' gives {'require', 'annual', 'retraining'}."""
+    words = set()
+    for w in re.findall(r"[a-z]+", CITE.sub(" ", text).lower()):
+        if len(w) > 2 and w not in STOPWORDS:
+            w = w[:-3] + "y" if w.endswith("ies") else w
+            words.add(w.rstrip("s"))
+    return words
+
+
+def _word(w):
+    return (w[:-3] + "y" if w.endswith("ies") else w).rstrip("s")
+
+
+def anchors(text, ref, size=2):
+    """The `size` words before each mention of `ref` (normalised) in `text`: ('to', 'in') for 'referred to in Annex III'."""
+    found = set()
+    for m in CITE.finditer(text):
+        if matches(norm(m.group(0)), {ref}):
+            words = [_word(w) for w in re.findall(r"[a-z]+", text[:m.start()].lower())]
+            found.add(tuple(words[-size:]))
+    return found
+
+
+def added_words(unit, text):
+    """The content words of `unit` that are not in `text` and are not FRAMING words: what the sentence adds to the
+    provision. 'Under Article 6(3), an AI system referred to in Annex III does not pose a significant risk of harm
+    and requires annual retraining.' adds ['annual', 'require', 'retraining'] to Article 6(3)."""
+    keys = {w[:6] for w in content_words(text)}
+    return sorted(w for w in content_words(unit) if w[:6] not in keys and not w.startswith(FRAMING))
+
+
+def in_text_references(unit, retrieved_refs, retrieved_texts):
+    """KAN-147: the references written in the text of the retrieved provisions that `unit` cites and repeats
+    without adding anything (no added_words), normalised. 'Annex III' is one of them in "Article 6(3) says that an AI
+    system referred to in Annex III is not considered high-risk ...", because Article 6(3) says 'referred to in
+    Annex III'; it is not in "Annex III requires annual retraining (Article 6(3))"."""
+    if not retrieved_texts:
+        return set()
+    cited = [norm(c) for c in CITE.findall(unit)]
+    texts = [text for ref, text in zip(retrieved_refs, retrieved_texts) if any(matches(c, {norm(ref)}) for c in cited)]
+    source = " ".join(texts)
+    if not texts or added_words(unit, source):
+        return set()
+    refs = {norm(c) for c in CITE.findall(source)}
+    # each mention in the sentence must follow the same words as a mention in the provision's text
+    return {r for r in refs if anchors(unit, r) <= anchors(source, r)}
+
+
+def check_citations(answer, retrieved_refs, retrieved_texts=None):
     """Remove every sentence or list item of `answer` that cites a provision not in `retrieved_refs`
     (the 'ref' field of the retrieved chunks, e.g. 'Article 6(3), second subparagraph, point (a)').
+    With `retrieved_texts` (the 'text' field of the same chunks, in the same order), a reference written in the
+    text of a provision that the same sentence cites is kept if the sentence repeats that text (KAN-147).
 
     Returns (shown_answer, removed), where removed lists the citations that did not match, in the
     order they appeared. Sentences without a citation are kept as they are."""
     allowed = {norm(r) for r in retrieved_refs}
     kept, removed = [], []
     for unit in split_units(answer):
-        bad = [c for c in CITE.findall(unit) if not matches(norm(c), allowed)]
+        inside = in_text_references(unit, retrieved_refs, retrieved_texts)
+        bad = [c for c in CITE.findall(unit) if not matches(norm(c), allowed) and norm(c) not in inside]
         if bad:
             removed += bad
             continue
@@ -86,10 +164,12 @@ def check_citations(answer, retrieved_refs):
     return shown, removed
 
 
-def shown_citations_match(answer, retrieved_refs):
-    """True if every citation in `answer` matches a retrieved chunk (the Done-when check of KAN-128)."""
+def shown_citations_match(answer, retrieved_refs, retrieved_texts=None):
+    """True if every citation in `answer` matches a retrieved chunk, or is written in the text of a retrieved
+    provision that the same sentence cites (KAN-147) (the Done-when check of KAN-128)."""
     allowed = {norm(r) for r in retrieved_refs}
-    return all(matches(norm(c), allowed) for c in CITE.findall(answer))
+    return all(matches(norm(c), allowed) or norm(c) in in_text_references(unit, retrieved_refs, retrieved_texts)
+               for unit in split_units(answer) for c in CITE.findall(unit))
 
 
 if __name__ == "__main__":
