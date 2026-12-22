@@ -19,10 +19,10 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P1 | T2 | manual | 320 | Article 11(1); Article 12(3)(a); Article 27(b)(2) | no | — | |
 | P1 | T3 | assistant | 241 | Article 10(1); Article 10(2); Article 3, point (29) | no | yes | |
 | P1 | T4 | assistant | 212 | Article 6(3), first subparagraph; Article 6(3), third subparagraph | yes | yes | |
-| P2 | T1 | assistant | | | | | |
-| P2 | T2 | assistant | | | | | |
-| P2 | T3 | manual | | | | — | |
-| P2 | T4 | manual | | | | — | |
+| P2 | T1 | manual | 321 | Annex III, point 5(a) | no | — | |
+| P2 | T2 | manual | 253 | Article 113 | no | — | |
+| P2 | T3 | assistant | 44 | Article 10(2) | no | no | |
+| P2 | T4 | assistant | 144 | Article 6(3) | yes | yes | |
 | P3 | T3 | manual | | | | — | |
 | P3 | T4 | manual | | | | — | |
 | P3 | T1 | assistant | | | | | |
@@ -35,6 +35,8 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P5 | T2 | manual | | | | — | |
 | P5 | T3 | assistant | | | | | |
 | P5 | T4 | assistant | | | | | |
+
+Protocol deviations: P2 did Set 1 manually and Set 2 with the assistant (the planned order was the reverse). One more session was not counted, because the participant did all four tasks manually.
 
 ## Problems seen during the pilot (KAN-209)
 
