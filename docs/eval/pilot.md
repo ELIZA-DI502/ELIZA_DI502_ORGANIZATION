@@ -5,9 +5,10 @@ No participant names or other personal data are recorded here (C-10); participan
 
 ## System version
 
-- **Tested commit:** `6abb476` (tag `pilot-1`)
+- **Tested commit:** `4751e89` (with #162 and #171)
 - **Pilot dates:** `18/12/2026 – 23/12/2026`
-- **Pilot computer setup:** Installed from `README.md` only (KAN-206)
+- **Pilot computer setup:** Each team member ran the session on their own computer, not on one shared pilot computer as the protocol says (KAN-206). The waiting time for an answer can therefore differ between participants.
+  - P2: Mac with 36 GB of RAM, Ollama app on the Mac (GPU)
 
 ## Task log (KAN-207)
 
