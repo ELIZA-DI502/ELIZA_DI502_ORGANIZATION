@@ -15,10 +15,10 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 
 | Participant | Task | Condition | Time (s) | Provisions named | Success (yes/no) | Opened or searched for another provision before answering (assistant only, yes/no) | Problem seen |
 |---|---|---|---|---|---|---|---|
-| P1 | T1 | manual | | | | — | |
-| P1 | T2 | manual | | | | — | |
-| P1 | T3 | assistant | | | | | |
-| P1 | T4 | assistant | | | | | |
+| P1 | T1 | manual | 228 | Annex II, point h(3); Annex III, Article 6(2) | no | — | |
+| P1 | T2 | manual | 320 | Article 11(1); Article 12(3)(a); Article 27(b)(2) | no | — | |
+| P1 | T3 | assistant | 241 | Article 10(1); Article 10(2); Article 3, point (29) | no | yes | |
+| P1 | T4 | assistant | 212 | Article 6(3), first subparagraph; Article 6(3), third subparagraph | yes | yes | |
 | P2 | T1 | assistant | | | | | |
 | P2 | T2 | assistant | | | | | |
 | P2 | T3 | manual | | | | — | |
