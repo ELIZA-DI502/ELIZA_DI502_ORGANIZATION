@@ -8,7 +8,7 @@ No participant names or other personal data are recorded here (C-10); participan
 - **Tested commit:** `4751e89` (with #162 and #171)
 - **Pilot dates:** `18/12/2026 – 23/12/2026`
 - **Pilot computer setup:** Each team member ran the session on their own computer, not on one shared pilot computer as the protocol says (KAN-206). The waiting time for an answer can therefore differ between participants.
-  - P2: Mac with 36 GB of RAM, Ollama app on the Mac (GPU)
+  - P5: Mac with 36 GB of RAM, Ollama app on the Mac (GPU)
 
 ## Task log (KAN-207)
 
@@ -20,10 +20,10 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P1 | T2 | manual | 320 | Article 11(1); Article 12(3)(a); Article 27(b)(2) | no | — | |
 | P1 | T3 | assistant | 241 | Article 10(1); Article 10(2); Article 3, point (29) | no | yes | |
 | P1 | T4 | assistant | 212 | Article 6(3), first subparagraph; Article 6(3), third subparagraph | yes | yes | |
-| P2 | T1 | manual | 321 | Annex III, point 5(a) | no | — | |
-| P2 | T2 | manual | 253 | Article 113 | no | — | |
-| P2 | T3 | assistant | 44 | Article 10(2) | no | no | |
-| P2 | T4 | assistant | 144 | Article 6(3) | yes | yes | |
+| P2 | T1 | assistant | | | | | |
+| P2 | T2 | assistant | | | | | |
+| P2 | T3 | manual | | | | — | |
+| P2 | T4 | manual | | | | — | |
 | P3 | T3 | manual | | | | — | |
 | P3 | T4 | manual | | | | — | |
 | P3 | T1 | assistant | | | | | |
@@ -32,12 +32,12 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P4 | T4 | assistant | | | | | |
 | P4 | T1 | manual | | | | — | |
 | P4 | T2 | manual | | | | — | |
-| P5 | T1 | manual | | | | — | |
-| P5 | T2 | manual | | | | — | |
-| P5 | T3 | assistant | | | | | |
-| P5 | T4 | assistant | | | | | |
+| P5 | T1 | manual | 321 | Annex III, point 5(a) | no | — | |
+| P5 | T2 | manual | 253 | Article 113 | no | — | |
+| P5 | T3 | assistant | 44 | Article 10(2) | no | no | |
+| P5 | T4 | assistant | 144 | Article 6(3) | yes | yes | |
 
-Protocol deviations: P2 did Set 1 manually and Set 2 with the assistant (the planned order was the reverse). One more session was not counted, because the participant did all four tasks manually.
+Protocol deviation: one more session was not counted, because the participant did all four tasks manually.
 
 ## Problems seen during the pilot (KAN-209)
 
