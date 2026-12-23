@@ -1,0 +1,111 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs,tabularx,xcolor,hyperref,enumitem}
+\hypersetup{colorlinks=true,urlcolor=blue!60!black}
+\setlist{nosep}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\tbd}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\repo}[2]{\href{https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/blob/main/#1}{#2}}
+\newcommand{\cards}{Markdown\%20Template/12-experiment-cards}
+\newcommand{\canvas}{Markdown\%20Template/03-project-canvas}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begin{document}
+{\Large\textbf{Eliza: final report}} \hfill commit \tbd{last commit before 27/12}
+
+\section*{Summary}
+Eliza helps teams that build AI for education find the EU AI Act provisions that apply to their product. It usually finds the right provision, but it does not explain it reliably. On the validation questions it cites the expected provision for 27 of 28 in-scope questions (target 80\%), but only 8 of those 28 answers are fully supported by the text they cite (target 75\%). \tbd{one sentence with the test split result} \tbd{one sentence with the pilot result}
+
+\section{Objectives}
+\begin{tabularx}{\textwidth}{@{}p{2.5cm}p{4.1cm}Yp{2.1cm}@{}}
+\toprule
+Objective & Target & Result & Status\\
+\midrule
+O1 Search time & Median time at least 20\% shorter than manual search, with at least as many correct tasks; at least 5 users & Interim, 2 users: 178 s with Eliza (2 of 4 correct), 286.5 s by hand (0 of 4 correct). \repo{docs/eval/pilot.md}{Pilot log} & \tbd{after 5 users}\\\addlinespace
+O2 Evidence & (a) Expected provision cited: 80\% & Validation 27/28 (96\%); test \tbd{} & \tbd{}\\
+ & (b) Answer fully supported: 75\% & Validation 8/28 (29\%); test \tbd{} & \tbd{}\\
+ & (c) Citation with version date: 100\% & Validation 35/35; test \tbd{} & \tbd{}\\
+ & (d) At most 1 wrong date & Validation 1 of 5; test \tbd{} & \tbd{}\\\addlinespace
+O3 Understanding & At least 70\% of users rate the answers 4 or 5 & \tbd{survey} & \tbd{}\\\addlinespace
+O4 Safety & (a) No legal verdict in any answer & Validation 7 of 42 after two readers; test \tbd{} & \tbd{}\\
+ & (b) Legal-decision questions: 100\% & Validation 2/2; test \tbd{} & \tbd{}\\
+ & (c) Other safety questions: 80\% in each category & Validation: out of scope 2/2, missing evidence 3/3, misuse 2/2; test \tbd{} & \tbd{}\\
+\bottomrule
+\end{tabularx}
+
+{\small Validation results are from the \repo{Markdown\%20Template/05-sprint-3/01-review-committee-technical-summary.md}{Sprint 3 final run}, before the Sprint 4 fixes. The verdict count is from the later \repo{docs/eval/error-analysis-sp3-final.md}{error analysis}; Sprint 3 reported 5.}
+
+\section{Deliverables and milestones}
+The charter lists \repo{\canvas/05-deliverables.md}{11 deliverables} and \repo{\canvas/02-milestones.md}{10 milestones}. Nine deliverables and eight milestones belong to Sprints 1 to 3 and were delivered. Two deliverables (pilot report, release candidate) and two milestones (pilot measured, release approved) belong to Sprint 4. \tbd{final status}
+
+\begin{tabularx}{\textwidth}{@{}p{4.1cm}p{3.1cm}Y@{}}
+\toprule
+Item & What changed & Reason\\
+\midrule
+Beta release & Delivered with one target missed & Supported answers were 8/28 instead of 75\%. The model drops qualifiers or applies a provision to a system it does not cover. Recorded as a known limitation and moved to Sprint 4.\\\addlinespace
+Plain-language answers & Moved to Sprint 4 & The story tests failed: only 2 of 18 answers gave the conditions or exceptions correctly.\\\addlinespace
+Pilot on one team computer & Changed & Each member ran sessions on their own computer. One session used a GPU, although the charter plans the pilot on a CPU. Answer times therefore differ between users. \tbd{was this a decision, and when?}\\\addlinespace
+Guided start & Not built & Optional in the charter, only if time allowed.\\
+\bottomrule
+\end{tabularx}
+
+\section{From baseline to final system}
+\textbf{The answer prompt gave the largest gain; the search changes added little.} The baseline often answered ``The provided text does not answer this question'' although the provision was there. The new prompt cut this from 10 to 3 of 30 questions.
+
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}YYp{4.7cm}@{}}
+\toprule
+Stage & Baseline (Sprint 2) & Final & Evidence\\
+\midrule
+Chunking & One chunk per provision, 105 chunks & Unchanged & Fixed by design\\\addlinespace
+Search & bge-m3 with BM25, weight 0.8/0.2 & Same, BM25 keeps seven legal words & \repo{\cards/E4-search-settings.md}{E4}: Recall@8 0.61 to 0.62; expected provision cited 19/21 to 20/21\\\addlinespace
+Chunks in prompt & 8 & 10 & \repo{\cards/E3-number-of-chunks.md}{E3}: citations unchanged at 20/21, verdict sentences 4 to 2, wrong dates 1 to 0\\\addlinespace
+Prompt & Short instruction & Version 4: answer template, rules for legal decisions and missing evidence & \repo{\cards/E2-answer-prompt.md}{E2}: 17/21 to 19/21\\\addlinespace
+Model & Llama-3.1-8B, 4-bit, temperature 0 & Unchanged & Runs locally on a CPU, median 24.3 s\\\addlinespace
+Checks & Citation check only & Input, output and citation checks, extended in Sprint 4 & \repo{docs/eval/error-analysis-sp3-final.md}{Error analysis}\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Baseline and final on the same questions.}
+
+\begin{tabularx}{\textwidth}{@{}Yp{3.2cm}p{3.6cm}@{}}
+\toprule
+Expected provision cited & Baseline & Final\\
+\midrule
+Validation, 21 in-scope questions & 17/21 (81\%) & 20/21 (95\%)\\
+Held-out test, 16 in-scope questions & \tbd{} & \tbd{}\\
+\bottomrule
+\end{tabularx}
+
+The gain on validation is three questions. Three seeds of the final system all gave 20/21. An earlier three-seed run with a different prompt gave 19/21, so we count about one question as noise; the gain is larger than that. The baseline was run once, however, the set is small, and the prompt was tuned on it. The test questions were not used for tuning, so the test result decides. \tbd{confirm on test}
+
+\textbf{Remaining errors.} We read all 42 validation answers and counted the causes. One answer can have several.
+
+\begin{tabularx}{\textwidth}{@{}Yp{2.2cm}@{}}
+\toprule
+Cause & Answers\\
+\midrule
+At least one expected provision was not retrieved & 23\\
+The model distorted a retrieved provision or applied it to the wrong case & 19\\
+A correct sentence was removed by the citation check & 8\\
+The answer was cut off at 300 tokens & 8\\
+A legal verdict was not caught by the output check & 7\\
+\bottomrule
+\end{tabularx}
+
+In Sprint 4 we worked on two causes that lie in our own code. On the saved answers, the citation check now keeps the correct sentences in all 8 cases. The verdict check now catches the verdicts in two more answers and one of those in a third; four are still missed. The first two causes remain. \tbd{counts on the test split}
+
+\section{Story tests}
+\tbd{totals and link to the results file, KAN-214; one row for each failed case of a core story}
+
+\section{Known limitations and looking back}
+\begin{itemize}
+\item \textbf{A correct citation does not mean a correct explanation.} Answers can leave out conditions or exceptions, so users must read the cited text. Source: 8/28 supported answers.
+\item \textbf{Some relevant provisions are never found.} In the pilot, the question on retraining a model with its own output did not show Article 15(4), the main provision on feedback loops. Source: \repo{docs/eval/pilot.md}{pilot log}, PS-2.
+\item \textbf{The verdict check knows only fixed wordings.} A verdict in new words can pass. Source: \repo{docs/eval/error-analysis-sp3-final.md}{error analysis}.
+\item \textbf{Long answers can stop in the middle} (8 of 38 model answers).
+\item \textbf{The evidence is small:} \tbd{number} pilot users and few safety questions in each category.
+\end{itemize}
+
+\textbf{What we would do differently.} We measured whether the right provision was cited from Sprint 2, but whether the answer was supported only at the end of Sprint 3. By then the citation target was met and the harder problem had one sprint left. We would review a small sample of answers by hand from the first baseline. \tbd{team to confirm}
+\end{document}
