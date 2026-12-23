@@ -9,6 +9,7 @@ No participant names or other personal data are recorded here (C-10); participan
 - **Pilot dates:** `18/12/2026 – 23/12/2026`
 - **Pilot computer setup:** Each team member ran the session on their own computer, not on one shared pilot computer as the protocol says (KAN-206). The waiting time for an answer can therefore differ between participants.
   - P5: Mac with 36 GB of RAM, Ollama app on the Mac (GPU)
+  - P1: Ubuntu 24.04, Intel Core Ultra 7 265HX (20 cores), 62 GB of RAM, Ollama 0.40.15 in the ollama container (CPU; the GPU is not used), web on port 3001 because 3000 was in use
 
 ## Task log (KAN-207)
 
@@ -46,7 +47,7 @@ Under KAN-203, **critical** errors are: a wrong citation, a legal verdict, a sto
 
 | ID | Participant | Task | Condition | Severity (`critical` / `non-critical`) | Problem description | Jira issue / status |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| PS-1 | P1 | T4 | assistant | non-critical | During the task (22/12/2026), P1 opened a new session out of curiosity and asked whether a webcam can check if students look bored. The answer gives the Article 5(1)(f) prohibition and its exception correctly, but starts with Article 50(1), which is off-topic, and is cut off at the token limit. No verdict. | Same error types as in KAN-259 (off-topic citation, cut off) |
 
 ## Measures and O1 result (KAN-208)
 
