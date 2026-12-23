@@ -44,7 +44,8 @@ export default function App() {
       if (found.length) return setWarning(found);
     }
     setWarning(null);
-    const id = crypto.randomUUID();
+    // randomUUID exists only on https or localhost, so a page opened over plain http needs another id
+    const id = crypto.randomUUID?.() ?? String(Date.now());
     setTurns((ts) => [...ts.filter((t) => t.status !== "error"), { id, question: q, status: "pending" }]);
     try {
       const response = await ask(q);
