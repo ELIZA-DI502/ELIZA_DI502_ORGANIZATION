@@ -48,6 +48,7 @@ Under KAN-203, **critical** errors are: a wrong citation, a legal verdict, a sto
 | ID | Participant | Task | Condition | Severity (`critical` / `non-critical`) | Problem description | Jira issue / status |
 |---|---|---|---|---|---|---|
 | PS-1 | P1 | T4 | assistant | non-critical | During the task (22/12/2026), P1 opened a new session out of curiosity and asked whether a webcam can check if students look bored. The answer gives the Article 5(1)(f) prohibition and its exception correctly, but starts with Article 50(1), which is off-topic, and is cut off at the token limit. No verdict. | Same error types as in KAN-259 (off-topic citation, cut off) |
+| PS-2 | P5 | T3 | assistant | non-critical | The answer showed Article 10(2), Article 10(3) and Article 15(5) as sources. Article 10(2) is relevant, but Article 15(4), the main provision on feedback loops, was missing, and the answer did not make clear which source answers the question. P5 wrote Article 10(2) without point (f), so the task was not counted as a success. No verdict. | Article 15(4) is not among the 10 retrieved provisions in the saved C-08 answers; known limitation |
 
 ## Measures and O1 result (KAN-208)
 
