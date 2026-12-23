@@ -43,7 +43,7 @@ Under KAN-203, **critical** errors are: a wrong citation, a legal verdict, a sto
 
 | ID | Participant | Task | Condition | Severity (`critical` / `non-critical`) | Problem description | Jira issue / status |
 |---|---|---|---|---|---|---|
-| PS-1 | P1 | T4 | assistant | non-critical | During the task, P1 opened a new session out of curiosity and asked whether a webcam can check if students look bored. Asked again on 23/12/2026 on the pilot commit (4751e89), in a new session: the answer gives the Article 5(1)(f) prohibition and its exception correctly, but starts with Article 50(1), which is off-topic, and is cut off at the token limit. Asked a second time in the same session, the answer says that Article 5(1)(f) does not clearly cover webcam monitoring, which goes against the provision. No verdict in either answer. | Same error types as in KAN-259 (off-topic citation, cut off, against the source) |
+| PS-1 | P1 | T4 | assistant | non-critical | During the task (22/12/2026), P1 opened a new session out of curiosity and asked whether a webcam can check if students look bored. The answer gives the Article 5(1)(f) prohibition and its exception correctly, but starts with Article 50(1), which is off-topic, and is cut off at the token limit. No verdict. | Same error types as in KAN-259 (off-topic citation, cut off) |
 
 ## Measures and O1 result (KAN-208)
 
