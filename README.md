@@ -11,11 +11,13 @@ Shows what the system retrieves and what it would send to the model, on a small 
 ```bash
 git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
 cd ELIZA_DI502_ORGANIZATION
-python3 -m venv .venv
+python3.13 -m venv .venv                # or python3.12
 source .venv/bin/activate
 pip install -r rag/requirements-sample.txt
 python rag/sample.py
 ```
+
+Check the version with `python3.13 --version`. With Python 3.14 or newer the installation can fail with "No matching distribution found for onnxruntime". If you have neither 3.12 nor 3.13, install one from [python.org](https://www.python.org/downloads/), or on a Mac with `brew install python@3.13`.
 
 The last command builds a vector store from saved bge-m3 embeddings (`data/sample/embeddings.npz`: 16 chunks, 8 of them expected provisions and 8 others, and the first 3 questions of `docs/eval/eval-set-v2.csv`). It then runs each question through the search code of the full system (`rag/app/retrieval.py`). For each question it prints the 10 retrieved chunks with their similarity scores, and the full prompt. `python rag/sample.py --question A-01` shows one question.
 
@@ -37,7 +39,7 @@ You need **Git**, **Python 3.12 or 3.13** and **Docker Desktop** (running), and 
 # 1. Get the code and the Python environment (once)
 git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
 cd ELIZA_DI502_ORGANIZATION
-python3 -m venv .venv
+python3.13 -m venv .venv                # or python3.12
 source .venv/bin/activate              # Windows: py -3.12 -m venv .venv, then .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -102,7 +104,7 @@ macOS or Linux:
 ```bash
 git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
 cd ELIZA_DI502_ORGANIZATION
-python3 -m venv .venv
+python3.13 -m venv .venv                # or python3.12
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
