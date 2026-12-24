@@ -24,7 +24,7 @@ Status [2]:
 
 *The system is built as described here; this version describes the release candidate of Sprint 4.*
 
-ELIZA answers questions from technical teams at EdTech providers about the EU AI Act provisions that relate to their education use case (scope: [Project Executive Summary](03-project-canvas/01-project-executive-summary.md), [C-04](03-project-canvas/03-assumptions-and-constraints.md)). A React page sends each question to a Node.js web backend, which keeps the conversation of the current session only in its memory (lost when the session ends or the backend restarts) and forwards each question with its recent history to a Python RAG service. The RAG service checks the question, retrieves the most relevant provisions, asks a quantized open-source LLM (C-03, D9) to answer only from them, and checks the answer's citations and wording before it is returned. The provisions are prepared once by an offline script that splits the consolidated text into provision-level chunks and stores their vectors in a vector store. All services run with Docker Compose on one CPU machine. The NLP choices inside the RAG service and the offline pipeline are recorded in decisions D7–D19.
+ELIZA answers questions from technical teams at EdTech providers about the EU AI Act provisions that relate to their education use case (scope: [Project Executive Summary](03-project-canvas/01-project-executive-summary.md), [C-04](03-project-canvas/03-assumptions-and-constraints.md)). A React page sends each question to a Node.js web backend, which keeps the conversation of the current session only in its memory (lost when the session ends or the backend restarts) and forwards each question with its recent history to a Python RAG service. The RAG service checks the question, retrieves the most relevant provisions, asks a quantized open-source LLM (C-03, D9) to answer only from them, and checks the answer's citations and wording before it is returned. The provisions are prepared once by an offline script that splits the consolidated text into provision-level chunks and stores their vectors in a vector store. All services run with Docker Compose on one CPU machine. The NLP choices inside the RAG service and the offline pipeline are recorded in decisions D7–D19; D20 records where the final demo runs.
 
 <!--
 One paragraph anyone can follow: what the system does, its main parts, and how they work together [1].
@@ -305,13 +305,13 @@ Mockup sources: [ui-mockup-v1.html](https://github.com/ELIZA-DI502/ELIZA_DI502_O
 | Stage                                                         | Where it runs                                                                                       | How users reach it                                                                                             |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | Development and alpha (deliverable D6)                        | Team members' own computers, docker compose up (C-05)                                               | localhost:3000 on the same computer                                                                            |
-| Beta (deliverable D9) and release candidate (deliverable D11) | One team computer, docker compose up from README.md; the pilot and the final demo are held in person on it (C-05) | localhost:3000 on that computer; no shared link or hosted server |
+| Beta (deliverable D9) and release candidate (deliverable D11) | Team computers, docker compose up from README.md (C-05); the final demo on a Google Cloud virtual machine (D20) | localhost:3000 on the same computer; for the final demo, the public address of the virtual machine |
 
 - Containers: web (React build served by Node.js + Express), rag (FastAPI) and ollama. Only web publishes a port; rag and ollama are reachable only on the internal Docker network.
 - Data on the host: data/vector-store/ (bind mount into rag) and the downloaded model files (Docker volume for ollama). No conversation is written to the host (D15).
 - Preparation step: python rag/ingest.py is run once on the computer before the first start.
 - Pilot (Sprint 4): the sessions were held on the members' own computers instead of one team computer, and session P5 ran on a GPU, which differs from C-05 ([pilot log](../docs/eval/pilot.md)).
-- Test deployment: since 23/12/2026 the same three containers also run on a Google Cloud virtual machine with 8 CPUs, started only when needed. It is not used for the evaluation.
+- Final demo: the same three containers on a Google Cloud virtual machine with 8 CPUs and no GPU, set up on 23/12/2026 and started only when needed (D20). It is not used for the evaluation.
 - Sample mode: `rag/sample.py` runs the search of the service on 16 chunks with saved vectors and shows the prompt, without a language model and without Docker (README, *Sample mode*; KAN-211).
 - Pilot computer: the team computer used for the pilot and the final demo; the answer time of Llama-3.1-8B is measured at the baseline (18/11/2026) and on this computer by 09/12/2026 and compared with the answer-time limit in section 2 (D9, R-12). The $100 Google Cloud credit (C-06) is kept as a reserve: it is used only if the limit is still not met after reducing top-k or the answer length and switching to the fallback model (R-12).
 
@@ -800,6 +800,29 @@ Copy the block below for each decision.
 
 **Status:** implemented (`rag/app/checks.py`, `rag/app/citations.py`, `rag/app/main.py`)
 
+### D20: Final demo on a Google Cloud virtual machine (changes D6 for the demo)
+
+**Context:** D6 and C-05 plan the final demo on one team computer, and the $100 cloud credit (C-06) was a reserve. For the demo of 30/12/2026 the assistant has to be reachable over the internet.
+
+**Options considered:**
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| One team computer (D6) | As planned in the charter; needs no network | Reachable only on that computer |
+| **Google Cloud virtual machine, `e2-standard-8`** | The same three containers and the same CPU-only setup; every member can open and test it before the demo | Needs an internet connection; costs cloud credit while it runs; the page is served over plain HTTP |
+
+**Decision:** The final demo runs on a Google Cloud virtual machine with the containers of `docker-compose.yml`, built from the latest `main`. The machine is stopped when it is not used and deleted after the demo.
+
+**Why:** It makes the demo reachable from any computer without changing the system: the images, the model and the settings are the same, and no GPU is used.
+
+**Consequences:** The charter's plan changes on two points: the demo is not local (C-05), and the cloud credit is used (C-06). The Ask button needed a small fix, because browsers do not offer `crypto.randomUUID` on plain HTTP pages (KAN-206). The address changes each time the machine starts. The evaluation does not use this machine.
+
+**Evidence:** [KAN-206](https://yarengursoy.atlassian.net/browse/KAN-206); tested on 24/12/2026: a question was answered in the browser
+
+**Owner and date:** Architecture part (Kaan), 2026-12-24
+
+**Status:** implemented
+
 ## 7. Open design areas
 
 <!-- Areas where a decision is still needed, and which spike in docs/spikes/ will settle it [2]. When the spike ends, record its outcome as a decision in section 6 and remove the area from this list. -->
@@ -812,7 +835,6 @@ NLP part:
 Web and deployment part:
 
 - **Session parameters:** settled: a session ends after 30 minutes without activity, the last 3 question-answer pairs are sent, and a session can send 10 questions a minute (`docker-compose.yml`, `web/server/index.js`).
-- **Computer of the final demo:** a team computer (C-05) or the Google Cloud test deployment; to be decided by the team before 30/12/2026.
 - **API contract:** final fields of `POST /answer`, agreed between the web and RAG sides.
 
 ## 8. Change log
@@ -835,7 +857,7 @@ Web and deployment part:
 | v5      | 2026-12-01 | Sprint 3 update (KAN-175): new decisions D16 (top 10 chunks, legal words kept in BM25; revises D14) and D17 (rules of the input and output checks); D2 and D3 implemented; components Input check, Retriever, Keyword index and Output check, the retrieval row of the RAG pipeline table and the architecture diagram updated; open design areas: answer time on the pilot computer, the settled checks area removed; the pilot computer is chosen (Sprint 3 welcome page) | — |
 | v6      | 2026-12-04 | Sprint 3 upload (KAN-175): new decision D18 (answer prompt v4, E2); the Generation row of the RAG pipeline table, the Prompt builder component and the architecture diagram name the prompt of D18; the diagram shows the legal words kept in BM25 (D16) | — |
 | v6      | 2026-12-07 | NLP pipeline v5: top 10 chunks and legal words kept in BM25 (D16), answer prompt v4 (D18); the top-k rule in Evaluation adds D16 (KAN-175) | — |
-| v7      | 2026-12-24 | Release candidate (KAN-211): new decision D19 (output checks in Sprint 4); the summary, the RAG pipeline section and the data pipeline describe the built system; deployment adds the pilot computers, the test deployment and the sample mode; the session parameters are settled | — |
+| v7      | 2026-12-24 | Release candidate (KAN-211): new decision D19 (output checks in Sprint 4); the summary, the RAG pipeline section and the data pipeline describe the built system; deployment adds the pilot computers, the final demo in the cloud (new decision D20) and the sample mode; the session parameters are settled | — |
 
 ## Checklist before submitting
 
