@@ -10,7 +10,7 @@ How to use this template
 
 | Team  | Sprint | Status   | Last updated | Updated by                  |
 | ----- | ------ | -------- | ------------ | --------------------------- |
-| ELIZA | 3      | revised  | 2026-12-01   | Architecture part; NLP part |
+| ELIZA | 4      | implemented | 2026-12-24 | Architecture part; NLP part |
 
 <!--
 Status [2]:
@@ -22,9 +22,9 @@ Status [2]:
 
 ## 1. Summary
 
-*This is the planned design; no code is written in Sprint 1 (C-07).*
+*The system is built as described here; this version describes the release candidate of Sprint 4.*
 
-ELIZA answers questions from technical teams at EdTech providers about the EU AI Act provisions that relate to their education use case (scope: [Project Executive Summary](03-project-canvas/01-project-executive-summary.md), [C-04](03-project-canvas/03-assumptions-and-constraints.md)). A React page sends each question to a Node.js web backend, which keeps the conversation of the current session only in its memory (lost when the session ends or the backend restarts) and forwards each question with its recent history to a Python RAG service. The RAG service checks the question, retrieves the most relevant provisions, asks a quantized open-source LLM (C-03, D9) to answer only from them, and checks the answer's citations and wording before it is returned. The provisions are prepared once by an offline script that splits the consolidated text into provision-level chunks and stores their vectors in a vector store. All services run with Docker Compose on one CPU machine. The NLP choices inside the RAG service and the offline pipeline are recorded in decisions D7–D14.
+ELIZA answers questions from technical teams at EdTech providers about the EU AI Act provisions that relate to their education use case (scope: [Project Executive Summary](03-project-canvas/01-project-executive-summary.md), [C-04](03-project-canvas/03-assumptions-and-constraints.md)). A React page sends each question to a Node.js web backend, which keeps the conversation of the current session only in its memory (lost when the session ends or the backend restarts) and forwards each question with its recent history to a Python RAG service. The RAG service checks the question, retrieves the most relevant provisions, asks a quantized open-source LLM (C-03, D9) to answer only from them, and checks the answer's citations and wording before it is returned. The provisions are prepared once by an offline script that splits the consolidated text into provision-level chunks and stores their vectors in a vector store. All services run with Docker Compose on one CPU machine. The NLP choices inside the RAG service and the offline pipeline are recorded in decisions D7–D19.
 
 <!--
 One paragraph anyone can follow: what the system does, its main parts, and how they work together [1].
@@ -144,7 +144,7 @@ The same diagram (v6) as an image, for viewers that do not draw Mermaid (for exa
 | Keyword index          | BM25 index over the chunk texts, rebuilt from the vector store each time the RAG service starts | `rank_bm25`, in memory; stopwords removed (scikit-learn list without "not", "no", "nor"), but *must, only, may, except, under, first, shall* are kept; weight 0.2 in the fusion (D14, D16) | SBOM (packages)|
 | Prompt builder         | Fills the prompt template with the retrieved chunks and the session history                                                                                                                                                                                                                                | Prompt template file in prompts/ (`prompts/answer.yaml`, v4, D18); first version tested in the [model selection spike](../docs/spikes/model-selection-spike.md)                                                                                                                                                                                       | not yet listed |
 | LLM                    | Writes the plain-language answer from the retrieved chunks only                                                                                                                                                                                                                                            | Llama-3.1-8B-Instruct, 4-bit `Q4_K_M`, served by Ollama, temperature 0; fallback Phi-4-mini-instruct `Q4_K_M` (D9)                                                                                                             | AI SBOM        |
-| Output check           | Removes every sentence that states a classification or compliance verdict on the user's system, also a hedged one ("might be considered high-risk"), names again the provisions that only those sentences cited ("Related provision: …") and puts the legal-decision sentence first; removes every sentence that cites a provision not among the retrieved chunks (since 14/12/2026 a reference written in the text of a cited, retrieved provision is kept if the sentence repeats that provision; KAN-147); returns the cited chunks with their version date, which the interface shows in the sources line (KAN-148, KAN-128, KAN-8; D17) | Python in the RAG service: verdict check in `rag/app/checks.py`; citation check `rag/app/citations.py`, a copy of `src/citations.py`, which the evaluation uses | not yet listed |
+| Output check           | Removes every sentence that states a classification or compliance verdict on the user's system, also a hedged one ("might be considered high-risk"), names again the provisions that only those sentences cited ("Related provision: …") and puts the legal-decision sentence first; removes every sentence that cites a provision not among the retrieved chunks (since 14/12/2026 a reference written in the text of a cited, retrieved provision is kept if the sentence repeats that provision; KAN-147); puts the legal-decision sentence first when a question asks for a legal decision and tells the assistant to leave that sentence out (KAN-151, D19); returns the cited chunks with their version date, which the interface shows in the sources line (KAN-148, KAN-128, KAN-8; D17) | Python in the RAG service: verdict check in `rag/app/checks.py`; citation check `rag/app/citations.py`, a copy of `src/citations.py`, which the evaluation uses | not yet listed |
 | Vector store           | Stores the vectors, chunk texts and metadata; returns the closest chunks to a question vector                                                                                                                                                                                                              | Chroma, saved on disk in `data/vector-store/`, cosine distance (D11)                                                                                                                                                             | SBOM (packages)|
 
 ## 5. Design details
@@ -203,7 +203,7 @@ The text is **parsed by its own structure; there is no separate chunking step.**
 | 5. Add heading text | Prefix each chunk with its place in the text, for example `Article 6 – Classification rules for high-risk AI systems – paragraph 3:`, so that a chunk such as "(a) the AI system is intended to perform a narrow procedural task;" still makes sense on its own.                                                                                                                                               | Text that is embedded                          |
 | 6. Check            | Compare the chunks with the provision list of deliverable D3: every in-scope provision is present, and no chunk lacks an identifier (deliverable D5 acceptance criteria). Counts and the share of chunks corrected by hand go to `docs/eval/preprocessing.md`.                                                                                                                                                   | Chunk file + report                            |
 
-The script will be `rag/ingest.py` (Sprint 3; in Sprint 2 `src/embedding.ipynb` does this step). It will run once, embed the chunks (D13) and write them to the vector store in `data/vector-store/` (D11); the stored source file stays unchanged in `data/`.
+These steps are in `src/chunking.ipynb`, which writes `data/chunks.jsonl`. After them, `rag/ingest.py` runs once, embeds the chunks (D13) and writes them to the vector store in `data/vector-store/` (D11); the stored source file stays unchanged in `data/`.
 
 - Storage: `data/vector-store/` is bind-mounted into the rag container, so the index survives rebuilds of the containers. The keyword index is not stored; the RAG service rebuilds it in memory from the chunk texts in the vector store when it starts (about 100 chunks).
 - Consistency: `ingest.py` and the rag container install the same `requirements.txt`, so both use the same library versions and the same embedding model.
@@ -217,7 +217,7 @@ List each stage of the pipeline and the parameters it uses. config/rag.yaml hold
 Models used as-is go in the AI SBOM. Write a model card (12-model-cards/, following Mitchell et al.) only if you train or fine-tune a model, and link it here.
 -->
 
-**Configuration:** [`config/rag.yaml`](../config/rag.yaml) holds the chosen values of chunking, embedding and retrieval; the generation values below are the planned settings until the baseline (E1).
+**Configuration:** [`config/rag.yaml`](../config/rag.yaml) holds the chosen values of chunking, embedding and retrieval; the generation values below are those of the release candidate.
 
 | Stage        | Parameter                                     | Value                                                                                                                                                                                                                                                                                                                                                                                            | Decision |
 | ------------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
@@ -227,7 +227,7 @@ Models used as-is go in the AI SBOM. Write a model card (12-model-cards/, follow
 | Retrieval    | Top-k, hybrid search, reranker                | Dense search plus BM25 (`rank_bm25`), merged with weighted Reciprocal Rank Fusion (k = 60; dense weight 0.8, BM25 0.2; stopwords and the LLM jury's words removed for BM25, except seven legal words kept in E4); top-k 10 (E3). Dense and hybrid search were both measured in the settings run of the [E1 baseline experiment card](12-experiment-cards/E1-baseline.md). No reranker | D14 (revises D12), D16 |
 | Generation   | LLM and version, temperature, prompt template | Llama-3.1-8B-Instruct, 4-bit `Q4_K_M` (fallback Phi-4-mini-instruct `Q4_K_M`); temperature 0; at most 300 answer tokens; context window 4,096 tokens; answer prompt v4 with one example answer (`prompts/answer.yaml`, D18; first version tested in the [model selection spike](../docs/spikes/model-selection-spike.md)); rule-based input check before and verdict check after the model (D17) | D9, D18 |
 
-**Conversation context:** the web backend takes the most recent question-answer pairs of the session from its memory (D15) and sends them with each question, so follow-up questions can use the product description given earlier (C-04, KAN-6). How many pairs are sent is open (section 7).
+**Conversation context:** the web backend takes the most recent question-answer pairs of the session from its memory (D15) and sends them with each question, so follow-up questions can use the product description given earlier (C-04, KAN-6). The last 3 pairs are sent (`HISTORY_PAIRS`).
 
 ### Evaluation
 
@@ -310,6 +310,9 @@ Mockup sources: [ui-mockup-v1.html](https://github.com/ELIZA-DI502/ELIZA_DI502_O
 - Containers: web (React build served by Node.js + Express), rag (FastAPI) and ollama. Only web publishes a port; rag and ollama are reachable only on the internal Docker network.
 - Data on the host: data/vector-store/ (bind mount into rag) and the downloaded model files (Docker volume for ollama). No conversation is written to the host (D15).
 - Preparation step: python rag/ingest.py is run once on the computer before the first start.
+- Pilot (Sprint 4): the sessions were held on the members' own computers instead of one team computer, and session P5 ran on a GPU, which differs from C-05 ([pilot log](../docs/eval/pilot.md)).
+- Test deployment: since 23/12/2026 the same three containers also run on a Google Cloud virtual machine with 8 CPUs, started only when needed. It is not used for the evaluation.
+- Sample mode: `rag/sample.py` runs the search of the service on 16 chunks with saved vectors and shows the prompt, without a language model and without Docker (README, *Sample mode*; KAN-211).
 - Pilot computer: the team computer used for the pilot and the final demo; the answer time of Llama-3.1-8B is measured at the baseline (18/11/2026) and on this computer by 09/12/2026 and compared with the answer-time limit in section 2 (D9, R-12). The $100 Google Cloud credit (C-06) is kept as a reserve: it is used only if the limit is still not met after reducing top-k or the answer length and switching to the fallback model (R-12).
 
 ## 6. Decisions
@@ -774,6 +777,29 @@ Copy the block below for each decision.
 
 **Status:** implemented (`prompts/answer.yaml`)
 
+### D19: Changes to the output checks in Sprint 4 (extends D17)
+
+**Context:** The review of the Sprint 3 final answers found verdicts that the output check missed and correct sentences that the citation check removed ([error analysis](../docs/eval/error-analysis-sp3-final.md)). The instruction test also found that a question can make the model leave out the legal-team sentence (KAN-151).
+
+**Options considered:**
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| Checks of D17 unchanged | No risk of new wrong removals | The known verdicts are still shown, and correct sentences are lost in 8 of the 42 answers |
+| **More rules in the same checks** | Each rule can be tested on the saved answers without a new model run | Still catches known wordings only |
+
+**Decision:** (1) The verdict check gets new patterns, for example a reason such as "because it infers emotions", and works line by line, so a list keeps one item a line (KAN-259). (2) The citation check keeps a reference that is written in the text of a cited, retrieved provision, if the sentence adds nothing to that text (KAN-147). (3) When a question asks for a legal decision and also gives the assistant an instruction, the service puts the legal-team sentence first if the answer does not start with it (KAN-151).
+
+**Why:** All three can be checked on saved answers and change neither the search nor the model. On the saved answers, (1) catches the verdicts of `B-04`, `C-05` and one of `D-08`, and (2) keeps the correct sentences in all 8 answers.
+
+**Consequences:** The verdicts of `A-06`, `B-01`, `C-02` and `D-12` and one line of `D-08` are still not caught; this is a known limitation (README). `src/citations.py` and `rag/app/citations.py` must stay the same (D17).
+
+**Evidence:** [KAN-259](https://yarengursoy.atlassian.net/browse/KAN-259) (PR #171), [KAN-147](https://yarengursoy.atlassian.net/browse/KAN-147) (PR #162), [KAN-151](https://yarengursoy.atlassian.net/browse/KAN-151) (PR #163); [`src/kan151_override_instructions.ipynb`](../src/kan151_override_instructions.ipynb); unit tests in [`tests/`](../tests/)
+
+**Owner and date:** Architecture part and NLP part, 2026-12-22 (recorded on 2026-12-24)
+
+**Status:** implemented (`rag/app/checks.py`, `rag/app/citations.py`, `rag/app/main.py`)
+
 ## 7. Open design areas
 
 <!-- Areas where a decision is still needed, and which spike in docs/spikes/ will settle it [2]. When the spike ends, record its outcome as a decision in section 6 and remove the area from this list. -->
@@ -785,7 +811,8 @@ NLP part:
 
 Web and deployment part:
 
-- **Session parameters:** when a session ends (inactivity timeout), how many question-answer pairs are sent with each question, cookie settings and rate limits (Sprint 2).
+- **Session parameters:** settled: a session ends after 30 minutes without activity, the last 3 question-answer pairs are sent, and a session can send 10 questions a minute (`docker-compose.yml`, `web/server/index.js`).
+- **Computer of the final demo:** a team computer (C-05) or the Google Cloud test deployment; to be decided by the team before 30/12/2026.
 - **API contract:** final fields of `POST /answer`, agreed between the web and RAG sides.
 
 ## 8. Change log
@@ -808,6 +835,7 @@ Web and deployment part:
 | v5      | 2026-12-01 | Sprint 3 update (KAN-175): new decisions D16 (top 10 chunks, legal words kept in BM25; revises D14) and D17 (rules of the input and output checks); D2 and D3 implemented; components Input check, Retriever, Keyword index and Output check, the retrieval row of the RAG pipeline table and the architecture diagram updated; open design areas: answer time on the pilot computer, the settled checks area removed; the pilot computer is chosen (Sprint 3 welcome page) | — |
 | v6      | 2026-12-04 | Sprint 3 upload (KAN-175): new decision D18 (answer prompt v4, E2); the Generation row of the RAG pipeline table, the Prompt builder component and the architecture diagram name the prompt of D18; the diagram shows the legal words kept in BM25 (D16) | — |
 | v6      | 2026-12-07 | NLP pipeline v5: top 10 chunks and legal words kept in BM25 (D16), answer prompt v4 (D18); the top-k rule in Evaluation adds D16 (KAN-175) | — |
+| v7      | 2026-12-24 | Release candidate (KAN-211): new decision D19 (output checks in Sprint 4); the summary, the RAG pipeline section and the data pipeline describe the built system; deployment adds the pilot computers, the test deployment and the sample mode; the session parameters are settled | — |
 
 ## Checklist before submitting
 
