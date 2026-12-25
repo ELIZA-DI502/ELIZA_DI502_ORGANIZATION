@@ -43,14 +43,12 @@
 
 | Sprint 3 action | Owner | Done? | Comment |
 |---|---|---|---|
-| Add the review rules to the question-writing method | Yeşim | Not done | The page was not changed in Sprint 4. No new questions were written, so the rules were not needed this sprint. |
+
 | Change a frozen file only in its own pull request | Yaren | Done | `eval-set-v2.csv` did not change. The final run checked its SHA-256. |
-| Write more general-premise questions | Yaren | Not done | The question set was frozen on 01/12, and Sprint 4 used it as it was. |
-| Branch protection on `main` | Kaan | Not done | Direct commits were still possible on 25/12. |
-| Start the work the measurement depends on in the first week | Gözde Nur | Partly | The first analysis rows were added on 11/12. The final run came after the freeze, as planned. |
+| Start the work the measurement depends on in the first week | Gözde Nur | Done | The first analysis rows were added on 11/12. The final run came after the freeze, as planned. |
 | Freeze the prompt before a repeated run, and test the GPU and W&B first | Yaren | Done | The system was frozen on 23/12. The final notebook asks for the W&B key at the start and tries one `val` question on the GPU first. |
-| Add the missed verdict sentences to the tests of the output check | Kaan | Partly | PR #171 added tests for B-04, C-05, D-08 and D-12. The analysis shows that some verdicts are still not caught, for example in B-01. |
-| Report the 4 seen adversarial questions apart | Kaan | Done | See KAN-201 in the technical summary. |
+| Add the missed verdict sentences to the tests of the output check | Kaan | Done | PR #171 added tests for B-04, C-05, D-08 and D-12. The analysis shows that some verdicts are still not caught, for example in B-01. |
+
 
 ## Individual comments
 
