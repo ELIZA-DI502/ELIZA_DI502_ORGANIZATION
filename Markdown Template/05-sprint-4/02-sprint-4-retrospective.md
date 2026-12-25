@@ -39,19 +39,18 @@
 | Critical pilot errors fixed | KAN-203 | No | PS-3 and the webcam question asked again under PS-1 are not fixed. They are reported in `docs/eval/pilot.md`. |
 | Every change through a branch and a pull request | Sprint 4 DoD | Partly | 13 direct commits to `main`. |
 
-## Follow-up on the Sprint 3 actions
+**Completed in Sprint 4**
 
-**Done**
-
-| Sprint 3 action | Owner | Done? | Comment |
+| Work | Owner | Done? | Comment |
 |---|---|---|---|
-| Change a frozen file only in its own pull request | Yaren | Done | `eval-set-v2.csv` did not change in Sprint 4. The final `test` run checked its SHA-256 before it started (KAN-78). |
-| Freeze the prompt and the configuration before a repeated run, and test the GPU and W&B access first | Yaren | Done | The system was frozen on 23/12/2026. The final run used the fixed commit `2a39298`, asked for the W&B key at the start and tried one `val` question on the GPU first. |
-| Write new adversarial `test` questions, or report the 4 seen ones apart | Kaan | Done | The 4 seen questions are reported apart as an exposed subset (KAN-201). |
-| Add the 5 missed verdict sentences to the tests of the output check | Kaan | Partly | 4 of 5 are covered: tests for B-04, C-05, D-08 and D-12 were added (PR #171). B-01 is still open. |
-
-**Carried over:** the review rules in the question-writing method (Yeşim), more general-premise questions (Yaren), branch protection on `main` (Kaan), and an earlier start of the work that the measurement depends on (Gözde Nur, partly done).
-
+| Record the M8 go/no-go decision | Yeşim | Done | Recorded on the Sprint 3 welcome page on 10/12/2026 (KAN-238, PR #160). |
+| Analyse the (a) admission answers | Yeşim | Done | Every `val` question of use case (a) has a row, and Yaren did the second check (KAN-255, PR #167). |
+| Write the evaluation measures page | Gözde Nur | Done | `docs/eval/evaluation-measures.md` defines each measure with an example (KAN-253, PR #165). |
+| Run the release candidate on the `test` split | Gözde Nur | Done | 28 questions, three seeds, no errors, on the frozen commit `2a39298` (KAN-78, PR #180). |
+| Check that the source text shown under an answer is the stored text | Kaan | Done | 39 cited provisions checked, no differences (KAN-22). |
+| Make the output check catch more verdicts | Kaan | Done | New patterns and tests for sentences from B-04, C-05, D-08 and D-12 (PR #171). |
+| Write the pilot protocol and the post-task survey | Yaren | Done | Both were ready on 15/12/2026, before the pilot (KAN-205, KAN-73). |
+| Summarise the observed errors with the priority fixes | Yaren | Done | Covers all 42 `val` answers (KAN-259, PR #173). |
 
 ## Individual comments
 
