@@ -25,7 +25,7 @@
 |---|---|---|---|
 | Final demo on 30/12/2026 | Reading every answer by hand | Provisions the search does not find | Direct commits to `main` |
 | A final report that shows what works and what does not | A second member checks each analysis | Little time between the final run and the upload | Fixes waiting for a merge near the freeze |
-| | One fixed commit for the final run | Two pilot users without results | An input check that depends on fixed words |
+| | One fixed commit for the final run | | An input check that depends on fixed words |
 
 ## Commitments check
 
