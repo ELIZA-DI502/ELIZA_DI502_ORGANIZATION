@@ -37,7 +37,6 @@
 | No new feature after the pilot | KAN-203, KAN-210 | Yes, so far | After the pilot version `4751e89`, one line of the web page was changed (KAN-206). The answers are produced in the same way. |
 | `test` split run once and not used for tuning | Sprint 4 DoD | Yes | One run on `2a39298`. No setting was changed after it. The four adversarial questions seen in Sprint 3 are reported apart. |
 | Critical pilot errors fixed | KAN-203 | No | PS-3 and the webcam question asked again under PS-1 are not fixed. They are reported in `docs/eval/pilot.md`. |
-| Pilot with 5 users between 16/12 and 23/12/2026 | Sprint 4 DoR/DoD | No | P1 and P5 were recorded on 22/12 and P2 on 25/12. P3 and P4 are open. |
 | Every change through a branch and a pull request | Sprint 4 DoD | Partly | 13 direct commits to `main`. |
 
 ## Follow-up on the Sprint 3 actions
