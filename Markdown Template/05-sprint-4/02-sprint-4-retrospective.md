@@ -41,13 +41,16 @@
 
 ## Follow-up on the Sprint 3 actions
 
+**Done**
+
 | Sprint 3 action | Owner | Done? | Comment |
 |---|---|---|---|
+| Change a frozen file only in its own pull request | Yaren | Done | `eval-set-v2.csv` did not change in Sprint 4. The final `test` run checked its SHA-256 before it started (KAN-78). |
+| Freeze the prompt and the configuration before a repeated run, and test the GPU and W&B access first | Yaren | Done | The system was frozen on 23/12/2026. The final run used the fixed commit `2a39298`, asked for the W&B key at the start and tried one `val` question on the GPU first. |
+| Write new adversarial `test` questions, or report the 4 seen ones apart | Kaan | Done | The 4 seen questions are reported apart as an exposed subset (KAN-201). |
+| Add the 5 missed verdict sentences to the tests of the output check | Kaan | Partly | 4 of 5 are covered: tests for B-04, C-05, D-08 and D-12 were added (PR #171). B-01 is still open. |
 
-| Change a frozen file only in its own pull request | Yaren | Done | `eval-set-v2.csv` did not change. The final run checked its SHA-256. |
-| Start the work the measurement depends on in the first week | Gözde Nur | Done | The first analysis rows were added on 11/12. The final run came after the freeze, as planned. |
-| Freeze the prompt before a repeated run, and test the GPU and W&B first | Yaren | Done | The system was frozen on 23/12. The final notebook asks for the W&B key at the start and tries one `val` question on the GPU first. |
-| Add the missed verdict sentences to the tests of the output check | Kaan | Done | PR #171 added tests for B-04, C-05, D-08 and D-12. The analysis shows that some verdicts are still not caught, for example in B-01. |
+**Carried over:** the review rules in the question-writing method (Yeşim), more general-premise questions (Yaren), branch protection on `main` (Kaan), and an earlier start of the work that the measurement depends on (Gözde Nur, partly done).
 
 
 ## Individual comments
