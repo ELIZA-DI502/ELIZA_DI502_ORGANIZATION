@@ -21,7 +21,7 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P1 | T2 | manual | 320 | Article 11(1); Article 12(3)(a); Article 27(b)(2) | no | — | |
 | P1 | T3 | assistant | 241 | Article 10(1); Article 10(2); Article 3, point (29) | no | yes | |
 | P1 | T4 | assistant | 212 | Article 6(3), first subparagraph; Article 6(3), third subparagraph | yes | yes | PS-1 |
-| P2 | T1 | assistant | | | | | |
+| P2 | T1 | assistant | 108 | Annex III, point 3(a) | | | |
 | P2 | T2 | assistant | | | | | |
 | P2 | T3 | manual | | | | — | |
 | P2 | T4 | manual | | | | — | |
