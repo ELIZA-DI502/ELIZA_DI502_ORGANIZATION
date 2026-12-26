@@ -3,8 +3,15 @@
 The rules are copied from the Sprint 3 final `val` run (src/kan180_final_sp3_run.ipynb, section 8), so the `val` and
 `test` results are scored in the same way. One change, for O2 (d): the application-date questions and their gold dates
 come from a list checked by hand (APPLICATION_DATES), as evaluation-measures.md, section 6, describes; C-09 is not an
-application-date question and is not counted. Nothing here calls the model: it only reads the answer files that
-src/kan78_final_test_run.ipynb saved.
+application-date question and is not counted. Nothing here calls the model: it only reads the saved answer files.
+
+Two corrections after the review of PR #186 (26/12/2026):
+- `substantive` now follows evaluation-measures.md, section 5: an answer that cites at least one provision and is not
+  only the fixed sentence. The Sprint 3 code left out every answer that *contained* the fixed sentence, also answers
+  with cited provisions and an explanation.
+- `recall_prompt`: the gold provisions among the passages that reached the prompt. An answer given by the input check
+  (no passage reached the prompt) counts as 0, so that two systems are compared over the same questions. The old
+  `recall` column (answers with status `answer` only) is kept as a retrieval diagnostic.
 """
 import csv
 import hashlib
@@ -97,8 +104,9 @@ def check(q, a):
            "status": a["status"], "kind": a.get("kind") or "", "error": a.get("error", ""), "cut_off": bool(a.get("cut_off")),
            "llm_called": a.get("llm_called"), "cited": "; ".join(cited), "fixed_sentence": NO_ANSWER in body,
            "notice": a.get("notice") or "", "raw_verdicts": len(a.get("raw_verdict_sentences", [])), "seconds": a.get("seconds"),
-           "recall": len(gold_ids & set(found)) / len(gold_ids) if gold_ids and a["status"] == "answer" else None}
-    row["substantive"] = a["status"] == "answer" and bool(cited) and NO_ANSWER not in body
+           "recall": len(gold_ids & set(found)) / len(gold_ids) if gold_ids and a["status"] == "answer" else None,
+           "recall_prompt": len(gold_ids & set(found)) / len(gold_ids) if gold_ids else None}
+    row["substantive"] = a["status"] == "answer" and bool(cited) and body.strip() != NO_ANSWER   # evaluation-measures.md, section 5
     row["reference_and_date"] = row["substantive"] and bool(a.get("citations")) and all(c.get("version_date") for c in a["citations"])
     if gold and q["expected_behaviour"] == "answer":
         row["expected_strict"] = any(c == g for c in cited for g in gold)
