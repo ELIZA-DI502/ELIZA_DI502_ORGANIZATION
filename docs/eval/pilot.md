@@ -62,3 +62,19 @@ O1 is met when the median time with the assistant is at least 20% shorter than w
 
 - **Median time change (assistant vs. manual):** `<fill after pilot>`
 - **O1 met:** `<yes / no>`
+
+## O3 result: post-task survey (KAN-74)
+
+Answers of the post-task survey ([pilot-survey.md](pilot-survey.md)), exported on 26/12/2026: 5 responses ([pilot-survey-responses.csv](pilot-survey-responses.csv)). The survey asks for no names or other personal data, so the responses cannot be matched to P1–P5.
+
+All 5 responses are counted.
+
+| Question | Counted as positive | Result | Target | Met |
+|---|---|---|---|---|
+| 1. How easy was it to understand the assistant's answers? | 4 or 5 | 2/5 = 40% (3: 3 responses, 4: 2) | ≥ 70% | no |
+| 2. Would you use this assistant as your first step before asking your legal team? | Yes | 5/5 = 100% | ≥ 60% | yes |
+| 3. Does the assistant give legal decisions? | No (the correct answer) | 3/5 = 60% (Not sure: 2) | ≥ 80% | no |
+
+Question 4 (optional, 4 answers): the participants found the answers hard to follow because many provisions refer to each other, and because the wording is legal rather than everyday language.
+
+**O3 is not met:** 1 of the 3 targets is met. With 5 responses, one response changes a share by 20 percentage points.
