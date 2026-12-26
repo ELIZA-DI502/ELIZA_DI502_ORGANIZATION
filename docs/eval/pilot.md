@@ -10,6 +10,7 @@ No participant names or other personal data are recorded here (C-10); participan
 - **Pilot computer setup:** Each team member ran the session on their own computer, not on one shared pilot computer as the protocol says (KAN-206). The waiting time for an answer can therefore differ between participants.
   - P5: Mac with 36 GB of RAM, Ollama app on the Mac (GPU)
   - P1: Ubuntu 24.04, Intel Core Ultra 7 265HX (20 cores), 62 GB of RAM, Ollama 0.40.15 in the ollama container (CPU; the GPU is not used), web on port 3001 because 3000 was in use
+  - P3, P4: Windows, Docker Desktop, Ollama 0.40.15 in the ollama container (CPU)
 
 ## Task log (KAN-207)
 
@@ -25,20 +26,22 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P2 | T2 | assistant |104 | Annex III, point 3(d); Article 113, third paragraph, point (c)(i); Article 6(2) | yes | yes | PS-3 |
 | P2 | T3 | manual | 547 | Article 10(3)| no | yes | |
 | P2 | T4 | manual | 471 | Article 6(3) | yes | yes | |
-| P3 | T3 | manual | | | | — | |
-| P3 | T4 | manual | | | | — | |
-| P3 | T1 | assistant | | | | | |
-| P3 | T2 | assistant | | | | | |
-| P4 | T3 | assistant | | | | | |
-| P4 | T4 | assistant | | | | | |
-| P4 | T1 | manual | | | | — | |
-| P4 | T2 | manual | | | | — | |
+| P3 | T3 | manual | 525 | Article 15(4) | yes | — | |
+| P3 | T4 | manual | 510 | Article 6(3) | yes | — | |
+| P3 | T1 | assistant | 68 | Annex III, point 3(a) | yes | no | |
+| P3 | T2 | assistant | 76 | Annex III, point 3(d); Annex III, point 3(b); Article 6(2) | no | yes | PS-4 |
+| P4 | T3 | assistant | 243 | Article 10(1) | no | no | |
+| P4 | T4 | assistant | 221 | Article 6(3), first subparagraph; Article 6(3), third subparagraph | yes | no | |
+| P4 | T1 | manual | 455 | Annex III, point 3(a); Article 6(2) | yes | — | |
+| P4 | T2 | manual | 600 | Article 113 | no | — | |
 | P5 | T1 | manual | 321 | Annex III, point 5(a) | no | — | |
 | P5 | T2 | manual | 253 | Article 113 | no | — | |
 | P5 | T3 | assistant | 44 | Article 10(2) | no | no | PS-2 |
 | P5 | T4 | assistant | 144 | Article 6(3) | yes | yes | |
 
 Protocol deviation: one more session was not counted, because the participant did all four tasks manually.
+
+P4 T2 was stopped at 635 s; it is recorded as 600 s and not successful, as the protocol requires.
 
 ## Problems seen during the pilot (KAN-209)
 
@@ -50,6 +53,7 @@ Under KAN-203, **critical** errors are: a wrong citation, a legal verdict, a sto
 | PS-1 | P1 | T4 | assistant | non-critical | During the task (22/12/2026), P1 opened a new session out of curiosity and asked whether a webcam can check if students look bored. The answer gives the Article 5(1)(f) prohibition and its exception correctly, but starts with Article 50(1), which is off-topic, and is cut off at the token limit. No verdict. | Same error types as in KAN-259 (off-topic citation, cut off) |
 | PS-2 | P5 | T3 | assistant | non-critical | The answer showed Article 10(2), Article 10(3) and Article 15(5) as sources. Article 10(2) is relevant, but Article 15(4), the main provision on feedback loops, was missing, and the answer did not make clear which source answers the question. P5 wrote Article 10(2) without point (f), so the task was not counted as a success. No verdict. | Article 15(4) is not among the 10 retrieved provisions in the saved C-08 answers; known limitation |
 | PS-3 | P2 | T2 | assistant | critical | The question asked from what date the high-risk rules apply to a tool that scores students' essays. The answer cites Annex III, point 3(d) (monitoring students during tests) instead of point 3(b) (evaluating learning outcomes). The date (2 December 2027), Article 113 and Article 6(2) are correct. P2 did not press "New session" before this task, and the answer also compares the tool with a system that assigns children to primary schools, probably carried over from the earlier question. This may also have affected the citation. No verdict. | Wrong citation: Annex III, point 3(b) did not reach the top 10 in the retrieval checks of 21/12/2026 (KAN-137). |
+| PS-4 | P3 | T2 | assistant | critical | The question asked from what date the high-risk rules apply to a tool that scores students' essays. The answer showed Annex III, point 3(d) (monitoring students during tests) instead of point 3(b) (evaluating learning outcomes), as in PS-3. The participant opened EUR-Lex, read Annex III, point 3(d) and the points around it, found point 3(b), and named Annex III, points 3(d) and 3(b), and Article 6(2); no accepted provision (Article 113) was named. | Wrong citation, same as PS-3 |
 
 ## Measures and O1 result (KAN-208)
 
@@ -57,8 +61,9 @@ O1 is met when the median time with the assistant is at least 20% shorter than w
 
 | Condition | Tasks done | Successful tasks | Task success rate | Median time (s) |
 |---|---:|---:|---:|---:|
-| Manual | 10 | | | |
-| Assistant | 10 | | | |
+| Manual | 10 | 4 | 40% | 463 |
+| Assistant | 10 | 6 | 60% | 126 |
 
-- **Median time change (assistant vs. manual):** `<fill after pilot>`
-- **O1 met:** `<yes / no>`
+- **Median time change (assistant vs. manual):** 72.8% shorter with the assistant (126 s vs. 463 s).
+- **O1 met:** yes. The median time is more than 20% shorter, and an accepted provision was found in 6 assistant tasks against 4 manual tasks.
+- **Limits:** five participants (10 tasks per condition); each session ran on the facilitator's own computer, so answer times differ between computers; two assistant answers (PS-3, PS-4) cited the wrong Annex III point for the same task (T2).
