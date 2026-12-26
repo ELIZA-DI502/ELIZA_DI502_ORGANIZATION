@@ -62,3 +62,34 @@ O1 is met when the median time with the assistant is at least 20% shorter than w
 
 - **Median time change (assistant vs. manual):** `<fill after pilot>`
 - **O1 met:** `<yes / no>`
+
+## Re-check of the pilot problems (KAN-210)
+
+Date: 25/12/2026. Version: 4751e89, in a new session, outside the timed tasks. No code was changed, so the problems below are not fixed.
+
+### PS-1 (P1, T4): checked with a similar question, more serious result
+
+- Question used: "Can we use a webcam to check if students look bored during a lesson?" P1's exact wording was not recorded.
+- Result: the only source is Article 50(1), which is off-topic. The Article 5(1)(f) prohibition on emotion recognition in education and its exception are missing.
+- Risk: the user may think that informing students is enough.
+- What users can do: check Article 5(1)(f) for any tool that reads students' emotions.
+- Status: the original PS-1 is non-critical. The new result is critical. Not fixed.
+
+### PS-2 (P5, T3): repeated
+
+- Result: the only source shown is Article 10(2). Its text includes point (f), which answers the question. Article 15(4) is missing.
+- Possible cause: Article 15(4) is not among the 10 retrieved provisions.
+- What users can do: read point (f) of Article 10(2) in the source card.
+- Status: non-critical. Not fixed.
+
+### PS-3 (P2, T2): repeated
+
+- Result: the answer cites Annex III, point 3(d) instead of point 3(b). Article 113 and Article 6(2) are correct.
+- Possible cause: point 3(b) did not reach the top 10 in the retrieval checks of 21/12/2026 (KAN-137).
+- What users can do: for essay scoring, check Annex III, point 3(b).
+- Status: critical. Not fixed.
+
+### Exception to the KAN-203 rule
+
+KAN-203 asks for every critical error to be fixed. The two critical results above stay open, because no code change is planned after the pilot. This exception needs the team's approval. Both errors will be reported in the Sprint 4 technical summary.
+
