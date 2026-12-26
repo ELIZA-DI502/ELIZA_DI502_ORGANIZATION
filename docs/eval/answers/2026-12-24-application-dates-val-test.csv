@@ -1,0 +1,7 @@
+,"val, seed 42","val, seed 7","val, seed 2026","test, seed 42","test, seed 7","test, seed 2026"
+questions,5,5,5,3,3,3
+gold date,2,2,2,1,1,1
+other date (O2 (d)),1,1,1,1,1,1
+no date,2,2,2,1,1,1
+"no date, and the question expects an abstention",0,0,0,0,0,0
+O2 (d) target (at most 1),met,met,met,met,met,met
