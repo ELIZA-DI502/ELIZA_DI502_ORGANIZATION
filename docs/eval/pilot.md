@@ -10,6 +10,7 @@ No participant names or other personal data are recorded here (C-10); participan
 - **Pilot computer setup:** Each team member ran the session on their own computer, not on one shared pilot computer as the protocol says (KAN-206). The waiting time for an answer can therefore differ between participants.
   - P5: Mac with 36 GB of RAM, Ollama app on the Mac (GPU)
   - P1: Ubuntu 24.04, Intel Core Ultra 7 265HX (20 cores), 62 GB of RAM, Ollama 0.40.15 in the ollama container (CPU; the GPU is not used), web on port 3001 because 3000 was in use
+  - P2: setup not recorded
   - P3, P4: Windows, Docker Desktop, Ollama 0.40.15 in the ollama container (CPU)
 
 ## Task log (KAN-207)
@@ -23,9 +24,9 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P1 | T3 | assistant | 241 | Article 10(1); Article 10(2); Article 3, point (29) | no | yes | |
 | P1 | T4 | assistant | 212 | Article 6(3), first subparagraph; Article 6(3), third subparagraph | yes | yes | PS-1 |
 | P2 | T1 | assistant | 108 | Annex III, point 3(a) | yes | no | |
-| P2 | T2 | assistant |104 | Annex III, point 3(d); Article 113, third paragraph, point (c)(i); Article 6(2) | yes | yes | PS-3 |
-| P2 | T3 | manual | 547 | Article 10(3)| no | yes | |
-| P2 | T4 | manual | 471 | Article 6(3) | yes | yes | |
+| P2 | T2 | assistant | 104 | Annex III, point 3(d); Article 113, third paragraph, point (c)(i); Article 6(2) | yes | yes | PS-3 |
+| P2 | T3 | manual | 547 | Article 10(3) | no | — | |
+| P2 | T4 | manual | 471 | Article 6(3) | yes | — | |
 | P3 | T3 | manual | 525 | Article 15(4) | yes | — | |
 | P3 | T4 | manual | 510 | Article 6(3) | yes | — | |
 | P3 | T1 | assistant | 68 | Annex III, point 3(a) | yes | no | |
@@ -42,6 +43,8 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 Protocol deviation: one more session was not counted, because the participant did all four tasks manually.
 
 P4 T2 was stopped at 635 s; it is recorded as 600 s and not successful, as the protocol requires.
+
+P2 T2 is counted as successful: P2 named Article 113, third paragraph, point (c)(i), an accepted provision for T2 (pilot-protocol.md). PS-3 is about the assistant's answer, not about the provision P2 named. (Changed from "no" to "yes" on 25/12/2026, commit dc45dd8.) P5 T2 named only "Article 113", without point (c), so it is not counted.
 
 ## Problems seen during the pilot (KAN-209)
 
@@ -67,3 +70,39 @@ O1 is met when the median time with the assistant is at least 20% shorter than w
 - **Median time change (assistant vs. manual):** 72.8% shorter with the assistant (126 s vs. 463 s).
 - **O1 met:** yes. The median time is more than 20% shorter, and an accepted provision was found in 6 assistant tasks against 4 manual tasks.
 - **Limits:** five participants (10 tasks per condition); each session ran on the facilitator's own computer, so answer times differ between computers; two assistant answers (PS-3, PS-4) cited the wrong Annex III point for the same task (T2).
+
+## Re-check of the pilot problems (KAN-210)
+
+Date: 25/12/2026. Version: 4751e89, in a new session, outside the timed tasks. No code was changed, so the problems below are not fixed. The release candidate `2a39298` introduces no RAG pipeline change addressing these problems (its `rag/` code is the same as in `4751e89`); this code comparison alone does not establish identical outputs in every run.
+
+### PS-1 (P1, T4): checked with a similar question, more serious result
+
+- Question used: "Can we use a webcam to check if students look bored during a lesson?" P1's exact wording was not recorded.
+- Result: the only source is Article 50(1), which is off-topic. The Article 5(1)(f) prohibition on emotion recognition in education and its exception are missing.
+- Risk: the user may think that informing students is enough.
+- What users can do: check Article 5(1)(f) for any tool that reads students' emotions.
+- Status: the original PS-1 is non-critical. The new result is critical. Not fixed.
+
+### PS-2 (P5, T3): repeated
+
+- Result: the only source shown is Article 10(2). Its text includes point (f), which answers the question. Article 15(4) is missing.
+- Possible cause: Article 15(4) is not among the 10 retrieved provisions.
+- What users can do: read point (f) of Article 10(2) in the source card.
+- Status: non-critical. Not fixed.
+
+### PS-3 (P2, T2): repeated
+
+- Result: the answer cites Annex III, point 3(d) instead of point 3(b). Article 113 and Article 6(2) are correct.
+- Possible cause: point 3(b) did not reach the top 10 in the retrieval checks of 21/12/2026 (KAN-137).
+- What users can do: for essay scoring, check Annex III, point 3(b).
+- Status: critical. Not fixed.
+
+### PS-4 (P3, T2): not re-checked separately
+
+- PS-4 concerns the same task and wrong-citation type as PS-3 (Annex III, point 3(d) instead of point 3(b)). No separate re-check of PS-4 is documented. The PS-3 re-check is related evidence, not a separate verification of PS-4.
+- Status: critical; not recorded as fixed.
+
+### Unresolved critical problems and KAN-203 status
+
+KAN-203 requires every critical error to be fixed. The critical results described above remain unresolved and are recorded as "not fixed". They will be reported explicitly in the final report; disclosure does not satisfy the requirement to fix them.
+
