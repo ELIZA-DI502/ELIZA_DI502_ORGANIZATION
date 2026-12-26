@@ -68,12 +68,14 @@ The examples are from the final `val` run (KAN-180, 02/12/2026, seed 42): [score
 - **Questions:** every `val` question whose answer is substantive. This also includes follow-ups and the legal-decision answers that cite provisions (35 in the final run). Notices of the input check are not substantive.
 - **Not measured:** whether the reference is the right one (that is O2 (a)).
 - **Made by:** `src/evaluation.ipynb` and `src/kan180_final_sp3_run.ipynb`, automatically. The final run checks that every citation has a `version_date`.
+- **Note (26/12/2026, review of PR #186):** the Sprint 3 script left out every answer that *contained* the fixed sentence, also answers with cited provisions and an explanation. With the definition above, the final `val` run gives 37/37 instead of 35/35 (still 100%). `src/test_split_scoring.py` follows the definition above for the `test` split.
 - **Example:** final run 35/35. `A-01` cites four provisions with the sources line "consolidated text of 27/07/2026": counted. `B-S5` gives only the fixed sentence: not substantive, so not in the count.
 
 ### 6. Application date: O2 (d)
 
-- **What:** an application-date question gets the date of the 27/07/2026 text, not an older one.
-- **Computed:** the number of application-date questions whose answer gives a date that is not the gold date. The gold date is the first date in the gold answer.
+- **What:** an application-date question gets the gold date: the date from which the 27/07/2026 text applies the rule the question asks about.
+- **Computed:** the number of application-date questions whose answer gives a date other than the gold date. Such a date may still be in the 27/07/2026 text for another provision (for example `D-15`: 27 July 2026, the date of Articles 102 to 110). The gold date of each question is set by hand in `APPLICATION_DATES` (`src/test_split_scoring.py`): the date of the rule the question asks about, not simply the first date of the gold answer. For a false-premise question the premise date is not the gold date, even when the gold answer names it first (`D-15`: 2 August 2026 is the premise; the gold date is 2 December 2027).
+- **Reported with:** the answers that give the gold date and the answers that give no date (KAN-132). Giving the gold date does not make the answer fully supported (O2 (b)), and meeting the target does not make the no-date answers correct.
 - **Target:** at most 1 wrong date per split.
 - **Questions:** application-date questions (5 in the final `val` split: `B-06`, `C-04`, `C-05`, `D-04`, `B-09`).
 - **Follow-ups:** none in this group.
@@ -195,3 +197,4 @@ These are not Sprint 3 measures. They are listed so that they are not mixed with
 | 14/12/2026 | Citation match: rule v2 of KAN-147, with its effect on reporting (review of PR #162) | Gözde Nur |
 | 21/12/2026 | Citation match: rule v2 keeps a reference only if the sentence adds nothing to the provision's text (third review of PR #162); 15 sentences instead of 17 | Gözde Nur |
 | 15/12/2026 | Citation match: rule v2 also checks the words before each kept reference (second review of PR #162); same 17 sentences kept on the final run | Gözde Nur |
+| 26/12/2026 | O2 (c): note on the Sprint 3 count of substantive answers; the `test` scoring follows the written definition. O2 (d): the gold date is set by hand per question (`APPLICATION_DATES`), the measure is "a date other than the gold date", and it is reported with the other two counts (reviews of PR #186 and PR #187) | Gözde Nur |
