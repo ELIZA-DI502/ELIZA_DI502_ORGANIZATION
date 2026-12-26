@@ -1,0 +1,5 @@
+system,id,first_claims,first_supported,adjudicated_claims,adjudicated_supported,adjudicated_support,adjudicated_behaviour,"decision (adjudication log, section 3)"
+final,A-03,8,7,8,3,partly,,1
+final,A-07,2,1,2,0,partly,,2
+baseline,B-08,8,7,8,7,partly,,3 (the second review said fully; the first review is kept)
+baseline,D-11,12,7,12,7,partly,incorrect,6 (behaviour only)
