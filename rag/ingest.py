@@ -20,8 +20,20 @@ from rag.app.config import CHUNKS_PATH, CONFIG, VECTOR_STORE_PATH  # noqa: E402
 KEEP = ["ref", "parent", "kind", "number", "title", "heading", "version_date", "celex", "embed_text"]
 
 
-def main():
+def write_store(chunks, vectors, path):
+    """Writes a new Chroma store with these chunks and vectors. Also used by the sample mode (rag/sample.py)."""
     import chromadb
+
+    shutil.rmtree(path, ignore_errors=True)       # start from an empty store, as the notebook does
+    store = chromadb.PersistentClient(path=str(path))
+    col = store.create_collection("chunks", metadata={"hnsw:space": "cosine"})   # D11
+    col.add(ids=[c["chunk_id"] for c in chunks], embeddings=vectors.tolist(),
+            documents=[c["text"] for c in chunks],
+            metadatas=[{k: str(c.get(k, "")) for k in KEEP} for c in chunks])
+    print(col.count(), "chunks stored in", path)
+
+
+def main():
     from sentence_transformers import SentenceTransformer
 
     chunks = [json.loads(line) for line in CHUNKS_PATH.open(encoding="utf-8")]
@@ -34,13 +46,7 @@ def main():
     vectors = model.encode([c["embed_text"] for c in chunks], normalize_embeddings=True, show_progress_bar=True)
     print(emb["model"], "->", vectors.shape)
 
-    shutil.rmtree(VECTOR_STORE_PATH, ignore_errors=True)       # start from an empty store, as the notebook does
-    store = chromadb.PersistentClient(path=str(VECTOR_STORE_PATH))
-    col = store.create_collection("chunks", metadata={"hnsw:space": "cosine"})   # D11
-    col.add(ids=[c["chunk_id"] for c in chunks], embeddings=vectors.tolist(),
-            documents=[c["text"] for c in chunks],
-            metadatas=[{k: str(c.get(k, "")) for k in KEEP} for c in chunks])
-    print(col.count(), "chunks stored in", VECTOR_STORE_PATH)
+    write_store(chunks, vectors, VECTOR_STORE_PATH)
 
 
 if __name__ == "__main__":

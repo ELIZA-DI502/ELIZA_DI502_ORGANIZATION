@@ -5,6 +5,7 @@ Markdown Template/05-sprint-2/.DS_Store
 
 # Chroma vector store, rebuilt by src/embedding.ipynb (KAN-97)
 data/vector-store/
+data/vector-store-sample/
 
 # Secrets and local environments (README: Keys and settings)
 .env

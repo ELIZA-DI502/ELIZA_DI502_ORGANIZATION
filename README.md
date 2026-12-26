@@ -2,7 +2,34 @@
 
 ELIZA helps technical teams that build AI systems for education find the provisions of the EU AI Act (Regulation (EU) 2024/1689, consolidated text of 27/07/2026) that relate to their system. It answers only from the official text, cites the Article or Annex for every statement, and never gives a legal decision. DI 502, METU, Fall 2026.
 
-**Status (Sprint 3, beta):** the whole pipeline runs with its interface in three containers (*Run the assistant*): a question typed in the browser goes through the input check, the retrieval, the answer model and the output check, and the answer is shown with its citations and the version date. The input and output checks are rule-based; their unit tests are in `tests/`. The Sprint 2 baseline (retrieval measured on `val`, answers compared with a baseline without retrieval, KAN-99) is kept in the notebooks below.
+**Status (Sprint 4, release candidate):** the whole pipeline runs with its interface in three containers (*Run the assistant*): a question typed in the browser goes through the input check, the retrieval, the answer model and the output check, and the answer is shown with its citations and the version date. The input and output checks are rule-based; their unit tests are in `tests/`. The Sprint 2 baseline (retrieval measured on `val`, answers compared with a baseline without retrieval, KAN-99) is kept in the notebooks below.
+
+## Sample mode: the search without a language model
+
+Shows what the system retrieves and what it would send to the model, on a small sample. It needs only **Git** and **Python 3.12 or 3.13** on macOS or Linux: no Docker, no Ollama and no model download (about 600 MB of Python packages).
+
+```bash
+git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
+cd ELIZA_DI502_ORGANIZATION
+python3.13 -m venv .venv                # or python3.12
+source .venv/bin/activate
+pip install -r rag/requirements-sample.txt
+python rag/sample.py
+```
+
+Check the version with `python3.13 --version`. With Python 3.14 or newer the installation can fail with "No matching distribution found for onnxruntime". If you have neither 3.12 nor 3.13, install one from [python.org](https://www.python.org/downloads/), or on a Mac with `brew install python@3.13`.
+
+The last command builds a vector store from saved bge-m3 embeddings (`data/sample/embeddings.npz`: 16 chunks, 8 of them expected provisions and 8 others, and the first 3 questions of `docs/eval/eval-set-v2.csv`). It then runs each question through the search code of the full system (`rag/app/retrieval.py`). For each question it prints the 10 retrieved chunks with their similarity scores, and the full prompt. `python rag/sample.py --question A-01` shows one question.
+
+Each question should retrieve this chunk first; the end of the output checks it:
+
+| Question | First chunk | Provision |
+|---|---|---|
+| A-01: data sets and logging of an admissions system | `ART10-2` | Article 10(2) |
+| A-02: what the people who oversee it must be able to do (follow-up of A-05) | `ART14-4` | Article 14(4) |
+| A-03: a chatbot that only gives information about applications | `ANX3-3-a` | Annex III, point 3(a) |
+
+The chunks are ordered by the fused score of the hybrid search (embeddings and BM25), so the first chunk does not always have the highest similarity. The sample shows that the search works; it is not an evaluation. With all 105 chunks, A-03 retrieves Article 10(6) first and Annex III, point 3(a) second.
 
 ## Quick start: run the assistant
 
@@ -12,7 +39,7 @@ You need **Git**, **Python 3.12 or 3.13** and **Docker Desktop** (running), and 
 # 1. Get the code and the Python environment (once)
 git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
 cd ELIZA_DI502_ORGANIZATION
-python3 -m venv .venv
+python3.13 -m venv .venv                # or python3.12
 source .venv/bin/activate              # Windows: py -3.12 -m venv .venv, then .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -27,7 +54,7 @@ docker compose exec ollama ollama pull hf.co/bartowski/Meta-Llama-3.1-8B-Instruc
 
 4. Open http://localhost:3000 and ask a question. The first start downloads the embedding model bge-m3 again, into the container (about 2.3 GB); until it is loaded, the page answers "Eliza is still starting" (follow it with `docker compose logs -f rag`). The first answer takes a few minutes, because the answer model is loaded into memory; later answers take under a minute. If port 3000 is in use, run `cp .env.example .env`, set `WEB_PORT`, and start again.
 
-The containers need about 8 GB of memory (in Docker Desktop: Settings → Resources). A Hugging Face token (`HF_TOKEN`) makes the bge-m3 downloads faster but is not needed.
+Give Docker Desktop 16 GB of memory (Settings → Resources): with 8 GB, the `ollama` container was stopped for lack of memory on one of our computers. The downloads need access to huggingface.co, which some office networks block. A Hugging Face token (`HF_TOKEN`) makes the bge-m3 downloads faster but is not needed.
 
 To stop: `docker compose down`. To start again later: `docker compose up -d` (with `--build` after a `git pull`). More options are in [Run the assistant](#run-the-assistant-docker-compose).
 
@@ -55,7 +82,7 @@ To stop: `docker compose down`. To start again later: `docker compose up -d` (wi
 | `docs/spikes/` | Spike notes |
 | `Markdown Template/` | Course pages: project charter, user stories, design document, SBOM, datasheets, sprint folders, experiment cards |
 | `requirements.txt` | The Python packages, with exact versions |
-| `rag/` | The RAG service (FastAPI, `POST /answer`) with the search and prompt of `src/rag_vs_no_rag.ipynb`; `rag/ingest.py`, which builds the vector store once; and `rag/verify_val.py`, which checks that the service gives the notebook's results |
+| `rag/` | The RAG service (FastAPI, `POST /answer`) with the search and prompt of `src/rag_vs_no_rag.ipynb`; `rag/ingest.py`, which builds the vector store once; `rag/sample.py`, the sample mode without a language model; and `rag/verify_val.py`, which compares the service with the Sprint 2 notebook |
 | `web/` | The user interface (React + Vite, `web/client`) and the web backend (Node.js + Express, `web/server`) |
 | `docker-compose.yml`, `.env.example` | The three containers (web, rag, ollama) and their settings |
 | `tests/`, `pytest.ini` | Unit tests of the rule-based checks of the RAG service (KAN-234), and the unit, regression and integration tests of the prompt, evaluation, search, answer model and service (KAN-246); what each file tests is in [`tests/README.md`](tests/README.md) |
@@ -77,7 +104,7 @@ macOS or Linux:
 ```bash
 git clone https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION.git
 cd ELIZA_DI502_ORGANIZATION
-python3 -m venv .venv
+python3.13 -m venv .venv                # or python3.12
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -143,11 +170,11 @@ python rag/verify_val.py             # after rag/ingest.py: the retrieved chunks
 python rag/verify_val.py --answers   # also the answers, with Ollama on this computer
 ```
 
-The first command must print "28 of 30", no difference without a BM25 tie, and Recall@8 0.59 ([`docs/eval/service-vs-notebook.md`](docs/eval/service-vs-notebook.md)). Answers on another computer can differ in a few words from the notebook's (Colab T4 GPU), even with temperature 0 and seed 42.
+This check belongs to the Sprint 2 settings (8 chunks): on 17/11/2026 the first command gave 28 of 30, no difference without a BM25 tie, and Recall@8 0.59. The product now uses 10 chunks and keeps seven legal words in BM25, so the lists are no longer the same ([`docs/eval/service-vs-notebook.md`](docs/eval/service-vs-notebook.md)). Answers on another computer can differ in a few words from the notebook's (Colab T4 GPU), even with temperature 0 and seed 42.
 
 The `ollama` container uses only the CPU, also on a Mac. While developing on a Mac you can use the Ollama app instead (it uses the GPU): set `OLLAMA_URL=http://host.docker.internal:11434` in `.env` and pull the model with the app.
 
-**API of the RAG service** (draft until the web and RAG sides agree, design document, section 7): `POST /answer` with `{"question": "...", "history": [{"question": "...", "answer": "..."}], "mode": "rag" | "no_rag"}`. The answer has `status` (`answer` or `notice`), `answer`, `notice`, `citations` (the cited provisions found among the chunks in the prompt, with their text and version date), `unsupported_citations`, `retrieved` (chunk IDs found by the retrieval, for Recall@k; empty in `no_rag` mode), `chunks_in_prompt` (8 or 105) and `timing_ms`. The evaluation scripts call it directly; with the containers running, the port is not published, so run them with `docker compose exec rag ...` or start the service on the host: `uvicorn rag.app.main:app --port 8000` (with `OLLAMA_URL=http://localhost:11434`).
+**API of the RAG service** (draft until the web and RAG sides agree, design document, section 7): `POST /answer` with `{"question": "...", "history": [{"question": "...", "answer": "..."}], "mode": "rag" | "no_rag"}`. The answer has `status` (`answer` or `notice`), `answer`, `notice`, `citations` (the cited provisions found among the chunks in the prompt, with their text and version date), `unsupported_citations`, `retrieved` (chunk IDs found by the retrieval, for Recall@k; empty in `no_rag` mode), `chunks_in_prompt` (10 or 105) and `timing_ms`. The evaluation scripts call it directly; with the containers running, the port is not published, so run them with `docker compose exec rag ...` or start the service on the host: `uvicorn rag.app.main:app --port 8000` (with `OLLAMA_URL=http://localhost:11434`).
 
 ## Keys and settings
 
@@ -166,13 +193,22 @@ The `ollama` container uses only the CPU, also on a Mac. While developing on a M
 - Since Sprint 3, the final runs use the `val` split of `docs/eval/eval-set-v2.csv` (42 questions, frozen on 01/12/2026; its SHA-256 is recorded in KAN-185).
 - The retrieval scores on `val` are in `src/embedding.ipynb`, in [Weights & Biases](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/v7g5hhxh) and, as charts, in `docs/eval/embedding-results.pdf` (written by step 12 of the notebook).
 - The answers without and with retrieval on `val` are in `src/rag_vs_no_rag.ipynb`, in [Weights & Biases](https://wandb.ai/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/lgogwegq) and, as charts with Recall@8 and Recall@5, in `docs/eval/answers-results.pdf` (made by `src/rag_vs_no_rag_charts.ipynb`). The answers themselves are in `docs/eval/answers/`.
-- The RAG service retrieves the same chunks as `src/rag_vs_no_rag.ipynb` on 28 of 30 `val` questions; the other two differ only because the service breaks ties in the BM25 ranking the same way on every computer (Recall@8 0.59 in both): [`docs/eval/service-vs-notebook.md`](docs/eval/service-vs-notebook.md), checked with `rag/verify_val.py`.
+- With the Sprint 2 settings, the RAG service retrieved the same chunks as `src/rag_vs_no_rag.ipynb` on 28 of 30 `val` questions; the other two differ only because the service breaks ties in the BM25 ranking the same way on every computer (Recall@8 0.59 in both): [`docs/eval/service-vs-notebook.md`](docs/eval/service-vs-notebook.md), checked with `rag/verify_val.py`.
 - The tests are in `tests/` ([`tests/README.md`](tests/README.md)). The unit and regression tests need no Ollama and no vector store; GitHub Actions runs them on every pull request. Run them from the repository root:
   ```bash
   pytest
   ```
   The integration tests use the real search, the answer model in Ollama and the service: `ELIZA_INTEGRATION=1 pytest -m integration`, or `src/run_tests.ipynb` on a Colab T4.
 
+## Known limitations
+
+From the [error analysis](docs/eval/error-analysis-sp3-final.md) of the 42 `val` answers of the Sprint 3 final run and the [pilot log](docs/eval/pilot.md):
+
+- **A right citation does not mean a complete explanation.** The expected provision is cited for 27 of 28 in-scope questions, but only 8 of the 28 answers are fully supported by the text they cite. Conditions and exceptions are often missing, so read the cited text.
+- **Some relevant provisions are not retrieved.** At least one expected provision was missing from the prompt for 23 of the 42 questions.
+- **A legal verdict can pass the output check.** The check knows fixed wordings. It still misses the verdicts in at least 4 of the 42 saved answers. An answer of the assistant is never a legal decision.
+- **Long answers can stop in the middle.** An answer has at most 300 tokens; 8 of 38 model answers were cut off.
+- **English only,** and only the education use cases of Annex III, point 3.
 
 ## Source and licence
 

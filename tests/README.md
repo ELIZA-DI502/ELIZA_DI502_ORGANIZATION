@@ -24,6 +24,7 @@ No model, no vector store and no network; some read the project's data files. Gi
 | [`test_service_flow.py`](test_service_flow.py) | `POST /answer` with a fake search and a fake model: citations not retrieved are removed, history, 502 and 503 |
 | [`test_llm_client.py`](test_llm_client.py) | the LLM client (`rag/app/llm.py`): the settings it sends and how it reports Ollama's failures |
 | [`test_retrieval_fusion.py`](test_retrieval_fusion.py) | the weighted RRF of the hybrid search (`rag/app/retrieval.py`, D14), with fixed rankings |
+| [`test_sample_mode.py`](test_sample_mode.py) | the sample mode (`rag/sample.py`, KAN-211): each of the 3 questions retrieves its expected chunk first, and no model is loaded; needs `rag/requirements-sample.txt` |
 | [`test_evaluation_regression.py`](test_evaluation_regression.py) | regression: the saved answers of E1, E2 and E3, scored again, give the numbers of the experiment cards |
 
 The rule-based checks of the service (`test_checks.py`, `test_out_of_scope.py`) are tested by their own files; the files above do not repeat them.

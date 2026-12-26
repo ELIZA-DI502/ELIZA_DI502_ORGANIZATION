@@ -1,0 +1,7 @@
+# Sample mode only (rag/sample.py): the search without PyTorch and without a language model.
+# The versions are those of requirements.txt.
+numpy==2.5.4
+pyyaml==6.0.3
+chromadb==1.5.9
+rank-bm25==0.2.2
+scikit-learn==1.9.1
