@@ -12,13 +12,13 @@ Course template instructions:
 
 | Team  | Sprint | Last updated | Updated by | Jira |
 | ----- | ------ | ------------ | ---------- | ---- |
-| ELIZA | 3      | 2026-12-06   | Yeşim      | [KAN-175](https://yarengursoy.atlassian.net/browse/KAN-175) |
+| ELIZA | 4      | 2026-12-24   | Kaan       | [KAN-211](https://yarengursoy.atlassian.net/browse/KAN-211) |
 
 Sources: the [model selection spike](../docs/spikes/model-selection-spike.md) (Sprint 1, KAN-57), [`src/embedding.ipynb`](../src/embedding.ipynb) (Sprint 2, KAN-97, KAN-221, KAN-99), [`config/rag.yaml`](../config/rag.yaml), and the `model` column of [`eval-set-v1.csv`](../docs/eval/eval-set-v1.csv). The computers are described in [Facilities and Resources](03-project-canvas/09-facilities-and-resources.md), row 1.
 
 ## Software Bill of Materials
 
-The versions are those pinned in [`requirements.txt`](../requirements.txt) (D6 criterion 9), installed with Python 3.12 or 3.13. The two web servers of the system are pinned in [`rag/requirements.txt`](../rag/requirements.txt) (RAG service), and the web interface and web backend in [`web/client/package.json`](../web/client/package.json) and [`web/server/package.json`](../web/server/package.json). The checksums are not recorded yet; they are filled with syft from `requirements.txt`.
+The versions are those pinned in [`requirements.txt`](../requirements.txt) (D6 criterion 9), installed with Python 3.12 or 3.13. The two web servers of the system are pinned in [`rag/requirements.txt`](../rag/requirements.txt) (RAG service), and the web interface and web backend in [`web/client/package.json`](../web/client/package.json) and [`web/server/package.json`](../web/server/package.json). The sample mode ([`rag/sample.py`](../rag/sample.py), KAN-211) installs a smaller set with the same versions, without PyTorch: [`rag/requirements-sample.txt`](../rag/requirements-sample.txt). No package version and no model of the system changed in Sprint 4. The checksums are not recorded yet; they are filled with syft from `requirements.txt`.
 
 | Package Name | Version | Description | License | Supplier | Package Checksum |
 |---|---|---|---|---|---|
@@ -46,8 +46,9 @@ The versions are those pinned in [`requirements.txt`](../requirements.txt) (D6 c
 
 | Tool or service | Version | Used for | License or terms | Who, where |
 |---|---|---|---|---|
-| Ollama | 0.40.15 (Docker image `ollama/ollama:0.40.15` in `docker-compose.yml`, used by the system); 0.40.11 (Kaan's computer), 0.40.17 (Kaan's computer, the pilot computer, answer time on 30/11 and 01/12/2026, KAN-163); 0.40.13 (Gözde Nur's computer, first jury); 0.40.15 (Google Colab, last jury, 10/11/2026) | Runs the LLMs locally: the answer-time measurement of the spike (CPU only), the first LLM jury (4B models, Gözde Nur's computer) and the second jury (12–14B models, Colab T4 GPU); the system serves the answer model with it (D9) | MIT | Kaan (MacBook Pro M3 Pro, 25/10/2026); Gözde Nur (MacBook Pro M4, from 06/11/2026) |
+| Ollama | 0.40.15 (Docker image `ollama/ollama:0.40.15` in `docker-compose.yml`, used by the system); 0.40.11 (Kaan's computer), 0.40.17 (Kaan's computer, the pilot computer, answer time on 30/11 and 01/12/2026, KAN-163); 0.40.13 (Gözde Nur's computer, first jury); 0.40.15 (Google Colab, last jury, 10/11/2026) | Runs the LLMs locally: the answer-time measurement of the spike (CPU only), the first LLM jury (4B models, Gözde Nur's computer) and the second jury (12–14B models, Colab T4 GPU); the system serves the answer model with it (D9). In the pilot, session P1 used 0.40.15 in the container (CPU) and session P5 used the Ollama app 0.40.17 (GPU) ([pilot log](../docs/eval/pilot.md)) | MIT | Kaan (MacBook Pro M3 Pro, 25/10/2026); Gözde Nur (MacBook Pro M4, from 06/11/2026) |
 | Google Colab (free tier) | – | Ran the five answer models of the model selection spike (CPU and T4 GPU runtimes), the 12–14B LLM jury (T4 GPU), the final `val` run of Sprint 3 (T4 GPU, KAN-180) and the integration tests (T4 GPU, KAN-246) | Google terms of service | Gözde Nur, 25/10/2026, 08/11–10/11/2026 and 03/12/2026 (tests); Yaren, 02/12/2026 (final `val` run) |
+| Google Cloud Compute Engine | `e2-standard-8` (CPU only), Ubuntu 24.04 | Runs the three containers for the final demo, set up on 23/12/2026 (D20); the evaluation does not use it | Google Cloud terms of service; paid with course credit | Kaan |
 | Node.js | 24.22.2 (Docker image `node:24.22.2-alpine`) | Builds the React page and runs the web backend in the web container (`web/Dockerfile`) | MIT | Kaan (web container) |
 | Python Docker image | `python:3.12.16-slim` | Base image of the RAG container (`rag/Dockerfile`) | Python Software Foundation License | rag container |
 | Hugging Face Hub | – | Download of the embedding models and the GGUF files | Each model's own licence (below) | Gözde Nur |
