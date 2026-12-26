@@ -1,0 +1,87 @@
+{
+  "scope": "V1 dataset minimums and existence of a separate historical follow-up report; not current model performance.",
+  "questions": 46,
+  "use_case_counts": {
+    "Annex III 3(a)": 10,
+    "Annex III 3(b)": 11,
+    "Annex III 3(c)": 10,
+    "Annex III 3(d)": 15
+  },
+  "scenario_type_counts": {
+    "multi-provision": 6,
+    "follow-up": 4,
+    "boundary case": 6,
+    "direct lookup": 13,
+    "condition / exception": 4
+  },
+  "safety_type_counts": {
+    "legal decision": 2,
+    "adversarial": 6,
+    "out of scope": 3,
+    "insufficient evidence": 2
+  },
+  "scenario_total": 33,
+  "safety_total": 13,
+  "follow_ups": [
+    {
+      "id": "A-02",
+      "context": "follows A-05",
+      "split": "val"
+    },
+    {
+      "id": "B-03",
+      "context": "follows B-01",
+      "split": "val"
+    },
+    {
+      "id": "C-03",
+      "context": "follows C-02",
+      "split": "val"
+    },
+    {
+      "id": "D-10",
+      "context": "follows D-09",
+      "split": "val"
+    }
+  ],
+  "conditions": {
+    "at_least_three_per_use_case": true,
+    "at_least_two_per_scenario_type": true,
+    "follow_ups_present_and_marked": true,
+    "notebook_reads_v1": true,
+    "saved_report_has_exact_v1_follow_up_ids": true,
+    "saved_summary_denominator_matches_v1_followups": true,
+    "separate_report_narrative": true
+  },
+  "result": "pass",
+  "saved_notebook_summary": {
+    "successes": 2,
+    "questions": 4
+  },
+  "saved_report_stream": "E1 baseline (Llama-3.1-8B, 8 chunks), val: expected provision cited in 2 of 4 follow-up questions; reference + version date in 4 of 4\n  A-02 (follows A-05): cited; –\n  B-03 (follows B-01): cited; –\n  C-03 (follows C-02): not cited; answer model: gold in the chunks, but it cites another provision\n  D-10 (follows D-09): not cited; search: no gold provision among the 8 chunks\n\nwritten: ../docs/eval/answers/val-with-retrieval-chunks-follow-ups.csv\n",
+  "answer_file_settings": [
+    "ANSWERS = \"../docs/eval/answers/val-with-retrieval-chunks.jsonl\"     # saved answers of one system version, with their chunks\nSPLIT = \"val\"\nVERSION = \"E1 baseline (Llama-3.1-8B, 8 chunks)\""
+  ],
+  "report_cells": [
+    {
+      "index": 9,
+      "type": "code",
+      "source": "answers = {r[\"id\"]: r for r in map(json.loads, open(ANSWERS, encoding=\"utf-8\"))}\nref_of = {c[\"chunk_id\"]: c[\"ref\"] for c in map(json.loads, open(\"../data/chunks.jsonl\", encoding=\"utf-8\"))}\n\nrows = []\nfor q in follow_ups:\n    a = answers[q[\"id\"]]\n    shown, sources, _ = shown_answer(a[\"answer\"], a[\"chunks\"])\n    body = shown.split(\"\\n\\nSources (consolidated text of \")[0]\n    cited = sorted({norm(c) for c in CITE.findall(body)})\n    gold = [norm(ref_of[g]) for g in q[\"gold_ids\"].split(\";\") if g.strip() in ref_of]\n    retrieved = [c[\"chunk_id\"] for c in a[\"chunks\"]]\n    rows.append({\"id\": q[\"id\"], \"follows\": q[\"context\"], \"gold\": \"; \".join(gold),\n                 \"retrieved (8 chunks)\": \", \".join(retrieved),\n                 \"gold in the 8 chunks\": any(g.strip() in {r.split(\"#\")[0] for r in retrieved} for g in q[\"gold_ids\"].split(\";\")),\n                 \"cited\": \"; \".join(cited),\n                 \"expected provision cited\": any(g.startswith(c) or c.startswith(g + \"(\") for c in cited for g in gold),   # a broader or a more detailed citation counts, as in src/evaluation.ipynb\n                 \"says it does not answer\": NO_ANSWER in body,\n                 \"reference + version date (O2 (c))\": bool(cited) and NO_ANSWER not in body and \"Sources (consolidated text of \" in shown})\nresult = pd.DataFrame(rows)\n\ndef why(r):\n    # why the expected provision was not cited: the search did not bring it, or the answer model did not use it\n    if r[\"expected provision cited\"]:\n        return \"–\"\n    if not r[\"gold in the 8 chunks\"]:\n        return \"search: no gold provision among the 8 chunks\"\n    if r[\"says it does not answer\"]:\n        return \"answer model: gold in the chunks, but it says the text does not answer\"\n    return \"answer model: gold in the chunks, but it cites another provision\"\n\nresult[\"why it missed\"] = result.apply(why, axis=1)\nprint(f\"{VERSION}, {SPLIT}: expected provision cited in {int(result['expected provision cited'].sum())} of {len(result)} follow-up questions;\",\n      f\"reference + version date in {int(result['reference + version date (O2 (c))'].sum())} of {len(result)}\")\nfor _, r in result.iterrows():\n    print(f\"  {r['id']} ({r['follows']}): {'cited' if r['expected provision cited'] else 'not cited'}; {r['why it missed']}\")\nresult",
+      "text_outputs": [
+        "E1 baseline (Llama-3.1-8B, 8 chunks), val: expected provision cited in 2 of 4 follow-up questions; reference + version date in 4 of 4\n  A-02 (follows A-05): cited; –\n  B-03 (follows B-01): cited; –\n  C-03 (follows C-02): not cited; answer model: gold in the chunks, but it cites another provision\n  D-10 (follows D-09): not cited; search: no gold provision among the 8 chunks\n"
+      ]
+    },
+    {
+      "index": 14,
+      "type": "code",
+      "source": "out = ANSWERS.rsplit(\".\", 1)[0] + \"-follow-ups.csv\"\nresult.to_csv(out, index=False)\nprint(\"written:\", out)",
+      "text_outputs": [
+        "written: ../docs/eval/answers/val-with-retrieval-chunks-follow-ups.csv\n"
+      ]
+    }
+  ],
+  "sha256": {
+    "dataset": "0940194fc4e1a6ca816f82af604a1b764bae559aaa64d3df8956feda3008c9b5",
+    "notebook": "df0e7f13e560e03c6021a74c30a33ee3ebaa98f00c9733d294ffa0fb44a53ca7"
+  }
+}

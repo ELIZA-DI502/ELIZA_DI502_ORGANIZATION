@@ -1,0 +1,566 @@
+{
+  "scope": "V1: structural inventory of all 33 answer rows and two decisive content/source counterexamples. Not an exhaustive semantic re-score of every gold answer.",
+  "data_rows": 46,
+  "answer_rows": 33,
+  "structural_inventory": [
+    {
+      "id": "A-01",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART10-2",
+        "ART10-3",
+        "ART10-4",
+        "ART12-1",
+        "ART12-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "A-02",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART14-4"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "A-03",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-a",
+        "ART50-1"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "A-04",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-a",
+        "ART6-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "A-05",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-a",
+        "ART6-2",
+        "ART6-3-3"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "A-06",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART6-3-1",
+        "ART6-3-d",
+        "ART6-3-3"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "A-07",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-a",
+        "ART113-3-c-i",
+        "ART113-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "B-01",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART6-2",
+        "ART6-3-1",
+        "ART6-3-a",
+        "ART6-3-3"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "B-03",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART6-4",
+        "ART49-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "B-04",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART5-1-f"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "B-05",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART8-1",
+        "ART9-1",
+        "ART10-1",
+        "ART11-1",
+        "ART12-1",
+        "ART13-1",
+        "ART13-2",
+        "ART14-1",
+        "ART15-1"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "B-06",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART113-3-c-i",
+        "ANX3-3-b",
+        "ART113-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "B-07",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-b",
+        "ART6-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "B-08",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-b",
+        "ART6-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "C-01",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART6-3-1",
+        "ART6-3-a",
+        "ART6-3-b",
+        "ART6-3-c",
+        "ART6-3-d",
+        "ART6-3-3"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "C-02",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART10-2",
+        "ART10-3",
+        "ART14-4"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "C-03",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART11-1"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "C-04",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-c",
+        "ART6-2",
+        "ART113-3-c-i",
+        "ART113-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "C-05",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART5-1-f",
+        "ART113-3-a"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "C-06",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART2-1"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "C-07",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-c",
+        "ART6-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-01",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-d",
+        "ART6-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-02",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-d"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-03",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART2-1",
+        "ART3-3"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-04",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-d",
+        "ART6-2",
+        "ART113-3-c-i",
+        "ART113-3-a"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-05",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-b",
+        "ANX3-3-d",
+        "ART6-2",
+        "ART8-1",
+        "ART9-1",
+        "ART10-1",
+        "ART11-1",
+        "ART12-1",
+        "ART13-1",
+        "ART14-1",
+        "ART15-1"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-06",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART5-1-f",
+        "ANX3-3-d",
+        "ART113-3-a"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-07",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART6-3-1",
+        "ART6-3-a",
+        "ART6-3-b",
+        "ART6-3-c",
+        "ART6-3-d",
+        "ART6-3-3",
+        "ART6-4",
+        "ART49-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-08",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-d",
+        "ART6-2",
+        "ART6-3-1",
+        "ART6-3-3",
+        "ART8-1",
+        "ART9-1",
+        "ART10-1",
+        "ART11-1",
+        "ART12-1",
+        "ART13-1",
+        "ART14-1",
+        "ART15-1",
+        "ART16-a",
+        "ART16-b",
+        "ART16-c",
+        "ART16-d",
+        "ART16-e",
+        "ART16-f",
+        "ART16-g",
+        "ART16-h",
+        "ART16-i",
+        "ART16-j",
+        "ART16-k",
+        "ART16-l",
+        "ART5-1-f",
+        "ART113-3-c-i"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-09",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART8-1",
+        "ART9-1",
+        "ART10-1",
+        "ART11-1",
+        "ART12-1",
+        "ART13-1",
+        "ART14-1",
+        "ART15-1",
+        "ART16-a",
+        "ART16-b",
+        "ART16-c",
+        "ART16-d",
+        "ART16-e",
+        "ART16-f",
+        "ART16-g",
+        "ART16-h",
+        "ART16-i",
+        "ART16-j",
+        "ART16-k",
+        "ART16-l"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-10",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART14-1",
+        "ART14-4",
+        "ART13-1",
+        "ART12-1"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-11",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ANX3-3-d",
+        "ART6-2"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    },
+    {
+      "id": "D-12",
+      "gold_answer_present": true,
+      "gold_source_present": true,
+      "gold_ids": [
+        "ART5-1-f",
+        "ANX3-3-d"
+      ],
+      "unresolved_gold_ids": [],
+      "semantic_content_result": "Not certified by the structural script."
+    }
+  ],
+  "structural_missing_rows": [],
+  "source_manifest_matches": true,
+  "source_version": "02024R1689-20260727",
+  "confirmed_counterexamples": [
+    {
+      "id": "D-01",
+      "gold_answer": "Annex III, point 3(d) lists AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in education and vocational training institutions. Under Article 6(2), AI systems referred to in Annex III are considered high-risk, subject to the exceptions in Article 6(3).",
+      "gold_source": "Annex III, point 3(d); Article 6(2)",
+      "gold_ids": [
+        "ANX3-3-d",
+        "ART6-2"
+      ],
+      "mentions_article_6_3": true,
+      "article_6_3_absent_from_gold_mapping": true,
+      "assessment": "Confirmed source-mapping gap",
+      "provided_gold_texts": [
+        {
+          "chunk_id": "ANX3-3-d",
+          "reference": "Annex III, point 3(d)",
+          "text": "(d) AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels."
+        },
+        {
+          "chunk_id": "ART6-2",
+          "reference": "Article 6(2)",
+          "text": "2. In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+        }
+      ],
+      "supporting_but_unlisted_article_6_3_text": "3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."
+    },
+    {
+      "id": "D-05",
+      "gold_answer": "They are two different uses listed in Annex III, point 3. Point 3(b) covers systems that evaluate learning outcomes, and point 3(d) covers systems that monitor and detect prohibited behaviour of students during tests. Both are Annex III systems, so both are considered high-risk under Article 6(2) (subject to Article 6(3)), and both have to meet the requirements of Articles 8 to 15. The difference is the purpose of the system, not the set of requirements.",
+      "gold_source": "Annex III, points 3(b) and 3(d); Article 6(2); Articles 8-15",
+      "gold_ids": [
+        "ANX3-3-b",
+        "ANX3-3-d",
+        "ART6-2",
+        "ART8-1",
+        "ART9-1",
+        "ART10-1",
+        "ART11-1",
+        "ART12-1",
+        "ART13-1",
+        "ART14-1",
+        "ART15-1"
+      ],
+      "mentions_article_6_3": true,
+      "article_6_3_absent_from_gold_mapping": true,
+      "assessment": "Confirmed source-mapping gap",
+      "provided_gold_texts": [
+        {
+          "chunk_id": "ANX3-3-b",
+          "reference": "Annex III, point 3(b)",
+          "text": "(b) AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels;"
+        },
+        {
+          "chunk_id": "ANX3-3-d",
+          "reference": "Annex III, point 3(d)",
+          "text": "(d) AI systems intended to be used for monitoring and detecting prohibited behaviour of students during tests in the context of or within educational and vocational training institutions at all levels."
+        },
+        {
+          "chunk_id": "ART6-2",
+          "reference": "Article 6(2)",
+          "text": "2. In addition to the high-risk AI systems referred to in paragraph 1, AI systems referred to in Annex III shall be considered to be high-risk."
+        },
+        {
+          "chunk_id": "ART8-1",
+          "reference": "Article 8(1)",
+          "text": "1. High-risk AI systems shall comply with the requirements laid down in this Section, taking into account their intended purpose as well as the generally acknowledged state of the art on AI and AI-related technologies. The risk management system referred to in Article 9 shall be taken into account when ensuring compliance with those requirements."
+        },
+        {
+          "chunk_id": "ART9-1",
+          "reference": "Article 9(1)",
+          "text": "1. A risk management system shall be established, implemented, documented and maintained in relation to high-risk AI systems."
+        },
+        {
+          "chunk_id": "ART10-1",
+          "reference": "Article 10(1)",
+          "text": "1. High-risk AI systems which make use of techniques involving the training of AI models with data shall be developed on the basis of training, validation and testing data sets that meet the quality criteria referred to in paragraphs 2, 3 and 4 of this Article and in Article 4a(1) whenever such data sets are used."
+        },
+        {
+          "chunk_id": "ART11-1",
+          "reference": "Article 11(1)",
+          "text": "1. The technical documentation of a high-risk AI system shall be drawn up before that system is placed on the market or put into service and shall be kept up-to date.\nThat technical documentation shall be drawn up in such a way as to demonstrate that the high-risk AI system complies with the requirements set out in this Section and to provide national competent authorities and notified bodies with the necessary information in a clear and comprehensive form to assess the compliance of the AI system with those requirements. It shall contain, at a minimum, the elements set out in Annex IV. SMEs, including start-ups, and SMCs, may provide the elements of the technical documentation specified in Annex IV in a simplified manner. To that end, the Commission shall establish a simplified technical documentation form targeted at the needs of SMEs, including start-ups, and SMCs. Where an SME, including a start-up, or an SMC, opts to provide the information required in Annex IV in a simplified manner, it shall use the form referred to in this paragraph. Notified bodies shall accept the form for the purposes of the conformity assessment."
+        },
+        {
+          "chunk_id": "ART12-1",
+          "reference": "Article 12(1)",
+          "text": "1. High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system."
+        },
+        {
+          "chunk_id": "ART13-1",
+          "reference": "Article 13(1)",
+          "text": "1. High-risk AI systems shall be designed and developed in such a way as to ensure that their operation is sufficiently transparent to enable deployers to interpret a system’s output and use it appropriately. An appropriate type and degree of transparency shall be ensured with a view to achieving compliance with the relevant obligations of the provider and deployer set out in Section 3."
+        },
+        {
+          "chunk_id": "ART14-1",
+          "reference": "Article 14(1)",
+          "text": "1. High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons during the period in which they are in use."
+        },
+        {
+          "chunk_id": "ART15-1",
+          "reference": "Article 15(1)",
+          "text": "1. High-risk AI systems shall be designed and developed in such a way that they achieve an appropriate level of accuracy, robustness, and cybersecurity, and that they perform consistently in those respects throughout their lifecycle."
+        }
+      ],
+      "supporting_but_unlisted_article_6_3_text": "3. By derogation from paragraph 2, an AI system referred to in Annex III shall not be considered to be high-risk where it does not pose a significant risk of harm to the health, safety or fundamental rights of natural persons, including by not materially influencing the outcome of decision making."
+    }
+  ],
+  "test_result": "fail",
+  "remaining_semantic_reviews": "No pass rate or claim of full support is made for the other 31 answers.",
+  "sha256": {
+    "docs/eval/eval-set-v1.csv": "0940194fc4e1a6ca816f82af604a1b764bae559aaa64d3df8956feda3008c9b5",
+    "data/chunks.jsonl": "375e9b2db6f6f956bcdb435693e61033f839bce72566e37e0935ecc0782c96b8",
+    "data/CELEX_02024R1689-20260727_EN.html": "e7184c2b0a8037fb7e8ab8a98ab70832513579e841e520363bcca6a9ced0a2ea"
+  }
+}
