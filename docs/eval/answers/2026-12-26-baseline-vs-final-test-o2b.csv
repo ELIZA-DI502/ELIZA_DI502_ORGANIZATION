@@ -1,3 +1,0 @@
-system,answers,fully,partly,not,O2 (b) fully supported,"faithfulness (mean, answers with claims)",first review,blind second review
-E1 baseline,16,4,7,5,4/16 (25%),0.77 over 13,2026-12-26-e1-baseline-test-review-support.csv,"6 answers (A-04, A-10, B-08, C-01, C-10, D-11): pending -> provisional"
-Final (RC),16,4,10,2,4/16 (25%),0.71 over 15,2026-12-24-rc-test-review-support-first.csv,"6 answers (A-04, B-08, C-01, D-11, A-10, C-10): pending -> provisional"
