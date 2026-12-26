@@ -1,0 +1,9 @@
+,"val, seed 42","val, seed 7","val, seed 2026","test, seed 42","test, seed 7","test, seed 2026"
+questions,5,5,5,3,3,3
+gold date,2,2,2,1,1,1
+other date: a date other than the gold date (O2 (d)),1,1,1,1,1,1
+no date,2,2,2,1,1,1
+"no date, and the question expects an abstention",0,0,0,0,0,0
+O2 (d) target (at most 1),met,met,met,met,met,met
+answers from,"Sprint 3 final run (KAN-180), system 9a848d0","Sprint 3 final run (KAN-180), system 9a848d0","Sprint 3 final run (KAN-180), system 9a848d0","release candidate (KAN-78), system 2a39298","release candidate (KAN-78), system 2a39298","release candidate (KAN-78), system 2a39298"
+analysis code,08cb274,08cb274,08cb274,08cb274,08cb274,08cb274
