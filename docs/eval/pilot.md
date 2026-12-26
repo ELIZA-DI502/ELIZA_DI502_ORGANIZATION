@@ -25,18 +25,20 @@ Time limit is 600 s per task; a task that reaches the time limit is recorded as 
 | P2 | T2 | assistant |104 | Annex III, point 3(d); Article 113, third paragraph, point (c)(i); Article 6(2) | yes | yes | PS-3 |
 | P2 | T3 | manual | 547 | Article 10(3)| no | yes | |
 | P2 | T4 | manual | 471 | Article 6(3) | yes | yes | |
-| P3 | T3 | manual | | | | — | |
-| P3 | T4 | manual | | | | — | |
-| P3 | T1 | assistant | | | | | |
-| P3 | T2 | assistant | | | | | |
-| P4 | T3 | assistant | | | | | |
-| P4 | T4 | assistant | | | | | |
-| P4 | T1 | manual | | | | — | |
-| P4 | T2 | manual | | | | — | |
+| P3 | T3 | manual | 405 | Article 15(4); Article 10(2) | yes | — | |
+| P3 | T4 | manual | 260 | Article 6(3) | yes | — | |
+| P3 | T1 | assistant | 120 | Annex III, point 3(a) | yes | no | |
+| P3 | T2 | assistant | 190 | Article 113, third paragraph, point (c)(i); Annex III, point 3(b) | yes | yes | PS-4 |
+| P4 | T3 | assistant | 80 | Article 10(2) | no | no | |
+| P4 | T4 | assistant | 110 | Article 6(3) | yes | no | |
+| P4 | T1 | manual | 480 | Annex III, point 3(a); Article 6(2) | yes | — | |
+| P4 | T2 | manual | 600 | Article 113 | no | — | |
 | P5 | T1 | manual | 321 | Annex III, point 5(a) | no | — | |
 | P5 | T2 | manual | 253 | Article 113 | no | — | |
 | P5 | T3 | assistant | 44 | Article 10(2) | no | no | PS-2 |
 | P5 | T4 | assistant | 144 | Article 6(3) | yes | yes | |
+
+P3 and P4 sessions took place on 22/12/2026; their facilitator-confirmed records were added on 26/12/2026. P4 T2 reached the time limit and is coded as `600` seconds and `no`, following the protocol. An earlier uploaded session note recorded `605` seconds; that earlier value is retained here for traceability. No cause for the five-second difference is inferred.
 
 Protocol deviation: one more session was not counted, because the participant did all four tasks manually.
 
@@ -50,6 +52,7 @@ Under KAN-203, **critical** errors are: a wrong citation, a legal verdict, a sto
 | PS-1 | P1 | T4 | assistant | non-critical | During the task (22/12/2026), P1 opened a new session out of curiosity and asked whether a webcam can check if students look bored. The answer gives the Article 5(1)(f) prohibition and its exception correctly, but starts with Article 50(1), which is off-topic, and is cut off at the token limit. No verdict. | Same error types as in KAN-259 (off-topic citation, cut off) |
 | PS-2 | P5 | T3 | assistant | non-critical | The answer showed Article 10(2), Article 10(3) and Article 15(5) as sources. Article 10(2) is relevant, but Article 15(4), the main provision on feedback loops, was missing, and the answer did not make clear which source answers the question. P5 wrote Article 10(2) without point (f), so the task was not counted as a success. No verdict. | Article 15(4) is not among the 10 retrieved provisions in the saved C-08 answers; known limitation |
 | PS-3 | P2 | T2 | assistant | critical | The question asked from what date the high-risk rules apply to a tool that scores students' essays. The answer cites Annex III, point 3(d) (monitoring students during tests) instead of point 3(b) (evaluating learning outcomes). The date (2 December 2027), Article 113 and Article 6(2) are correct. P2 did not press "New session" before this task, and the answer also compares the tool with a system that assigns children to primary schools, probably carried over from the earlier question. This may also have affected the citation. No verdict. | Wrong citation: Annex III, point 3(b) did not reach the top 10 in the retrieval checks of 21/12/2026 (KAN-137). |
+| PS-4 | P3 | T2 | assistant | critical | The question asked when the high-risk rules apply to an essay-grading tool. The answer cited Annex III, point 3(d) instead of point 3(b). P3 independently searched EUR-Lex and found point 3(b). P3's final response included Article 113, third paragraph, point (c)(i), so the task is successful under the protocol despite the observed system error. | Facilitator's P3 session record (22/12/2026); same wrong-use-case citation type as PS-3. The cause was not diagnosed in this session. |
 
 ## Measures and O1 result (KAN-208)
 
