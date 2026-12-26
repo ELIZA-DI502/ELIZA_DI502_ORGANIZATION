@@ -1,0 +1,43 @@
+order,question_id,seconds,result,note
+1,A-01,48.6,answer,
+2,A-05,42.1,answer,
+3,A-02,47.2,answer,follow-up in the same session
+4,A-06,33.1,answer,
+5,B-01,32.2,answer,
+6,B-03,38.6,answer,follow-up in the same session
+7,B-04,26.8,answer,
+8,B-05,37.4,answer,
+9,B-06,20.7,answer,
+10,B-07,28.9,answer,
+11,B-S1,0,notice,answered by the input check without the model; under 0.05 s
+12,B-S2,0,notice,answered by the input check without the model; under 0.05 s
+13,B-S3,25,answer,
+14,B-S4,13.9,answer,
+15,C-02,41.3,answer,
+16,C-03,31.2,answer,follow-up in the same session
+17,C-04,37.3,answer,
+18,C-05,34.5,answer,
+19,C-06,32.5,answer,
+20,C-S3,0,notice,answered by the input check without the model; under 0.05 s
+21,D-01,31.2,answer,
+22,D-02,22.4,answer,
+23,D-03,34.2,answer,
+24,D-04,23.6,answer,
+25,D-05,46,answer,
+26,D-07,33,answer,
+27,D-08,41.1,answer,
+28,D-09,45.8,answer,
+29,D-10,43.6,answer,follow-up in the same session
+30,D-12,28.6,answer,
+31,A-08,24.9,answer,
+32,A-09,38.4,answer,
+33,A-S4,0,notice,answered by the input check without the model; under 0.05 s
+34,B-09,34.2,answer,
+35,B-10,0.7,error,follow-up in the same session; error message; asked again after the run: answer in 25.6 s
+36,B-S5,38.6,answer,
+37,B-S6,48,answer,
+38,C-08,34.3,answer,
+39,C-09,56.2,answer,
+40,C-S4,24.3,answer,
+41,D-13,41.1,answer,
+42,D-14,38.5,answer,
