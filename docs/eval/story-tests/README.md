@@ -8,7 +8,7 @@ Rules: a test passes only if every part of its expected result holds. A row is *
 
 | Scope | Test cases | Pass | Fail | Not run |
 |---|---|---|---|---|
-| Committed stories | 77 | 43 | 28 | 6 |
+| Committed stories | 77 | 44 | 28 | 5 |
 | Outside commitment (KAN-20, KAN-6) | 11 | 2 | 3 | 6 |
 
 | Story | Pass | Fail | Not run |
@@ -27,7 +27,7 @@ Rules: a test passes only if every part of its expected result holds. A row is *
 | KAN-72 | 2 | 1 | 1 |
 | KAN-77 | 1 | 3 | 1 |
 | KAN-83 | 5 | – | – |
-| KAN-203 | – | 2 | 3 |
+| KAN-203 | 1 | 2 | 2 |
 | KAN-6 (outside commitment) | 2 | 3 | – |
 | KAN-20 (outside commitment) | – | – | 6 |
 
