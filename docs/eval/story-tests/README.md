@@ -6,11 +6,11 @@ Rules: a test passes only if every part of its expected result holds. A row is *
 
 ## Results (27/12/2026)
 
-TC-72.4 and TC-77.5 were checked again on 27/12/2026, after the Sprint 4 technical summary was merged (`main` at `bb01280`).
+TC-72.4 and TC-77.5 were checked again on 27/12/2026, after the Sprint 4 technical summary was merged (`main` at `bb01280`); TC-77.5 was checked once more after the experiment card of the final run was merged (`main` at `1be1ced`).
 
 | Scope | Test cases | Pass | Fail | Not run |
 |---|---|---|---|---|
-| Committed stories | 77 | 45 | 29 | 3 |
+| Committed stories | 77 | 46 | 28 | 3 |
 | Outside commitment (KAN-20, KAN-6) | 11 | 2 | 3 | 6 |
 
 | Story | Pass | Fail | Not run |
@@ -27,7 +27,7 @@ TC-72.4 and TC-77.5 were checked again on 27/12/2026, after the Sprint 4 technic
 | KAN-26 | 5 | – | – |
 | KAN-65 | 5 | 2 | – |
 | KAN-72 | 3 | 1 | – |
-| KAN-77 | 1 | 4 | – |
+| KAN-77 | 2 | 3 | – |
 | KAN-83 | 5 | – | – |
 | KAN-203 | 1 | 2 | 2 |
 | KAN-6 (outside commitment) | 2 | 3 | – |
