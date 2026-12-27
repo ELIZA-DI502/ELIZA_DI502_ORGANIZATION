@@ -1,0 +1,9 @@
+,seed 42
+O2 (b) fully supported,4/16 (25%)
+target,at least 75%
+met,no
+fully / partly / not,4 / 10 / 2
+faithfulness (first review),0.71 over 15
+faithfulness (after the decisions),0.65 over 15
+blind second review,"6 answers (A-04, B-08, C-01, D-11, A-10, C-10): 6/6 same answer label"
+decisions applied,"A-03, A-07"
