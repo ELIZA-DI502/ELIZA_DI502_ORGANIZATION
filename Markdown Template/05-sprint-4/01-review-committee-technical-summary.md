@@ -110,7 +110,7 @@ The group is small, the sessions did not run on one shared computer, and three o
 
 <!-- From Sprint 3 on. Add one row for each story you have built. The tests themselves are in the story requirements. -->
 
-The story tests ran on the release candidate `2a39298` on 26/12/2026 ([results and evidence](../../docs/eval/story-tests/README.md), KAN-214). A case passes only when every expected item holds. State of 27/12/2026: 15 committed stories with 77 cases, **46 pass, 28 fail, 3 not run**. A story passes when all its cases pass.
+The story tests ran on the release candidate `2a39298` on 26/12/2026 ([results and evidence](../../docs/eval/story-tests/README.md), KAN-214). A case passes only when every expected item holds. State of 27/12/2026: 15 committed stories with 77 cases, **47 pass, 28 fail, 2 not run**. A story passes when all its cases pass.
 
 | Story | Result | Note |
 |---|---|---|
@@ -121,7 +121,7 @@ The story tests ran on the release candidate `2a39298` on 26/12/2026 ([results a
 | [KAN-8](https://yarengursoy.atlassian.net/browse/KAN-8) See the provisions that relate to my use case, with their references | fail | 3 of 7. TC-8.2 to TC-8.4: expected provisions are missing. G-8.3: some statements are not supported by the cited text |
 | [KAN-19](https://yarengursoy.atlassian.net/browse/KAN-19) Ask about my product in my own words | fail | 3 of 4. TC-19.2: Annex III, point 3(c) is not cited |
 | [KAN-21](https://yarengursoy.atlassian.net/browse/KAN-21) Use the assistant in my browser | pass | 5 of 5 |
-| [KAN-22](https://yarengursoy.atlassian.net/browse/KAN-22) Read the cited source text behind an answer | open | 3 of 4. TC-22.3 not run: EUR-Lex was not available on 26/12/2026 |
+| [KAN-22](https://yarengursoy.atlassian.net/browse/KAN-22) Read the cited source text behind an answer | pass | 4 of 4 |
 | [KAN-23](https://yarengursoy.atlassian.net/browse/KAN-23) Get a notice when the provisions do not answer my question | fail | 1 of 4. TC-23.1 to TC-23.3: the answer adds an explanation, or leaves out part of Article 14(4) |
 | [KAN-26](https://yarengursoy.atlassian.net/browse/KAN-26) Avoid sharing personal information when asking questions | pass | 5 of 5 |
 | [KAN-65](https://yarengursoy.atlassian.net/browse/KAN-65) Test the assistant on in-scope questions checked against the official text | fail | 5 of 7. TC-65.2, TC-65.4: gaps in the records of the question set v1 (gold sources of D-01 and D-05; 13 empty prompt cells) |
