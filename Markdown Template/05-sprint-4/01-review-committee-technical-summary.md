@@ -43,7 +43,7 @@ The metrics and targets of Sprint 3 are not changed ([Sprint 3 summary, section 
 
 **Evaluation set:** `docs/eval/eval-set-v2.csv`, `test` split: 28 questions, 16 of them in scope. They were not used for tuning, except that the 4 adversarial questions were seen while the rules of the input check were written (KAN-150). Mean ± std over seeds 42, 7 and 2026.
 
-| Metric | Target | [E1 Baseline](../12-experiment-cards/E1-baseline.md) (`c6c0c70`) | Release candidate (`2a39298`, `config/rag.yaml`) | Met |
+| Metric | Target | [E1 Baseline](../12-experiment-cards/E1-baseline.md) (`c6c0c70`) | [E5 Release candidate](../12-experiment-cards/E5-final-test-run.md) (`2a39298`, `config/rag.yaml`) | Met |
 |---|---|---|---|---|
 | W&B runs (seeds 42, 7, 2026) | — | [zrfd3z9d](https://forge.coreweave.com/wandb/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/zrfd3z9d), [k9z1r1py](https://forge.coreweave.com/wandb/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/k9z1r1py), [050sfnge](https://forge.coreweave.com/wandb/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/050sfnge) | [afspg5nr](https://forge.coreweave.com/wandb/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/afspg5nr), [enaonpnf](https://forge.coreweave.com/wandb/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/enaonpnf), [9u5g9mkp](https://forge.coreweave.com/wandb/gozdenur104-metu-middle-east-technical-university/eliza-rag/runs/9u5g9mkp) | — |
 | Expected provision cited, O2 (a) | ≥ 80% | **81.2% ± 0.0** (13/16) | 77.1% ± 3.6 (13/16, 12/16, 12/16) | on seed 42 only, **not on the mean** |
