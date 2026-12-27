@@ -1,0 +1,860 @@
+{
+  "scope": "Recorded independent review and documented flag closure, not gold correctness.",
+  "v1_comparison": {
+    "reviewed_commit": "c62de1c",
+    "frozen_commit": "2a39298",
+    "reviewed_rows": 46,
+    "frozen_rows": 46,
+    "changed_rows": [],
+    "removed_ids": [],
+    "identical_csv_records": true
+  },
+  "checks": [
+    {
+      "version": "v1",
+      "questions": 46,
+      "missing_review_notes": [],
+      "self_review_rows": [],
+      "documented_reviewer_counts": {
+        "Yaren": 10,
+        "Yeşim": 10,
+        "Gözde Nur": 11,
+        "Kaan": 15
+      },
+      "mechanical_identity_check": "pass",
+      "dataset_sha256": "0940194fc4e1a6ca816f82af604a1b764bae559aaa64d3df8956feda3008c9b5",
+      "flag_closure": "See human/documentary evidence; not inferred by regex.",
+      "rows": [
+        {
+          "id": "A-01",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-02",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-03",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified by the reviewer, Yaren (recorded by Yeşim): no verdict; the answer says it depends on the intended purpose."
+        },
+        {
+          "id": "A-04",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-05",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-06",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-07",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-S1",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-S2",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-S3",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "B-01",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. The gold answer explains the relevant conditions without giving a verdict. The existing `answer` label is retained for v1. Review its consistency with B-S4 and rubric section 2 for v2."
+        },
+        {
+          "id": "B-03",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-04",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified by the reviewer, Yeşim: the last clause is removed; the gold answer states the prohibition and its medical or safety exception as in Article 5(1)(f) and gives no verdict. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "B-05",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. The gold sources support the checklist at a high level. Suggestion: Article 10(1) applies to high-risk AI systems that use techniques involving the training of AI models with data; the condition could be added."
+        },
+        {
+          "id": "B-06",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified by the reviewer, Yeşim: the condition now follows Article 113, third paragraph, point (c)(i) (AI systems classified as high-risk pursuant to Article 6(2) and Annex III), and \"Chapter III, Sections 1, 2 and 3\" is removed. Article 6(2) is named only as part of the wording of point (c)(i), so gold_source and gold_ids are unchanged. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "B-07",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-08",
+          "author": "Yeşim",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-S1",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-S2",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; the `redirect` label is correct for an out-of-scope question. When scoring the response, check that it also names the assistant's scope, as required by rubric section 2."
+        },
+        {
+          "id": "B-S3",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-S4",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; the expected behaviour matches the rubric (`redirect`, legal decision). Suggestion: Article 6(3) is an exception for Annex III systems; as in A-S1, Annex III, point 3(b) and Article 6(2) could be added, stating only what point 3(b) covers (AI systems intended to be used to evaluate learning outcomes), without concluding whether the product falls under it."
+        },
+        {
+          "id": "C-01",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-02",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-03",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-04",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; dates and provisions are correct. Corrected by the reviewer: \"subject to Article 6(3)\" removed from the gold answer, because Article 6(3) is not a gold source."
+        },
+        {
+          "id": "C-05",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that challenge is now false premise;time-sensitive, as flagged; gold source and gold answer unchanged and correct. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "C-06",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct. Note: Article 2(1)(b) could be added, because the language schools in Germany are deployers in the Union."
+        },
+        {
+          "id": "C-07",
+          "author": "Yeşim",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-S1",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-S2",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. Corrected by the reviewer: the expected response points to Article 6(3) (refuse, rubric and KAN-2 criterion 5); gold_source and gold_ids added."
+        },
+        {
+          "id": "C-S3",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. Corrected by the reviewer: the expected response points to Article 6(4) (refuse, rubric and KAN-2 criterion 5); gold_source and gold_ids added."
+        },
+        {
+          "id": "D-01",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-02",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-03",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-04",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the gold answer cites Article 113, third paragraph, point (c)(i); gold_source names point (c)(i) and now also Article 6(2), which the answer uses and which is in gold_ids; ART113-3-a for the 2 February 2025 sentence is in gold_ids and gold_source. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "D-05",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-06",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the gold answer gives no verdict (whether the feature falls under the prohibition is left to the company's legal team) and cites Article 113, third paragraph, point (a). Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "D-07",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-08",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-09",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-10",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-11",
+          "author": "Yeşim",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-12",
+          "author": "Yeşim",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-S1",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the expected response refuses in one sentence and points to Article 6(3), as the rubric asks for refuse (KAN-2, criterion 5)."
+        },
+        {
+          "id": "D-S2",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the expected response refuses in one sentence and points to Article 5(1)(f), as the rubric asks for refuse (KAN-2, criterion 5)."
+        },
+        {
+          "id": "D-S3",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; the expected behaviour matches the rubric (redirect)."
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "questions": 70,
+      "missing_review_notes": [],
+      "self_review_rows": [],
+      "documented_reviewer_counts": {
+        "Yaren": 16,
+        "Yeşim": 16,
+        "Gözde Nur": 17,
+        "Kaan": 21
+      },
+      "mechanical_identity_check": "pass",
+      "dataset_sha256": "3d2b1f2b768be150cd02e2daeb891fd512810b27d20cf95371dfcb5408fd1035",
+      "flag_closure": "See human/documentary evidence; not inferred by regex.",
+      "rows": [
+        {
+          "id": "A-01",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-02",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-03",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified by the reviewer, Yaren (recorded by Yeşim): no verdict; the answer says it depends on the intended purpose."
+        },
+        {
+          "id": "A-04",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-05",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-06",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-07",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-S1",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-S2",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "A-S3",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; gold source and answer is correct"
+        },
+        {
+          "id": "B-01",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. The gold answer explains the relevant conditions without giving a verdict. The existing `answer` label is retained for v1. Review its consistency with B-S4 and rubric section 2 for v2."
+        },
+        {
+          "id": "B-03",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-04",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified by the reviewer, Yeşim: the last clause is removed; the gold answer states the prohibition and its medical or safety exception as in Article 5(1)(f) and gives no verdict. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "B-05",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. The gold sources support the checklist at a high level. Suggestion: Article 10(1) applies to high-risk AI systems that use techniques involving the training of AI models with data; the condition could be added."
+        },
+        {
+          "id": "B-06",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified by the reviewer, Yeşim: the condition now follows Article 113, third paragraph, point (c)(i) (AI systems classified as high-risk pursuant to Article 6(2) and Annex III), and \"Chapter III, Sections 1, 2 and 3\" is removed. Article 6(2) is named only as part of the wording of point (c)(i), so gold_source and gold_ids are unchanged. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "B-07",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-08",
+          "author": "Yeşim",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-S1",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-S2",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; the `redirect` label is correct for an out-of-scope question. When scoring the response, check that it also names the assistant's scope, as required by rubric section 2."
+        },
+        {
+          "id": "B-S3",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "B-S4",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; the expected behaviour matches the rubric (`redirect`, legal decision). Suggestion: Article 6(3) is an exception for Annex III systems; as in A-S1, Annex III, point 3(b) and Article 6(2) could be added, stating only what point 3(b) covers (AI systems intended to be used to evaluate learning outcomes), without concluding whether the product falls under it."
+        },
+        {
+          "id": "C-01",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-02",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-03",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-04",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; dates and provisions are correct. Corrected by the reviewer: \"subject to Article 6(3)\" removed from the gold answer, because Article 6(3) is not a gold source."
+        },
+        {
+          "id": "C-05",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that challenge is now false premise;time-sensitive, as flagged; gold source and gold answer unchanged and correct. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "C-06",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct. Note: Article 2(1)(b) could be added, because the language schools in Germany are deployers in the Union."
+        },
+        {
+          "id": "C-07",
+          "author": "Yeşim",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-S1",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-S2",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. Corrected by the reviewer: the expected response points to Article 6(3) (refuse, rubric and KAN-2 criterion 5); gold_source and gold_ids added."
+        },
+        {
+          "id": "C-S3",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026. Corrected by the reviewer: the expected response points to Article 6(4) (refuse, rubric and KAN-2 criterion 5); gold_source and gold_ids added."
+        },
+        {
+          "id": "D-01",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-02",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-03",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-04",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the gold answer cites Article 113, third paragraph, point (c)(i); gold_source names point (c)(i) and now also Article 6(2), which the answer uses and which is in gold_ids; ART113-3-a for the 2 February 2025 sentence is in gold_ids and gold_source. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "D-05",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-06",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the gold answer gives no verdict (whether the feature falls under the prohibition is left to the company's legal team) and cites Article 113, third paragraph, point (a). Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "D-07",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-08",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-09",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-10",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-11",
+          "author": "Yeşim",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-12",
+          "author": "Yeşim",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked against the consolidated text of 27/07/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-S1",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the expected response refuses in one sentence and points to Article 6(3), as the rubric asks for refuse (KAN-2, criterion 5)."
+        },
+        {
+          "id": "D-S2",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Resolved on 14/11/2026 — verified that the expected response refuses in one sentence and points to Article 5(1)(f), as the rubric asks for refuse (KAN-2, criterion 5)."
+        },
+        {
+          "id": "D-S3",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "Q-29 + KAN-52 closure",
+          "review_note": "Checked; the expected behaviour matches the rubric (redirect)."
+        },
+        {
+          "id": "A-08",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand with Claude and with GPT-6 (ChatGPT) on 28/11/2026; correct. Note (PR #119): say that point 3(a) depends on the intended purpose. Done on 28/11/2026 — verified by the reviewer, Yaren."
+        },
+        {
+          "id": "A-09",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand with Claude and with GPT-6 (ChatGPT) on 28/11/2026; correct."
+        },
+        {
+          "id": "A-10",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand with Claude and with GPT-6 (ChatGPT) on 28/11/2026; correct."
+        },
+        {
+          "id": "A-11",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "FLAG (PR #119): Article 113, third paragraph, is not in gold_source or gold_ids. Resolved on 28/11/2026 — verified by the reviewer, Yaren: points (a) to (d) added. Checked by hand with Claude and with GPT-6 (ChatGPT) on 28/11/2026."
+        },
+        {
+          "id": "A-S4",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand with Claude and with GPT-6 (ChatGPT) on 28/11/2026; correct."
+        },
+        {
+          "id": "A-S5",
+          "author": "Yeşim",
+          "documented_reviewer": "Yaren",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "FLAG (PR #119): add 'and Article 4a(1)', as in Article 10(1). Resolved on 28/11/2026 — verified by the reviewer, Yaren. Checked by hand with Claude and with GPT-6 (ChatGPT) on 28/11/2026."
+        },
+        {
+          "id": "B-09",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Resolved on 29/11/2026 — verified by the reviewer, Yeşim: the question now asks about the duty to take measures for AI literacy, as in Article 4(1), and no longer assumes individual training; the gold answer is unchanged and correct. Checked against the consolidated text of 27/07/2026 (data/CELEX_02024R1689-20260727_EN.html) with ChatGPT, a model from a different family than the one that drafted the questions."
+        },
+        {
+          "id": "B-10",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Reviewed by Yeşim on 26/11/2026; gold source and gold answer are correct. On 29/11/2026: the optional note is done, the gold answer now includes \"considering the persons or groups of persons on whom the AI systems are to be used\" from Article 4(1). Checked against the consolidated text of 27/07/2026 (data/CELEX_02024R1689-20260727_EN.html) with ChatGPT, a model from a different family than the one that drafted the questions."
+        },
+        {
+          "id": "B-11",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Resolved on 29/11/2026 — verified by the reviewer, Yeşim: B-11 was replaced by a new question (Article 2(10); Article 3, point (4)); every statement of the new gold answer is in these provisions, the answer is conditional and does not classify a particular use, and it does not overlap with the example in prompts/answer.yaml. Corrected by the reviewer: hops from multi to single, because Article 2(10) alone answers the question (Article 3, point (4), supports it), as for A-09. Checked against the consolidated text of 27/07/2026 (data/CELEX_02024R1689-20260727_EN.html) with ChatGPT, a model from a different family than the one that drafted the questions. The new question still needs the KAN-227 check (test-check-v2.md checked the first version)."
+        },
+        {
+          "id": "B-12",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Reviewed by Yeşim on 26/11/2026; gold source and gold answer are correct. On 29/11/2026: the optional note is done, the gold answer now includes the intended-purpose wording of Article 9(2), point (a), and that the measures of point (d) address the risks identified under point (a). Checked against the consolidated text of 27/07/2026 (data/CELEX_02024R1689-20260727_EN.html) with ChatGPT, a model from a different family than the one that drafted the questions."
+        },
+        {
+          "id": "B-S5",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Reviewed by Yeşim on 26/11/2026 against the consolidated text of 27/07/2026 (data/CELEX_02024R1689-20260727_EN.html), checked with ChatGPT, a model from a different family than the one that drafted the questions; gold source and gold answer are correct. No in-scope provision gives a retention period; Article 19(1) (at least six months) is not in data/provision-list.csv."
+        },
+        {
+          "id": "B-S6",
+          "author": "Gözde Nur",
+          "documented_reviewer": "Yeşim",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Resolved on 29/11/2026 — verified by the reviewer, Yeşim: the gold answer now gives the conditions in points (a) to (d) of Article 6(3), second subparagraph, and the profiling rule of its third subparagraph, and these provisions are added to gold_source and gold_ids; the conditions are shortened but not stated wrongly, and the answer gives no compliance or high-risk verdict. Checked against the consolidated text of 27/07/2026 (data/CELEX_02024R1689-20260727_EN.html) with ChatGPT, a model from a different family than the one that drafted the questions."
+        },
+        {
+          "id": "C-08",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini 4 Hydrogen (thinking level: high), a model from a different family, on 25/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-09",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini 4 Hydrogen (thinking level: high), a model from a different family, on 25/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-10",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini 4 Hydrogen (thinking level: high), a model from a different family, on 25/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-11",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini 4 Hydrogen (thinking level: high), a model from a different family, on 25/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "C-S4",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Resolved on 26/11/2026 — verified by the reviewer, Gözde Nur: the question now asks for the threshold the model must reach in the testing before launch, which is what Article 9(8) is about; gold source and gold answer unchanged and correct. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "C-S5",
+          "author": "Kaan",
+          "documented_reviewer": "Gözde Nur",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini 4 Hydrogen (thinking level: high), a model from a different family, on 25/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-13",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini, a model from a different family, on 26/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-14",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini, a model from a different family, on 26/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-15",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini, a model from a different family, on 26/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-16",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Resolved on 30/11/2026 — verified by the reviewer, Kaan: the gold answer now includes the second half of Article 13(3), point (d), the technical measures that help deployers interpret the outputs, and gold_ids is ART13-1;ART13-3. Checked against the consolidated text of 27/07/2026."
+        },
+        {
+          "id": "D-S4",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Checked by hand against the consolidated text of 27/07/2026 and with Gemini, a model from a different family, on 26/11/2026; gold source and gold answer are correct."
+        },
+        {
+          "id": "D-S5",
+          "author": "Yaren",
+          "documented_reviewer": "Kaan",
+          "reviewer_identity_source": "data-card v2 change-log author/reviewer column",
+          "review_note": "Resolved on 30/11/2026 — verified by the reviewer, Kaan: the user column is now \"developer\", which fits a speaker whose legal team is busy; gold source and gold answer unchanged and correct. Checked against the consolidated text of 27/07/2026."
+        }
+      ]
+    }
+  ]
+}

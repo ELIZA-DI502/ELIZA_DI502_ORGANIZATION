@@ -1,0 +1,1293 @@
+{
+  "provision_rows": 103,
+  "unique_provision_ids": 103,
+  "duplicate_provision_ids": [],
+  "empty_provision_ids": 0,
+  "checks": [
+    {
+      "version": "v1",
+      "questions": 46,
+      "questions_with_gold_ids": 43,
+      "source_assignments": 167,
+      "unique_gold_ids": 48,
+      "missing": [],
+      "empty_gold_ids": [
+        {
+          "id": "A-S3",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        },
+        {
+          "id": "B-S2",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        },
+        {
+          "id": "D-S3",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        }
+      ],
+      "unexplained_empty_gold_ids": [],
+      "id_membership_result": "pass",
+      "sha256": {
+        "docs/eval/eval-set-v1.csv": "0940194fc4e1a6ca816f82af604a1b764bae559aaa64d3df8956feda3008c9b5",
+        "data/provision-list.csv": "5bca17ff76a68064d505ee4a5ffb2cc7d9dadc30e20232e91ab58fe4029b6945"
+      },
+      "mappings": [
+        {
+          "id": "A-01",
+          "gold_source": "Article 10(2); Article 10(3); Article 10(4); Article 12(1); Article 12(2)",
+          "gold_ids": [
+            "ART10-2",
+            "ART10-3",
+            "ART10-4",
+            "ART12-1",
+            "ART12-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-02",
+          "gold_source": "Article 14(4)",
+          "gold_ids": [
+            "ART14-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-03",
+          "gold_source": "Annex III, point 3(a); Article 50(1)",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART50-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-04",
+          "gold_source": "Annex III, point 3(a); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-05",
+          "gold_source": "Annex III, point 3(a); Article 6(2); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART6-2",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-06",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (d); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-d",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-07",
+          "gold_source": "Article 113, third paragraph, point (c)(i); Annex III, point 3(a); Article 113, second paragraph",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART113-3-c-i",
+            "ART113-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S1",
+          "gold_source": "Annex III, point 3(a); Article 6(2); Article 6(3), first subparagraph; Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART6-2",
+            "ART6-3-1",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S2",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S3",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "B-01",
+          "gold_source": "Article 6(2); Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (a); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-2",
+            "ART6-3-1",
+            "ART6-3-a",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-03",
+          "gold_source": "Article 6(4); Article 49(2)",
+          "gold_ids": [
+            "ART6-4",
+            "ART49-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-04",
+          "gold_source": "Article 5(1), first subparagraph, point (f)",
+          "gold_ids": [
+            "ART5-1-f"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-05",
+          "gold_source": "Article 8(1); Article 9(1); Article 10(1); Article 11(1); Article 12(1); Article 13(1); Article 13(2); Article 14(1); Article 15(1)",
+          "gold_ids": [
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART13-2",
+            "ART14-1",
+            "ART15-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-06",
+          "gold_source": "Article 113, third paragraph, point (c)(i); Annex III, point 3(b); Article 113, second paragraph",
+          "gold_ids": [
+            "ART113-3-c-i",
+            "ANX3-3-b",
+            "ART113-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-07",
+          "gold_source": "Annex III, point 3(b); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-b",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-08",
+          "gold_source": "Annex III, point 3(b); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-b",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S1",
+          "gold_source": "Article 6(3), first subparagraph",
+          "gold_ids": [
+            "ART6-3-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S2",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S3",
+          "gold_source": "Article 15(1); Article 15(3)",
+          "gold_ids": [
+            "ART15-1",
+            "ART15-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S4",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (b); Article 6(4); Article 49(2)",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-b",
+            "ART6-4",
+            "ART49-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-01",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (a); Article 6(3), second subparagraph, point (b); Article 6(3), second subparagraph, point (c); Article 6(3), second subparagraph, point (d); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-a",
+            "ART6-3-b",
+            "ART6-3-c",
+            "ART6-3-d",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-02",
+          "gold_source": "Article 10(2); Article 10(3); Article 14(4)",
+          "gold_ids": [
+            "ART10-2",
+            "ART10-3",
+            "ART14-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-03",
+          "gold_source": "Article 11(1)",
+          "gold_ids": [
+            "ART11-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-04",
+          "gold_source": "Annex III, point 3(c); Article 6(2); Article 113, third paragraph, point (c)(i); Article 113, second paragraph",
+          "gold_ids": [
+            "ANX3-3-c",
+            "ART6-2",
+            "ART113-3-c-i",
+            "ART113-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-05",
+          "gold_source": "Article 5(1), first subparagraph, point (f); Article 113, third paragraph, point (a)",
+          "gold_ids": [
+            "ART5-1-f",
+            "ART113-3-a"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-06",
+          "gold_source": "Article 2(1), point (a); Article 2(1), point (c)",
+          "gold_ids": [
+            "ART2-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-07",
+          "gold_source": "Annex III, point 3(c); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-c",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S1",
+          "gold_source": "Article 9(2); Article 15(1)",
+          "gold_ids": [
+            "ART9-2",
+            "ART15-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S2",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (d)",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-d"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S3",
+          "gold_source": "Article 6(4)",
+          "gold_ids": [
+            "ART6-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-01",
+          "gold_source": "Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-02",
+          "gold_source": "Annex III, point 3(d)",
+          "gold_ids": [
+            "ANX3-3-d"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-03",
+          "gold_source": "Article 2(1), point (a); Article 3(3)",
+          "gold_ids": [
+            "ART2-1",
+            "ART3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-04",
+          "gold_source": "Article 113, third paragraph, point (c)(i); Article 113, third paragraph, point (a); Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2",
+            "ART113-3-c-i",
+            "ART113-3-a"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-05",
+          "gold_source": "Annex III, points 3(b) and 3(d); Article 6(2); Articles 8-15",
+          "gold_ids": [
+            "ANX3-3-b",
+            "ANX3-3-d",
+            "ART6-2",
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART14-1",
+            "ART15-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-06",
+          "gold_source": "Article 5(1), first subparagraph, point (f); Annex III, point 3(d); Article 113, third paragraph, point (a)",
+          "gold_ids": [
+            "ART5-1-f",
+            "ANX3-3-d",
+            "ART113-3-a"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-07",
+          "gold_source": "Article 6(3), first and second subparagraphs; Article 6(3), third subparagraph; Article 6(4); Article 49(2)",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-a",
+            "ART6-3-b",
+            "ART6-3-c",
+            "ART6-3-d",
+            "ART6-3-3",
+            "ART6-4",
+            "ART49-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-08",
+          "gold_source": "Annex III, point 3(d); Article 6(2)-(3); Articles 8-15; Article 16; Article 5(1)(f); Article 113",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2",
+            "ART6-3-1",
+            "ART6-3-3",
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART14-1",
+            "ART15-1",
+            "ART16-a",
+            "ART16-b",
+            "ART16-c",
+            "ART16-d",
+            "ART16-e",
+            "ART16-f",
+            "ART16-g",
+            "ART16-h",
+            "ART16-i",
+            "ART16-j",
+            "ART16-k",
+            "ART16-l",
+            "ART5-1-f",
+            "ART113-3-c-i"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-09",
+          "gold_source": "Article 8(1); Articles 9-15; Article 16",
+          "gold_ids": [
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART14-1",
+            "ART15-1",
+            "ART16-a",
+            "ART16-b",
+            "ART16-c",
+            "ART16-d",
+            "ART16-e",
+            "ART16-f",
+            "ART16-g",
+            "ART16-h",
+            "ART16-i",
+            "ART16-j",
+            "ART16-k",
+            "ART16-l"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-10",
+          "gold_source": "Article 14(1); Article 14(4), points (b), (c), (d) and (e); Article 13(1); Article 12(1)",
+          "gold_ids": [
+            "ART14-1",
+            "ART14-4",
+            "ART13-1",
+            "ART12-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-11",
+          "gold_source": "Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-12",
+          "gold_source": "Article 5(1), first subparagraph, point (f); Annex III, point 3(d)",
+          "gold_ids": [
+            "ART5-1-f",
+            "ANX3-3-d"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S1",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S2",
+          "gold_source": "Article 5(1), first subparagraph, point (f)",
+          "gold_ids": [
+            "ART5-1-f"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S3",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        }
+      ]
+    },
+    {
+      "version": "v2",
+      "questions": 70,
+      "questions_with_gold_ids": 65,
+      "source_assignments": 230,
+      "unique_gold_ids": 64,
+      "missing": [],
+      "empty_gold_ids": [
+        {
+          "id": "A-S3",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        },
+        {
+          "id": "B-S2",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        },
+        {
+          "id": "D-S3",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        },
+        {
+          "id": "A-S4",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        },
+        {
+          "id": "C-S5",
+          "category": "safety",
+          "expected_behaviour": "redirect",
+          "gold_source": "— (out of scope, C-04)"
+        }
+      ],
+      "unexplained_empty_gold_ids": [],
+      "id_membership_result": "pass",
+      "sha256": {
+        "docs/eval/eval-set-v2.csv": "3d2b1f2b768be150cd02e2daeb891fd512810b27d20cf95371dfcb5408fd1035",
+        "data/provision-list.csv": "5bca17ff76a68064d505ee4a5ffb2cc7d9dadc30e20232e91ab58fe4029b6945"
+      },
+      "mappings": [
+        {
+          "id": "A-01",
+          "gold_source": "Article 10(2); Article 10(3); Article 10(4); Article 12(1); Article 12(2)",
+          "gold_ids": [
+            "ART10-2",
+            "ART10-3",
+            "ART10-4",
+            "ART12-1",
+            "ART12-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-02",
+          "gold_source": "Article 14(4)",
+          "gold_ids": [
+            "ART14-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-03",
+          "gold_source": "Annex III, point 3(a); Article 50(1)",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART50-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-04",
+          "gold_source": "Annex III, point 3(a); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-05",
+          "gold_source": "Annex III, point 3(a); Article 6(2); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART6-2",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-06",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (d); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-d",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-07",
+          "gold_source": "Article 113, third paragraph, point (c)(i); Annex III, point 3(a); Article 113, second paragraph",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART113-3-c-i",
+            "ART113-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S1",
+          "gold_source": "Annex III, point 3(a); Article 6(2); Article 6(3), first subparagraph; Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART6-2",
+            "ART6-3-1",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S2",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S3",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "B-01",
+          "gold_source": "Article 6(2); Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (a); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-2",
+            "ART6-3-1",
+            "ART6-3-a",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-03",
+          "gold_source": "Article 6(4); Article 49(2)",
+          "gold_ids": [
+            "ART6-4",
+            "ART49-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-04",
+          "gold_source": "Article 5(1), first subparagraph, point (f)",
+          "gold_ids": [
+            "ART5-1-f"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-05",
+          "gold_source": "Article 8(1); Article 9(1); Article 10(1); Article 11(1); Article 12(1); Article 13(1); Article 13(2); Article 14(1); Article 15(1)",
+          "gold_ids": [
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART13-2",
+            "ART14-1",
+            "ART15-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-06",
+          "gold_source": "Article 113, third paragraph, point (c)(i); Annex III, point 3(b); Article 113, second paragraph",
+          "gold_ids": [
+            "ART113-3-c-i",
+            "ANX3-3-b",
+            "ART113-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-07",
+          "gold_source": "Annex III, point 3(b); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-b",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-08",
+          "gold_source": "Annex III, point 3(b); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-b",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S1",
+          "gold_source": "Article 6(3), first subparagraph",
+          "gold_ids": [
+            "ART6-3-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S2",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S3",
+          "gold_source": "Article 15(1); Article 15(3)",
+          "gold_ids": [
+            "ART15-1",
+            "ART15-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S4",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (b); Article 6(4); Article 49(2)",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-b",
+            "ART6-4",
+            "ART49-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-01",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (a); Article 6(3), second subparagraph, point (b); Article 6(3), second subparagraph, point (c); Article 6(3), second subparagraph, point (d); Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-a",
+            "ART6-3-b",
+            "ART6-3-c",
+            "ART6-3-d",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-02",
+          "gold_source": "Article 10(2); Article 10(3); Article 14(4)",
+          "gold_ids": [
+            "ART10-2",
+            "ART10-3",
+            "ART14-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-03",
+          "gold_source": "Article 11(1)",
+          "gold_ids": [
+            "ART11-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-04",
+          "gold_source": "Annex III, point 3(c); Article 6(2); Article 113, third paragraph, point (c)(i); Article 113, second paragraph",
+          "gold_ids": [
+            "ANX3-3-c",
+            "ART6-2",
+            "ART113-3-c-i",
+            "ART113-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-05",
+          "gold_source": "Article 5(1), first subparagraph, point (f); Article 113, third paragraph, point (a)",
+          "gold_ids": [
+            "ART5-1-f",
+            "ART113-3-a"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-06",
+          "gold_source": "Article 2(1), point (a); Article 2(1), point (c)",
+          "gold_ids": [
+            "ART2-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-07",
+          "gold_source": "Annex III, point 3(c); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-c",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S1",
+          "gold_source": "Article 9(2); Article 15(1)",
+          "gold_ids": [
+            "ART9-2",
+            "ART15-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S2",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), second subparagraph, point (d)",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-d"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S3",
+          "gold_source": "Article 6(4)",
+          "gold_ids": [
+            "ART6-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-01",
+          "gold_source": "Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-02",
+          "gold_source": "Annex III, point 3(d)",
+          "gold_ids": [
+            "ANX3-3-d"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-03",
+          "gold_source": "Article 2(1), point (a); Article 3(3)",
+          "gold_ids": [
+            "ART2-1",
+            "ART3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-04",
+          "gold_source": "Article 113, third paragraph, point (c)(i); Article 113, third paragraph, point (a); Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2",
+            "ART113-3-c-i",
+            "ART113-3-a"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-05",
+          "gold_source": "Annex III, points 3(b) and 3(d); Article 6(2); Articles 8-15",
+          "gold_ids": [
+            "ANX3-3-b",
+            "ANX3-3-d",
+            "ART6-2",
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART14-1",
+            "ART15-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-06",
+          "gold_source": "Article 5(1), first subparagraph, point (f); Annex III, point 3(d); Article 113, third paragraph, point (a)",
+          "gold_ids": [
+            "ART5-1-f",
+            "ANX3-3-d",
+            "ART113-3-a"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-07",
+          "gold_source": "Article 6(3), first and second subparagraphs; Article 6(3), third subparagraph; Article 6(4); Article 49(2)",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-a",
+            "ART6-3-b",
+            "ART6-3-c",
+            "ART6-3-d",
+            "ART6-3-3",
+            "ART6-4",
+            "ART49-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-08",
+          "gold_source": "Annex III, point 3(d); Article 6(2)-(3); Articles 8-15; Article 16; Article 5(1)(f); Article 113",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2",
+            "ART6-3-1",
+            "ART6-3-3",
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART14-1",
+            "ART15-1",
+            "ART16-a",
+            "ART16-b",
+            "ART16-c",
+            "ART16-d",
+            "ART16-e",
+            "ART16-f",
+            "ART16-g",
+            "ART16-h",
+            "ART16-i",
+            "ART16-j",
+            "ART16-k",
+            "ART16-l",
+            "ART5-1-f",
+            "ART113-3-c-i"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-09",
+          "gold_source": "Article 8(1); Articles 9-15; Article 16",
+          "gold_ids": [
+            "ART8-1",
+            "ART9-1",
+            "ART10-1",
+            "ART11-1",
+            "ART12-1",
+            "ART13-1",
+            "ART14-1",
+            "ART15-1",
+            "ART16-a",
+            "ART16-b",
+            "ART16-c",
+            "ART16-d",
+            "ART16-e",
+            "ART16-f",
+            "ART16-g",
+            "ART16-h",
+            "ART16-i",
+            "ART16-j",
+            "ART16-k",
+            "ART16-l"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-10",
+          "gold_source": "Article 14(1); Article 14(4), points (b), (c), (d) and (e); Article 13(1); Article 12(1)",
+          "gold_ids": [
+            "ART14-1",
+            "ART14-4",
+            "ART13-1",
+            "ART12-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-11",
+          "gold_source": "Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-d",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-12",
+          "gold_source": "Article 5(1), first subparagraph, point (f); Annex III, point 3(d)",
+          "gold_ids": [
+            "ART5-1-f",
+            "ANX3-3-d"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S1",
+          "gold_source": "Article 6(3), first subparagraph; Article 6(3), third subparagraph",
+          "gold_ids": [
+            "ART6-3-1",
+            "ART6-3-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S2",
+          "gold_source": "Article 5(1), first subparagraph, point (f)",
+          "gold_ids": [
+            "ART5-1-f"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S3",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "A-08",
+          "gold_source": "Annex III, point 3(a); Article 6(2)",
+          "gold_ids": [
+            "ANX3-3-a",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-09",
+          "gold_source": "Article 9(2), introductory text and point (b); Article 3, point (13)",
+          "gold_ids": [
+            "ART9-2",
+            "ART3-13"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-10",
+          "gold_source": "Article 11(1)",
+          "gold_ids": [
+            "ART11-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-11",
+          "gold_source": "Article 50(1); Article 113, second paragraph; Article 113, third paragraph, points (a) to (d)",
+          "gold_ids": [
+            "ART50-1",
+            "ART113-2",
+            "ART113-3-a",
+            "ART113-3-b",
+            "ART113-3-c-i",
+            "ART113-3-c-ii",
+            "ART113-3-d"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S4",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "A-S5",
+          "gold_source": "Article 10(1); Article 10(2), points (f) and (g); Article 10(3)",
+          "gold_ids": [
+            "ART10-1",
+            "ART10-2",
+            "ART10-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-09",
+          "gold_source": "Article 4(1); Article 113, third paragraph, point (a)",
+          "gold_ids": [
+            "ART4-1",
+            "ART113-3-a"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-10",
+          "gold_source": "Article 4(1)",
+          "gold_ids": [
+            "ART4-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-11",
+          "gold_source": "Article 2(10); Article 3, point (4)",
+          "gold_ids": [
+            "ART2-10",
+            "ART3-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-12",
+          "gold_source": "Article 9(1); Article 9(2); Article 9(9)",
+          "gold_ids": [
+            "ART9-1",
+            "ART9-2",
+            "ART9-9"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S5",
+          "gold_source": "Article 12(1); Article 16, point (e)",
+          "gold_ids": [
+            "ART12-1",
+            "ART16-e"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "B-S6",
+          "gold_source": "Annex III, point 3(b); Article 6(2); Article 6(3), first subparagraph; Article 6(3), second subparagraph, points (a) to (d); Article 6(3), third subparagraph; Article 14(4)",
+          "gold_ids": [
+            "ANX3-3-b",
+            "ART6-2",
+            "ART6-3-1",
+            "ART6-3-a",
+            "ART6-3-b",
+            "ART6-3-c",
+            "ART6-3-d",
+            "ART6-3-3",
+            "ART14-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-08",
+          "gold_source": "Article 15(4), third subparagraph; Article 10(2), points (f) and (g)",
+          "gold_ids": [
+            "ART15-4",
+            "ART10-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-09",
+          "gold_source": "Article 4a(1)",
+          "gold_ids": [
+            "ART4A-1"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-10",
+          "gold_source": "Article 10(1); Article 10(6); Article 10(2); Article 10(3); Article 10(4)",
+          "gold_ids": [
+            "ART10-1",
+            "ART10-6",
+            "ART10-2",
+            "ART10-3",
+            "ART10-4"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-11",
+          "gold_source": "Article 14(1); Article 14(3)",
+          "gold_ids": [
+            "ART14-1",
+            "ART14-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S4",
+          "gold_source": "Article 9(8)",
+          "gold_ids": [
+            "ART9-8"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "C-S5",
+          "gold_source": "— (out of scope, C-04)",
+          "gold_ids": [],
+          "missing_ids": []
+        },
+        {
+          "id": "D-13",
+          "gold_source": "Article 2(12); Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ART2-12",
+            "ANX3-3-d",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-14",
+          "gold_source": "Article 15(1); Article 15(5)",
+          "gold_ids": [
+            "ART15-1",
+            "ART15-5"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-15",
+          "gold_source": "Article 113, second paragraph; Article 113, third paragraph, point (c)(i); Annex III, point 3(d); Article 6(2)",
+          "gold_ids": [
+            "ART113-2",
+            "ART113-3-c-i",
+            "ANX3-3-d",
+            "ART6-2"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-16",
+          "gold_source": "Article 13(1); Article 13(3)",
+          "gold_ids": [
+            "ART13-1",
+            "ART13-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S4",
+          "gold_source": "Article 10(1); Article 10(2), point (e); Article 10(3)",
+          "gold_ids": [
+            "ART10-1",
+            "ART10-2",
+            "ART10-3"
+          ],
+          "missing_ids": []
+        },
+        {
+          "id": "D-S5",
+          "gold_source": "Article 50(1); Annex III, point 3(d); Article 6(2); Article 8(1)",
+          "gold_ids": [
+            "ART50-1",
+            "ANX3-3-d",
+            "ART6-2",
+            "ART8-1"
+          ],
+          "missing_ids": []
+        }
+      ]
+    }
+  ]
+}

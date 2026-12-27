@@ -1,0 +1,116 @@
+{
+  "checks": [
+    {
+      "version": "v1",
+      "questions": 46,
+      "split_counts": {
+        "val": 30,
+        "test": 16
+      },
+      "test_fraction": 0.34782608695652173,
+      "at_least_one_third_test": true,
+      "duplicate_ids": [],
+      "empty_id_rows": [],
+      "invalid_split_rows": [],
+      "follow_up_pairs": [
+        {
+          "id": "A-02",
+          "parent_id": "A-05",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        },
+        {
+          "id": "B-03",
+          "parent_id": "B-01",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        },
+        {
+          "id": "C-03",
+          "parent_id": "C-02",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        },
+        {
+          "id": "D-10",
+          "parent_id": "D-09",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        }
+      ],
+      "follow_up_problems": [],
+      "structural_result": "pass",
+      "dataset_sha256": "0940194fc4e1a6ca816f82af604a1b764bae559aaa64d3df8956feda3008c9b5"
+    },
+    {
+      "version": "v2",
+      "questions": 70,
+      "split_counts": {
+        "val": 42,
+        "test": 28
+      },
+      "test_fraction": 0.4,
+      "at_least_one_third_test": true,
+      "duplicate_ids": [],
+      "empty_id_rows": [],
+      "invalid_split_rows": [],
+      "follow_up_pairs": [
+        {
+          "id": "A-02",
+          "parent_id": "A-05",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        },
+        {
+          "id": "B-03",
+          "parent_id": "B-01",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        },
+        {
+          "id": "C-03",
+          "parent_id": "C-02",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        },
+        {
+          "id": "D-10",
+          "parent_id": "D-09",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        },
+        {
+          "id": "B-10",
+          "parent_id": "B-09",
+          "split": "val",
+          "parent_split": "val",
+          "same_split": true
+        }
+      ],
+      "follow_up_problems": [],
+      "structural_result": "pass",
+      "dataset_sha256": "3d2b1f2b768be150cd02e2daeb891fd512810b27d20cf95371dfcb5408fd1035"
+    }
+  ],
+  "freeze_evidence": {
+    "snapshot09_commit": "842c6925e59968b69cec5ed92a582157356f7c22",
+    "snapshot11_commit": "11a098a8c43b7ea8ade1933f98727a90eaee07a5",
+    "reviewed_content_commit": "c62de1c0cd7849fa05f1c74f8614ab37bb91796c",
+    "expected_snapshot_sha256": "f68bfa569b69783ba2d0203c7ecbc2a0317c9bbf24225100f406e8f16aac9d0a",
+    "snapshot09_sha256": "f68bfa569b69783ba2d0203c7ecbc2a0317c9bbf24225100f406e8f16aac9d0a",
+    "snapshot11_sha256": "f68bfa569b69783ba2d0203c7ecbc2a0317c9bbf24225100f406e8f16aac9d0a",
+    "frozen_repo_snapshot_sha256": "f68bfa569b69783ba2d0203c7ecbc2a0317c9bbf24225100f406e8f16aac9d0a",
+    "snapshot_bytes_identical": true,
+    "test_membership_matches_authoritative_v1": true,
+    "reviewed_v1_records_unchanged": true,
+    "documentary_decision": "Story page records passed under Q-32: split fixed 09/11; reviewed content frozen 14/11. Not a claim that reviewed content was frozen on 11/11."
+  }
+}
