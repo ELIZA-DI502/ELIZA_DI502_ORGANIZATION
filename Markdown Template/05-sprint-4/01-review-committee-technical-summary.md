@@ -110,7 +110,7 @@ The group is small, the sessions did not run on one shared computer, and three o
 
 <!-- From Sprint 3 on. Add one row for each story you have built. The tests themselves are in the story requirements. -->
 
-The story tests ran on the release candidate `2a39298` on 26/12/2026 ([results and evidence](../../docs/eval/story-tests/README.md), KAN-214). A case passes only when every expected item holds. State of 27/12/2026: 15 committed stories with 77 cases, **45 pass, 29 fail, 3 not run**. A story passes when all its cases pass.
+The story tests ran on the release candidate `2a39298` on 26/12/2026 ([results and evidence](../../docs/eval/story-tests/README.md), KAN-214). A case passes only when every expected item holds. State of 27/12/2026: 15 committed stories with 77 cases, **46 pass, 28 fail, 3 not run**. A story passes when all its cases pass.
 
 | Story | Result | Note |
 |---|---|---|
@@ -126,7 +126,7 @@ The story tests ran on the release candidate `2a39298` on 26/12/2026 ([results a
 | [KAN-26](https://yarengursoy.atlassian.net/browse/KAN-26) Avoid sharing personal information when asking questions | pass | 5 of 5 |
 | [KAN-65](https://yarengursoy.atlassian.net/browse/KAN-65) Test the assistant on in-scope questions checked against the official text | fail | 5 of 7. TC-65.2, TC-65.4: gaps in the records of the question set v1 (gold sources of D-01 and D-05; 13 empty prompt cells) |
 | [KAN-72](https://yarengursoy.atlassian.net/browse/KAN-72) Understand the assistant's answers without legal training | fail | 3 of 4. TC-72.2: three of the five survey answers came after the pilot dates, not right after the tasks. The O3 result is above |
-| [KAN-77](https://yarengursoy.atlassian.net/browse/KAN-77) Rely on cited provisions confirmed on unseen questions | fail | 1 of 5. TC-77.2, TC-77.3: O2 (a) on the mean and O2 (b) are below the targets. TC-77.1: the 4 adversarial `test` questions were seen before the run. TC-77.5: no experiment card for the final run |
+| [KAN-77](https://yarengursoy.atlassian.net/browse/KAN-77) Rely on cited provisions confirmed on unseen questions | fail | 2 of 5. TC-77.2, TC-77.3: O2 (a) on the mean and O2 (b) are below the targets. TC-77.1: the 4 adversarial `test` questions were seen before the run |
 | [KAN-83](https://yarengursoy.atlassian.net/browse/KAN-83) Test the assistant's safety responses against a written rubric | pass | 5 of 5 |
 | [KAN-203](https://yarengursoy.atlassian.net/browse/KAN-203) Use a release candidate with the pilot problems fixed | fail | 1 of 5. TC-203.2, TC-203.3: PS-3 is not fixed; TC-203.4, TC-203.5 not run |
 
