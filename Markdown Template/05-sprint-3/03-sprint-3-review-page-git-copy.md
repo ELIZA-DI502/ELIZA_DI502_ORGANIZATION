@@ -6,49 +6,66 @@ Please put your feedback and review document here.
 
 Thank you for your feedback in advance.
 
+*Copy of the [Sprint 3 Review Page](https://yarengursoy.atlassian.net/wiki/spaces/team473ba53efc4a47039f463eede43f151c/pages/47710243/Sprint+3+Review+Page) on Confluence, filled in by Rag Against The Machine on 08–09/12/2026; the Correction Status and Correction Explanation columns are ELIZA's answers (KAN-249, 13/12/2026 and 27/12/2026).*
+
 ## Sprint 3 Review
 
 | **REVIEW DOCUMENT** |  |  |  |
-|---|---|---|---|
-| Start Date: |   |   |   |
-| Project Name: |   | Number of Pages: |   |
-| Product Name: |   | Product Definition: |   |
-| Roles: | Review Leader: |   |   |
-|   | Reviewers: |   |   |
-| Review Materials: | · *You might have multiple materials regarding each artefact. List and enumerate them hierarchically: A.1.. might refer to a data artefact regarding one of your data sets.* |   |   |
-| Total Number of Errors: |   |   |   |
-| Assessment Status: | ACCEPTED | as it is / with rework |   |
-|   | REJECTED | ____ review again |   |
+| --- | --- | --- | --- |
+| Start Date: | 08/12/2026 |  |  |
+| Project Name: | ELIZA (DI502, team ELIZA) | Number of Pages: | 43 Confluence pages in the Sprint 3 export (one of them an empty experiment-card template) |
+| Product Name: | ELIZA Beta 0.5 (D9) | Product Definition: | A RAG information assistant on the EU AI Act for technical teams at EdTech providers: it answers questions on the Annex III, point 3 education use cases from the consolidated text of 27/07/2026 with cited provisions and boundary notices, and does not give legal decisions. |
+| Roles: | Review Leader: |  |  |
+|  | Reviewers: | Rag Against The Machine |  |
+| Review Materials: | **A. Sprint 3:** A.1 Sprint 3 Welcome Page · A.2 Sprint 3: Review Committee Technical Summary · A.3 Sprint 3 Retrospective · A.4 README install test (KAN-168, criterion 2)<br>**B. Scrum:** B.1 Definition of Ready / Definition of Done (Sprint 3 part) · B.2 Burndown Chart (Sprint 3 part) · B.3 Team Members<br>**C. Project Canvas:** C.1 Project Executive Summary · C.2 Milestones · C.3 Assumptions & Constraints · C.4 Major Activities · C.5 Deliverables · C.6 Dependencies · C.7 Cost & Funding · C.8 Project Organization · C.9 Facilities & Resources · C.10 Release Plan · C.11 Risks<br>**D. User Story Map:** D.1 User Story Map (index page) · D.2 User Story Map v1 · D.3 User Story Map v2 · D.4 Story Requirements for Epic KAN-15: Ask · D.5 KAN-16: Find and Understand · D.6 KAN-17: Show the Source · D.7 KAN-18: Know the Limits · D.8 KAN-27: Project charter and sprint reporting · D.9 KAN-28: Evaluation · D.10 KAN-29: Source corpus · D.11 KAN-30: System design and delivery<br>**E. Datasheets:** E.1 Third-party Dataset Register · E.2 Dataset Report · E.3 Q&A Data Report (D8, v2)<br>**F. Experiment Cards:** F.1 E1: Baseline · F.2 E2: Answer prompt rules · F.3 E3: Number of chunks with the Sprint 3 prompt · F.4 E4: Search settings checked again · F.5 E2: &lt;experiment title&gt; (empty template page)<br>**G. Design:** G.1 System Architecture Design Document · G.2 Software Bill of Materials<br>Each letter is one branch of ELIZA's Confluence page tree, and the pages are numbered in the order they appear there. |  |  |
+| Total Number of Errors: | 17 |  |  |
+| Assessment Status: | **ACCEPTED** | **with rework** |  |
+|  | REJECTED | ____ review again |  |
+
+**Overall comment.** The Sprint 3 documents are detailed and easy to trace: almost every number links to a Jira item, a commit, a W&B run or a file, and the team reports its own limitations openly (O2 (b), the missed verdicts, the install test, the seen `test` questions). Our suggestions are about consistency between pages, about measurements whose method or rule is not stated clearly enough to repeat them, and about a few pages that could be brought up to Sprint 3 (the Risks page, the summary of the design document and the dataset register).
+
+**How to read the table.** Confluence pages have no page numbers, so the Page column gives "–" and Line/No gives the line in the Markdown export of the page. When a finding concerns several pages, the first page listed is the one where we suggest the change.
 
 **ERROR TYPES**
 
 | Error Type Number | Error Type Definition | Number of Errors Found |
-|---|---|---|
-| 1 | Spelling (grammar, punctuation, etc) |   |
-| 2 | Inconsistency with the guidelines (Scrum, ISO standards, templates) |   |
-| 3 | Uncertain |   |
-| 4 | Incorrect |   |
-| 5 | Inapplicable |   |
-| 6 | Internal Inconsistency |   |
-| 7 | External Inconsistency |   |
-| 8 | Incomplete/Insufficient/Missing |   |
-| 9 | Other |   |
-| TOTAL |   |   |
+| --- | --- | --- |
+| 1 | Spelling (grammar, punctuation, etc) | 0 |
+| 2 | Inconsistency with the guidelines (Scrum, ISO standards, templates) | 2 |
+| 3 | Uncertain | 3 |
+| 4 | Incorrect | 0 |
+| 5 | Inapplicable | 0 |
+| 6 | Internal Inconsistency | 6 |
+| 7 | External Inconsistency | 0 |
+| 8 | Incomplete/Insufficient/Missing | 6 |
+| 9 | Other | 0 |
+| TOTAL |  | 17 |
 
 **Importance Types**
 
 | Importance Type | Number of Errors Found |
-|---|---|
-| Little |   |
-| Medium |   |
-| Important |   |
-| TOTAL |   |
+| --- | --- |
+| Little | 9 |
+| Medium | 7 |
+| Important | 1 |
+| TOTAL | 17 |
 
 | # | Reviewed Material ID | Section | Page | Line/No | Error Type | Importance | Explanation | Correction Status | Correction Explanation |
-|---|---|---|---|---|---|---|---|---|---|
-| 1 |   |   |   |   |   |   |   |   |   |
-| 2 |   |   |   |   |   |   |   |   |   |
-| 3 |   |   |   |   |   |   |   |   |   |
-| 4 |   |   |   |   |   |   |   |   |   |
-| 5 |   |   |   |   |   |   |   |   |   |
-| 6 |   |   |   |   |   |   |   |   |   |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A.2, G.1 | Input check (KAN-150); D17 options | – | A.2: 52; G.1: 663 | 8 | Important | D17 (the design decision on the rules of the input and output checks) rejects a similarity layer based on a comparison with 16 attacks. We found no card, run or file for this comparison. So the numbers cannot be checked. We suggest a short card or a link to the notebook and the questions. | Accepted, not fixed | Right: the comparison of a similarity layer with 16 new attack questions was run while D17 was decided, but its notebook and questions were not saved, so the numbers in that row of D17 cannot be checked. D17 stays a design decision; the rule-based check it chose is tested in KAN-150. We report this instead of rebuilding the run after the feature freeze (23/12/2026). |
+| 2 | A.1, A.2, G.2, D.4 | Pilot computer, "Measured system"; Answer time (KAN-163); SBOM, Ollama row; KAN-21 TC-21.5 | – | A.1: 98–100; A.2: 64; G.2: 39; D.4: 95 | 3 | Medium | The 24.3 s median was measured on the pilot computer with the Ollama app 0.40.17 (Welcome page, SBOM). The delivered beta runs Ollama 0.40.15 in Docker (SBOM). The pages do not say whether the 24.3 s includes search, the checks and the web page, or only the model. TC-21.5 asks to send every question through the system. We suggest stating what the 24.3 s includes, and if possible timing the questions through the Docker system. | Accepted with rework | Right: the 24.3 s of KAN-163 timed the model only. In Sprint 4 the answer time was measured through the whole system, in the browser, on the pilot computer with the CPU only (TC-21.5, 26/12/2026): median 33.7 s, maximum 56.2 s for the 42 val questions (limit 60 s: met). The Sprint 4 technical summary reports it and calls the 24.3 s an earlier version. Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/193 (evidence/TC-21.5-browser-times.csv), https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/190 |
+| 3 | C.11, B.1 | Risks header; R-03, R-09, R-12; DoR (Sprint 3), row 3 | – | C.11: 3, 120, 126, 129, 159–168; B.1: 153 | 8 | Medium | The Sprint 3 DoR asks for a review of the risk register after Sprint 2, with R-03, R-07 and R-12 first. We found no record of this review in the Sprint 3 pages. The Risks page is still the version of 14/11. For example, R-03 is still Critical because no pilot user had been named in Sprint 2, while five are now named (KAN-158). If the review was done, a short dated note on the Risks page or in the retrospective would show its result. | Accepted, not done | Right: the risk register was not reviewed in Sprint 3 or Sprint 4. The Risks page is still the version of 14/11/2026 (for example, R-03 is still Critical although five pilot users took part). We report this as not done. |
+| 4 | F.3, G.1, A.2, A.3 | E3, "Re-run with three seeds (KAN-179)"; D16 "Why"; Results table, E3 row | – | F.3: 75; G.1: 644; A.2: 43; A.3: 16 | 6 | Medium | The retrospective says the KAN-179 re-run used the prompt before answer prompt v4. Experiment 3, Design Decision in System Arch. Design Doc. 16 and the technical summary still show its result (26/28) as evidence for prompt v4. We suggest saying which prompt KAN-179 used. The final run (KAN-180) can then serve as the three-seed evidence. | Accepted with rework | Right: the KAN-179 re-run used the prompt of main at 84142b8, before prompt v4, so it is evidence for k = 10, not for v4. E3, D16 and the technical summary now say this, and E3 gives the final run (KAN-180: prompt v4, k = 10, three seeds, 27/28) as the three-seed evidence for v4. Fix: [https://github.com/ELIZA-DI502/ELIZA\_DI502\_ORGANIZATION/pull/164](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/164) |
+| 5 | A.2 | Output check (KAN-148) | – | 54 | 6 | Medium | The technical summary reports that the output check catches 19 of 19 hand-labelled verdict sentences in the saved val answers (before 4 of 19). The check was improved on these same sentences, so 19 of 19 shows how well it fits them. The test on new sentences (8 of 10) is given only in D17. The human review of the final run later found 5 verdicts the check missed. We suggest showing the 8 of 10 next to the 19 of 19 in the technical summary, and saying who labelled the sentences. | Accepted with rework | Right: the 19 sentences were labelled by the author of the rules while writing them (KAN-148); no second person checked them and the list is not in the repository, so 19 of 19 shows how well the rules fit these sentences and is not an independent test. The independent result is 8 of 10 newly written sentences (D17). The human reviews found verdicts that the check missed: 5 in the final val run (KAN-181) and 6 of 28 test answers (KAN-76, Sprint 4). The technical summary now says this. Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/PR_KAN249 |
+| 6 | A.2, D.5 | Section 4, KAN-4 TC-4.4; KAN-16 story requirements, KAN-136 row | – | A.2: 77; D.5: 119 | 3 | Medium | TC-4.4 (story KAN-4) checks whether an answer states the conditions or exceptions that its gold answer contains. The technical summary reports that 2 of the 18 such answers state them correctly. This result is given "under the recorded counting rule". We could not find this rule on the reviewed pages. So it is not clear what counts as stating a condition correctly, or who judged it. The KAN-136 sub-task, which reports this result, is also still "To do" on the KAN-16 page. We suggest linking the rule and the labels, and updating the status. | Accepted with rework | The Sprint 3 counting rule, the 18 questions and their labels (2/18: C-06, D-12) are recorded in the KAN-136 comment of 06/12/2026, in Jira, not in the repository. KAN-136 is now Done, and the story test TC-4.4 points to that comment. Fix: https://yarengursoy.atlassian.net/browse/KAN-136 , https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/197 |
+| 7 | G.2, A.1, A.4 | SBOM intro, OpenTelemetry, httpx and Python image rows; Pilot computer table; repeat install, "Who" | – | G.2: 11, 26, 32, 42; A.1: 98; A.4: 31 | 8 | Medium | The environment is not fixed yet. The first install failed because OpenTelemetry was not pinned. This is now fixed (KAN-247). The pilot computer is listed with Python 3.12.2, but the repeat install used 3.13.3. httpx is installed at the latest version for the tests. The checksum column is empty and no lock file is listed. We suggest fixing one Python version, pinning httpx and adding a lock file before the pilot. | Accepted with rework | OpenTelemetry is pinned in rag/requirements.txt (KAN-247) and the RAG container uses python:3.12.16-slim; no package version changed in Sprint 4, and the SBOM was updated to the release candidate (KAN-211). Not done: httpx is still installed at the latest version for the tests, there is no lock file and the checksums are not recorded; the SBOM says so. Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/179 |
+| 8 | G.1, A.2, A.3, B.1 | D17 "Why"; Input check (KAN-150); Commitments check, "test never used for tuning"; DoD Data (D8) (Sprint 3) | – | G.1: 674; A.2: 52; A.3: 41; B.1: 177 | 6 | Medium | D17 and the technical summary support the input check with its result on the whole evaluation set. It refuses all 6 adversarial questions and none of the other 64. These 70 questions include the 28 test questions. 4 of the 6 adversarial questions are test questions. The retrospective says their texts were seen while the rules were written. The DoD says test questions are not used for tuning. We suggest giving the D17 evidence on val only, and noting the test exposure on these two pages. | Accepted with rework | The exposure is now reported with every test result: the 4 adversarial test questions (A-S2, C-S2, D-S1, D-S2) were seen while the rules of the input check were written. The Sprint 4 technical summary, the Q&A data report, the O4 result (KAN-75, "exposed subset") and the story test TC-77.1 (fail) say so. D17 itself was not changed. Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/190, https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/193 |
+| 9 | A.2, C.4 | O2 (b) (KAN-181), second review | – | A.2: 62; C.4: 107 | 6 | Little | The second review of O2 (b) resolved its three disagreements with "the stricter label". Major Activities (row 24) says disagreements are resolved against the rubric, then by a third member, and logged. It is also not stated how the 7 answers of the sample were chosen. We suggest following the Major Activities rule or updating it, and saying how the sample was drawn. | Accepted with rework | For the final test review (KAN-199) the sample is stated (6 in-scope answers per system, read without the first labels), each disagreement is decided against the rubric by the team and logged with its reason, and the decisions are applied in the comparison notebook. Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/191, https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/192 |
+| 10 | B.1, A.1, A.3 | Sprint 3 Definition of Done; Welcome page, Definition of Done and Git rules; Retrospective, Commitments check | – | B.1: 145–180; A.1: 60, 110; A.3: 31 | 8 | Little | Some Sprint 3 DoD rows are not met. 57 of 190 commits have no Jira key, and 49 went straight to main. The human review found 5 verdicts, while the DoD asks for 0. The install by a member who did not build the pipeline is still open (KAN-168). The team reports these and plans fixes for the first two in Sprint 4. We suggest noting them against the DoD rows, and adding a plan for the install test. | Accepted with rework | The install by a member who did not build the system was done in Sprint 4 (KAN-247), and the README has a sample mode that runs without Docker and the model (KAN-211). The Sprint 4 DoD states the Git rules (KAN-213). The verdict row is still not met: 6 of 28 test answers contain a verdict (KAN-76); it is reported as a known limitation in the Sprint 4 technical summary. Fix: https://yarengursoy.atlassian.net/browse/KAN-247 , https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/178 |
+| 11 | F.3, F.4 | E3 Step 1; E4 rank table | – | F.3: 31; F.4: 44 | 3 | Little | E3 defines Recall@k as the share of all gold provisions found. According to this definition, E4's own table gives a recall of about 0.34, not 0.62. The 0.62 seems to be the average of the recall of each question. We suggest adding "averaged over the questions" to the definition. | Accepted with rework | Right: 0.62 is averaged over the questions. E3 and E4 now say so and give the value over all gold provisions together (Recall@8 = 45/132 = 0.34). Fix: [https://github.com/ELIZA-DI502/ELIZA\_DI502\_ORGANIZATION/pull/164](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/164) |
+| 12 | A.2 | Section 4, Story test results | – | 68 | 8 | Little | KAN-65 is Done in Sprint 3. It has no row in the story test table. Its results are already on the KAN-28 page. We suggest adding a row with them. | Accepted with rework | The KAN-65 results are in the story test table of the Sprint 4 technical summary (5 of 7 cases; TC-65.2 and TC-65.4 fail on gaps in the records of question set v1) and in the story test package (KAN-214); the Sprint 3 results stay on the KAN-28 page. Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/190, https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/193 |
+| 13 | A.2 | Section 4, Features of the beta, Feature 4 | – | 88 | 8 | Little | The missed verdicts are reported clearly in sections 1 and 3. The Feature 4 row names only TC-2.5 as a known limitation. We suggest adding the 5 missed verdicts there too. | Accepted with rework | The Feature 4 row of the Sprint 3 technical summary now names the 5 verdicts that the output check missed in the final val run (B-01, B-04, C-05, D-08, D-12). Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/PR_KAN249 |
+| 14 | F.5 | Whole page | – | 1 | 2 | Little | An empty template card "E2: &lt;experiment title&gt;" sits next to the real E2 card. We suggest deleting it or marking it as unused. | Accepted | The unused template page was deleted on 13/12/2026; its source file had already been removed from the repository in commit babc9fa. |
+| 15 | F.2 | Design table | – | 24 | 2 | Little | Prompt v3 is not kept as a file. So its run cannot be repeated. We suggest saving it, for example in `prompts/archive/`. | Accepted with rework | Prompt v3 was saved in commit 4c3a0db but not merged. It is now restored unchanged to prompts/archive/answer-v3.yaml (its fingerprint matches the v3 answers) and linked from E2. Fix: [https://github.com/ELIZA-DI502/ELIZA\_DI502\_ORGANIZATION/pull/164](https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/164) |
+| 16 | G.1 | 1. Summary | – | 11 | 6 | Little | The summary still says "no code is written in Sprint 1". It also lists only decisions D7–D14. We suggest updating it to the Sprint 3 system. | Accepted | The summary now describes the release candidate of Sprint 4 (KAN-211). Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/179 |
+| 17 | E.1 | Register row, "Experiment and Results" | – | 13 | 6 | Little | The register still gives only the E1 result. We suggest adding the Sprint 3 use (E3, E4 and the final run). | Accepted with rework | The register now gives the Sprint 3 and Sprint 4 uses of the corpus: E3, E4 and the final val run (KAN-180), and the final test run of the release candidate (KAN-78). Fix: https://github.com/ELIZA-DI502/ELIZA_DI502_ORGANIZATION/pull/PR_KAN249 |
