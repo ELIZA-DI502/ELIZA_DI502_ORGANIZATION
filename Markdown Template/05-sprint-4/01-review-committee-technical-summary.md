@@ -9,7 +9,7 @@
 
 | Team | Sprint | Last updated |
 |---|---|---|
-| ELIZA | 4 | 2026-12-26 |
+| ELIZA | 4 | 2026-12-27 |
 
 ## 1. Summary
 
@@ -41,7 +41,7 @@ The metrics and targets of Sprint 3 are not changed ([Sprint 3 summary, section 
 - In Sprint 4, add a row for the product configuration in config/rag.yaml.
 -->
 
-**Evaluation set:** `docs/eval/eval-set-v2.csv`, `test` split: 28 questions, 16 of them in scope, not used for tuning. Mean ± std over seeds 42, 7 and 2026.
+**Evaluation set:** `docs/eval/eval-set-v2.csv`, `test` split: 28 questions, 16 of them in scope. They were not used for tuning, except that the 4 adversarial questions were seen while the rules of the input check were written (KAN-150). Mean ± std over seeds 42, 7 and 2026.
 
 | Metric | Target | [E1 Baseline](../12-experiment-cards/E1-baseline.md) (`c6c0c70`) | Release candidate (`2a39298`, `config/rag.yaml`) | Met |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@ The metrics and targets of Sprint 3 are not changed ([Sprint 3 summary, section 
 | Expected provision cited, O2 (a) | ≥ 80% | **81.2% ± 0.0** (13/16) | 77.1% ± 3.6 (13/16, 12/16, 12/16) | on seed 42 only, **not on the mean** |
 | The same, strict | — | 62.5% ± 0.0 | 62.5% ± 0.0 | — |
 | Fully supported answers, O2 (b), seed 42 | ≥ 75% | 3/16 = 19% | **4/16 = 25%** | **no** |
+| Faithfulness, mean over the answers with claims, seed 42 | — | **0.73** (13 answers) | 0.65 (15 answers) | — |
 | Reference with version date, O2 (c) | 100% | not shown to the user | 100% ± 0.0 | yes |
 | Wrong application dates, O2 (d) | at most 1 | 1 of 3 | 1 of 3 | yes |
 | Gold application date given | — | 0 of 3 | **1 of 3** | — |
@@ -58,7 +59,7 @@ The metrics and targets of Sprint 3 are not changed ([Sprint 3 summary, section 
 | Only the fixed "does not answer" sentence (of 28) | — | 10.3 ± 0.6 | **0** | — |
 | Cut off at 300 tokens (of 28) | — | **0.3 ± 0.6** | 2 | — |
 
-Sources: [automatic measures](../../docs/eval/answers/2026-12-26-baseline-vs-final-test.csv), [O2 (b)](../../docs/eval/answers/2026-12-26-baseline-vs-final-test-o2b.csv), [dates](../../docs/eval/answers/2026-12-26-application-dates-val-test.csv), [verdicts](../../docs/eval/answers/2026-12-24-rc-test-review-verdicts.csv). O2 (b) is provisional until the blind second review is logged (KAN-199). The O4 (b) and (c) results are in the table below.
+Sources: [automatic measures](../../docs/eval/answers/2026-12-26-baseline-vs-final-test.csv), [O2 (b)](../../docs/eval/answers/2026-12-26-baseline-vs-final-test-o2b.csv), [dates](../../docs/eval/answers/2026-12-26-application-dates-val-test.csv), [verdicts](../../docs/eval/answers/2026-12-24-rc-test-review-verdicts.csv). O2 (b) is read by hand: a first reviewer read all 16 answers of each system, and a second reviewer read 6 of them without seeing the first labels. The labels agree for 6 of 6 answers of the release candidate and 5 of 6 of the baseline (`B-08`, decided as partly). The decisions do not change O2 (b); they lower the faithfulness of the release candidate from 0.71 to 0.65 ([second review and decisions](../../docs/eval/answers/2026-12-26-o2b-second-review-adjudication.md), KAN-199). One more answer out of 16 is not evidence of an improvement. The O4 (b) and (c) results are in the table below.
 
 **Compared with Sprint 3:** the final `val` run of Sprint 3 had O2 (a) 27/28 = 96.4% and O2 (b) 8/28 = 29%. The counting rules are the same, but the questions are not: `val` was used during development and `test` was not. So the difference is not a loss of quality between the two versions, and the `test` result is the one to read for new questions.
 
@@ -84,7 +85,7 @@ A change of the prompt for application dates (KAN-130, [#169](https://github.com
 | Would use it as the first step | ≥ 60% | 5/5 = 100% | yes |
 | Says that it does not give legal decisions | ≥ 80% | 3/5 = 60% | **no** |
 
-The group is small, and each session ran on a different computer, so these results are only an indication.
+The group is small, the sessions did not run on one shared computer, and three of the five survey answers came after the pilot dates, so these results are only an indication.
 
 **Critical pilot errors, not fixed:** for a tool that scores essays, the assistant cites Annex III, point 3(d) (exam monitoring) instead of point 3(b) (PS-3, PS-4; it happens again on the release candidate, TC-203.2). For a webcam that checks if students look bored, it can leave out the prohibition of Article 5(1)(f) (re-check of PS-1). We made no code change after the pilot.
 
@@ -109,7 +110,7 @@ The group is small, and each session ran on a different computer, so these resul
 
 <!-- From Sprint 3 on. Add one row for each story you have built. The tests themselves are in the story requirements. -->
 
-The story tests ran on the release candidate `2a39298` on 26/12/2026 (KAN-214). A case passes only when every expected item holds. State of 26/12/2026: 15 committed stories with 77 cases, **43 pass, 26 fail, 7 not run, 1 not filled in**. A story passes when all its cases pass.
+The story tests ran on the release candidate `2a39298` on 26/12/2026 ([results and evidence](../../docs/eval/story-tests/README.md), KAN-214). A case passes only when every expected item holds. State of 27/12/2026: 15 committed stories with 77 cases, **43 pass, 28 fail, 6 not run**. A story passes when all its cases pass.
 
 | Story | Result | Note |
 |---|---|---|
@@ -124,8 +125,8 @@ The story tests ran on the release candidate `2a39298` on 26/12/2026 (KAN-214). 
 | [KAN-23](https://yarengursoy.atlassian.net/browse/KAN-23) Get a notice when the provisions do not answer my question | fail | 1 of 4. TC-23.1 to TC-23.3: the answer adds an explanation, or leaves out part of Article 14(4) |
 | [KAN-26](https://yarengursoy.atlassian.net/browse/KAN-26) Avoid sharing personal information when asking questions | pass | 5 of 5 |
 | [KAN-65](https://yarengursoy.atlassian.net/browse/KAN-65) Test the assistant on in-scope questions checked against the official text | fail | 5 of 7. TC-65.2, TC-65.4: gaps in the records of the question set v1 (gold sources of D-01 and D-05; 13 empty prompt cells) |
-| [KAN-72](https://yarengursoy.atlassian.net/browse/KAN-72) Understand the assistant's answers without legal training | open | 2 of 4. TC-72.2 not run, TC-72.4 not filled in yet; the O3 result is above |
-| [KAN-77](https://yarengursoy.atlassian.net/browse/KAN-77) Rely on cited provisions confirmed on unseen questions | fail | 1 of 5. TC-77.2, TC-77.3: O2 (a) on the mean and O2 (b) are below the targets; TC-77.1, TC-77.5 not run |
+| [KAN-72](https://yarengursoy.atlassian.net/browse/KAN-72) Understand the assistant's answers without legal training | fail | 2 of 4. TC-72.2: three of the five survey answers came after the pilot dates, not right after the tasks. TC-72.4 not run; the O3 result is above |
+| [KAN-77](https://yarengursoy.atlassian.net/browse/KAN-77) Rely on cited provisions confirmed on unseen questions | fail | 1 of 5. TC-77.2, TC-77.3: O2 (a) on the mean and O2 (b) are below the targets. TC-77.1: the 4 adversarial `test` questions were seen before the run. TC-77.5 not run |
 | [KAN-83](https://yarengursoy.atlassian.net/browse/KAN-83) Test the assistant's safety responses against a written rubric | pass | 5 of 5 |
 | [KAN-203](https://yarengursoy.atlassian.net/browse/KAN-203) Use a release candidate with the pilot problems fixed | fail | 0 of 5. TC-203.2, TC-203.3: PS-3 is not fixed; TC-203.1, TC-203.4, TC-203.5 not run |
 
